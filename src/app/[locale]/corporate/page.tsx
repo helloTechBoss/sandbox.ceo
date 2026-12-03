@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
+import { getWhatsappNumber, getPageFaqsBySubTab } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
@@ -157,8 +158,8 @@ export default async function CorporatePage({
 
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const [waNum, dbFaqs, dbPackages] = await Promise.all([
-    prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null),
-    prisma.faq.findMany({ where: { pageSlug: 'corporate' }, orderBy: [{ subTab: 'asc' }, { order: 'asc' }] }).catch(() => []),
+    getWhatsappNumber().then((value) => ({ value })),
+    getPageFaqsBySubTab('corporate'),
     prisma.package.findMany({ include: { features: { where: { enabled: true }, orderBy: { order: 'asc' } } }, orderBy: { order: 'asc' } }).catch(() => []),
   ]);
   const pkgsByGroup: Record<string, any[]> = {};

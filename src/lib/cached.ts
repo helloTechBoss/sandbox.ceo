@@ -24,3 +24,10 @@ export const getSeoMetaRow = unstable_cache(
   ['seo-meta-row'],
   { revalidate: 300 },
 );
+
+export const getPageFaqsBySubTab = unstable_cache(
+  async (pageSlug: string) =>
+    prisma.faq.findMany({ where: { pageSlug }, orderBy: [{ subTab: 'asc' }, { order: 'asc' }] }).catch(() => []),
+  ['page-faqs-by-subtab'],
+  { revalidate: 300 },
+);

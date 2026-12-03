@@ -1,9 +1,9 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 import type { Metadata } from 'next';
+import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -38,7 +38,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   const isEn = locale === 'en';
   const isSc = locale === 'zh-Hans';
-  const waNum = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } });
+  const waNum = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waNum?.value || '+85292318254';
   const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢合規及牌照服務')}`;
 

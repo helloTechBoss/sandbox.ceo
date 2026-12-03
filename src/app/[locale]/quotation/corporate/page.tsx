@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { unstable_cache } from 'next/cache';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import CorporateCalculator from '@/components/CorporateCalculator';
 import SiteHeader from '@/components/SiteHeader';
@@ -15,14 +16,18 @@ function lkOf(locale: Locale): LK {
   return locale === 'en' ? 'en' : locale === 'zh-Hans' ? 'sc' : 'tc';
 }
 
-async function getSetting(key: string): Promise<string> {
-  try {
-    const row = await prisma.setting.findUnique({ where: { key } });
-    return (row?.value as string) || '';
-  } catch {
-    return '';
-  }
-}
+const getSetting = unstable_cache(
+  async (key: string): Promise<string> => {
+    try {
+      const row = await prisma.setting.findUnique({ where: { key } });
+      return (row?.value as string) || '';
+    } catch {
+      return '';
+    }
+  },
+  ['quotation-setting'],
+  { revalidate: 300 },
+);
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

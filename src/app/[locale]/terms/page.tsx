@@ -1,8 +1,8 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 import SiteHeader from '@/components/SiteHeader';
+import { getWhatsappNumber } from '@/lib/cached';
 import { hreflang } from '@/lib/seo';
 import SiteFooter from '@/components/SiteFooter';
-import { prisma } from '@/lib/prisma';
 import type { Metadata } from 'next';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -23,7 +23,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const isEn = locale === 'en';
   const isSc = locale === 'zh-Hans';
 
-  const waNum = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null);
+  const waNum = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waNum?.value || '+85292318254';
 
   return (

@@ -17,6 +17,15 @@ export async function generateStaticParams() {
   return articles.map(a => ({ slug: a.slug }));
 }
 
+function snippet(text: string, max = 155) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'));
+  if (sentence > max * 0.6) return cut.slice(0, sentence + 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[,;:，、]$/, '')}…`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const lk = locale === 'zh-Hant' ? 'tc' : locale === 'en' ? 'en' : 'sc';
@@ -25,8 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const title = article.title[lk] ?? '';
   const description = article.excerpt[lk] ?? '';
   return {
-    title,
-    description,
+    title: title.length > 44 ? { absolute: title } : title,
+    description: snippet(description),
     alternates: hreflang(`/insights/${slug}`, locale),
     openGraph: {
       type: 'article',

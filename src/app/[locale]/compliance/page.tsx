@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
+import { getWhatsappNumber, getPageFaqsBySubTab } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
@@ -7,7 +8,6 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -137,8 +137,8 @@ export default async function CompliancePage({
 
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const [waNum, dbFaqs] = await Promise.all([
-    prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null),
-    prisma.faq.findMany({ where: { pageSlug: 'compliance' }, orderBy: [{ subTab: 'asc' }, { order: 'asc' }] }).catch(() => []),
+    getWhatsappNumber().then((value) => ({ value })),
+    getPageFaqsBySubTab('compliance'),
   ]);
   const waNumber = waNum?.value || '+85292318254';
   const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢合規服務')}`;

@@ -1,9 +1,9 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 import type { Metadata } from 'next';
+import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -39,7 +39,7 @@ export default async function TechPage({ params }: { params: Promise<{ locale: L
   const isEn = locale === 'en';
   const isSc = locale === 'zh-Hans';
 
-  const waSetting = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null);
+  const waSetting = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waSetting?.value || '+85292318254';
   const waBase = `https://wa.me/${waNumber.replace(/\D/g, '')}`;
   const waCta = `${waBase}?text=${encodeURIComponent('Hi，我想查詢RegTech合規系統')}`;

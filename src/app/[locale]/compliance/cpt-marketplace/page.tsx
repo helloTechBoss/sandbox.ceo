@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
@@ -37,7 +38,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
     orderBy: [{ featured: 'desc' }, { order: 'asc' }, { createdAt: 'desc' }],
   });
 
-  const waNumber = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).then(r => r?.value || '+85292318254');
+  const waNumber = await getWhatsappNumber();
 
   return (
     <>

@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
@@ -29,7 +30,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
       include: { features: { where: { enabled: true }, orderBy: { order: 'asc' } } },
     }),
     prisma.cptCourse.findMany({ where: { published: true }, orderBy: [{ featured: 'desc' }, { order: 'asc' }] }),
-    prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }),
+    getWhatsappNumber().then((value) => ({ value })),
   ]);
 
   const waNumber = waRow?.value || '+85292318254';
