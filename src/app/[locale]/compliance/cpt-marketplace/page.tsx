@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   return {
     title: t(locale, 'CPT 持續專業培訓課程 — Sandbox Compliance', 'CPT Training Courses — Sandbox Compliance', 'CPT 持续专业培训课程 — Sandbox Compliance'),
-    description: t(locale, 'SFC 認可持續專業培訓課程。即時購買，立即觀看。', 'SFC-approved CPT courses. Buy instantly, watch immediately.', 'SFC 认可持续专业培训课程。即时购买，立即观看。'),
+    description: t(locale, '持續專業培訓課程。即時購買，立即觀看。', 'CPT courses. Buy instantly, watch immediately.', '持续专业培训课程。即时购买，立即观看。'),
     alternates: hreflang('/compliance/cpt-marketplace', locale),
   };
 }
@@ -68,9 +68,9 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
           </h1>
           <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: 'rgba(255,255,255,.7)', maxWidth: 560, lineHeight: 1.8, marginBottom: 0 }}>
             {t(locale,
-              'SFC 認可 CPT 課程，即購即看。課程涵蓋 AML/CFT、監管更新、ESG 及合規最佳實踐。',
-              'SFC-approved CPT courses. Buy and watch instantly. Topics include AML/CFT, regulatory updates, ESG and compliance best practices.',
-              'SFC 认可 CPT 课程，即购即看。课程涵盖 AML/CFT、监管更新、ESG 及合规最佳实践。'
+              'CPT 課程，即購即看。課程涵蓋 AML/CFT、監管更新、ESG 及合規最佳實踐。',
+              'CPT courses. Buy and watch instantly. Topics include AML/CFT, regulatory updates, ESG and compliance best practices.',
+              'CPT 课程，即购即看。课程涵盖 AML/CFT、监管更新、ESG 及合规最佳实践。'
             )}
           </p>
         </div>

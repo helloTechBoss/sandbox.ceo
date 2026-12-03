@@ -15,7 +15,7 @@ const pages: Record<string, string | null> = {
   '/mso/renewal': '2026-12-03',
   '/mso/transfer': '2026-12-03',
   '/licensing': '2026-10-28',
-  '/compliance': '2026-10-28',
+  '/compliance': '2026-12-03',
   '/corporate': '2026-10-28',
   '/tech': '2026-10-28',
   '/insights': '2026-10-28',

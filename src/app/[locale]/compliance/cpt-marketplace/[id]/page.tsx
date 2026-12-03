@@ -83,9 +83,9 @@ export default async function CptCoursePage({ params }: { params: Promise<{ loca
               <div style={{ marginTop: 24, padding: '16px', background: '#F8FAFC', border: '1px solid #E2E8F0' }}>
                 <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.82rem', color: '#64748B', lineHeight: 1.8 }}>
                   {t(locale,
-                    '✓ SFC 認可 CPT 課程\n✓ 即購即看，終身訪問\n✓ 提供培訓完成記錄',
-                    '✓ SFC-approved CPT course\n✓ Instant access, lifetime viewing\n✓ Training completion record provided',
-                    '✓ SFC 认可 CPT 课程\n✓ 即购即看，终身访问\n✓ 提供培训完成记录'
+                    '✓ 即購即看，終身訪問\n✓ 提供培訓完成記錄',
+                    '✓ Instant access, lifetime viewing\n✓ Training completion record provided',
+                    '✓ 即购即看，终身访问\n✓ 提供培训完成记录'
                   ).split('\n').map((line, i) => <div key={i}>{line}</div>)}
                 </div>
               </div>

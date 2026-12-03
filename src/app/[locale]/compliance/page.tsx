@@ -391,7 +391,7 @@ export default async function CompliancePage({
                     </h3>
                     <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', fontWeight: 600, color: '#94A3B8', marginBottom: 6 }}>Continuing Professional Training (CPT)</div>
                     <p style={{ fontSize: '.83rem', color: '#64748B', lineHeight: 1.75, marginBottom: 8 }}>
-                      {isEn ? 'SFC-recognised CPT programmes covering AML/CFT, regulatory updates, product knowledge, and compliance best practices. Available online or in-person with training record maintenance.' : isSc ? 'SFC认可CPT课程，涵盖AML/CFT、监管更新、产品知识及合规最佳实践。提供线上或面对面培训，并维护培训记录。' : 'SFC 認可 CPT 課程，涵蓋 AML/CFT、監管更新、產品知識及合規最佳實踐。提供線上或面對面培訓，並維護培訓記錄。'}
+                      {isEn ? 'CPT programmes covering AML/CFT, regulatory updates, product knowledge, and compliance best practices. Available online or in-person with training record maintenance.' : isSc ? 'CPT课程，涵盖AML/CFT、监管更新、产品知识及合规最佳实践。提供线上或面对面培训，并维护培训记录。' : 'CPT 課程，涵蓋 AML/CFT、監管更新、產品知識及合規最佳實踐。提供線上或面對面培訓，並維護培訓記錄。'}
                     </p>
                     <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.75rem', fontWeight: 700, color: '#EF4444' }}>
                       {isEn ? '→ Browse CPT Courses' : isSc ? '→ 瀏覽 CPT 課程' : '→ 瀏覽 CPT 課程'}
@@ -410,8 +410,8 @@ export default async function CompliancePage({
                 title={isEn ? 'Training Details' : isSc ? '培训详情' : '培訓詳情'}
                 items={
                   isEn
-                    ? ['Annual CPT Hours Requirement', 'Online or In-Person Training', 'Training Records Maintained', 'SFC-Recognised Programmes', 'Group or Individual Sessions']
-                    : ['CPT 每年時數要求', '線上或面對面培訓', '培訓紀錄保存', 'SFC 認可課程', '小組或個人培訓']
+                    ? ['Annual CPT Hours Requirement', 'Online or In-Person Training', 'Training Records Maintained', 'Group or Individual Sessions']
+                    : ['CPT 每年時數要求', '線上或面對面培訓', '培訓紀錄保存', '小組或個人培訓']
                 }
               />
               <ProcessBar
