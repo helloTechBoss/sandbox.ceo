@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { title, description, keywords } = await getSeoMeta('mso-renewal', lk, {
     title: isEn ? 'MSO Licence Renewal Hong Kong' : isSc ? 'MSO牌照续期香港' : 'MSO牌照續期香港',
     description: isEn
-      ? 'Timely MSO licence renewal in Hong Kong — avoid lapses, update AML programmes and ensure Customs compliance. Former compliance professionals handle the full renewal process.'
+      ? 'Renew your Hong Kong MSO licence on time: apply at least 45 days before expiry. We update your AML programme and prepare the Customs renewal.'
       : isSc
       ? '及时处理香港MSO牌照续期，避免牌照失效，更新AML计划并确保海关合规，由前合规从业员处理全套续期流程。'
       : '及時處理香港MSO牌照續期，避免牌照失效，更新AML計劃並確保海關合規，由前合規從業員處理全套續期流程。',
@@ -186,10 +186,11 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
                   {[
                     { href: '/mso', label: isEn ? 'MSO Overview' : 'MSO牌照概覽' },
                     { href: '/mso/new-application', label: isEn ? 'MSO New Application' : 'MSO新牌申請' },
+                    { href: '/mso/transfer', label: isEn ? 'Buy a Ready-Made MSO' : isSc ? '收购现成MSO公司' : '收購現成MSO公司' },
                     { href: '/compliance', label: isEn ? 'AML Compliance' : 'AML合規' },
                     { href: '/tech', label: isEn ? 'AML System Setup' : 'AML系統設置' },
                   ].map(link => (
-                    <a key={link.href} href={link.href} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0', borderBottom: '1px solid #F1F5F9', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: '#0F2557', textDecoration: 'none' }}>
+                    <a key={link.href} href={`${isEn ? "/en" : isSc ? "/zh-Hans" : ""}${link.href}`} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0', borderBottom: '1px solid #F1F5F9', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: '#0F2557', textDecoration: 'none' }}>
                       <span style={{ color: '#C9A84C' }}>›</span> {link.label}
                     </a>
                   ))}

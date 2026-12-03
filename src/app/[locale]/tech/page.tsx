@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('tech', lk, {
-    title: isEn ? 'AML System & RegTech Compliance Solutions Hong Kong' : isSc ? 'AML系统及合规科技方案香港' : 'AML系統及合規科技方案香港',
+    title: isEn ? 'AML System & RegTech Solutions Hong Kong' : isSc ? 'AML系统及合规科技方案香港' : 'AML系統及合規科技方案香港',
     description: isEn
-      ? 'AML compliance systems, KYC/CDD platforms, transaction monitoring and STR reporting tools for MSOs, SFC-licensed firms and banks in Hong Kong. Integrated RegTech solutions.'
+      ? 'AML systems, KYC/CDD platforms, transaction monitoring and STR reporting tools for Hong Kong MSOs, SFC-licensed firms and banks.'
       : isSc
       ? '为香港MSO、SFC持牌机构及银行提供AML合规系统、KYC/CDD平台、交易监控及可疑交易申报工具，一体化合规科技解决方案。'
       : '為香港MSO、SFC持牌機構及銀行提供AML合規系統、KYC/CDD平台、交易監控及可疑交易申報工具，一體化合規科技解決方案。',

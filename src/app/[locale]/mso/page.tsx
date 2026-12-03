@@ -7,8 +7,8 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { getSeoMeta } from '@/lib/getSeoMeta';
+import { getWhatsappNumber, getPageFaqs } from '@/lib/cached';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { title, description, keywords } = await getSeoMeta('mso', lk, {
     title: isEn ? 'MSO Licence Application Hong Kong' : isSc ? 'MSO牌照申请香港' : 'MSO牌照申請香港',
     description: isEn
-      ? 'Expert MSO (Money Service Operator) licence application, renewal and transfer in Hong Kong. Application documentation, regulator liaison and AML/CFT system preparation. Approval is determined by Hong Kong Customs.'
+      ? 'Hong Kong MSO licence support: new applications, renewals, transfers and AML/CFT systems. Documents and Customs liaison; Customs decides approval.'
       : isSc
       ? '提供香港MSO（金钱服务经营者）牌照申请、续期及相关变更支持，包括文件准备、海关联络及AML/CFT系统设置。审批由香港海关决定。'
       : '提供香港MSO（金錢服務經營者）牌照申請、續期及相關變更支援，包括文件準備、海關聯絡及AML/CFT系統設置。審批由香港海關決定。',
@@ -74,8 +74,8 @@ export default async function MsoPage({
   const activeTab = TABS.find(t => t.key === tab)?.key ?? 'overview';
 
   const [waNum, dbFaqs] = await Promise.all([
-    prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null),
-    prisma.faq.findMany({ where: { pageSlug: 'mso' }, orderBy: { order: 'asc' } }).catch(() => []),
+    getWhatsappNumber().then((value) => ({ value })),
+    getPageFaqs('mso'),
   ]);
   const waNumber = waNum?.value || '+85292318254';
   const currentFeeAnswers: Record<string, string> = {
@@ -379,10 +379,10 @@ function RenewalContent({ isEn, isSc }: { isEn: boolean; isSc: boolean }) {
     <div>
       <SectionIntro text={
         isEn
-          ? 'MSO licences must be renewed annually. Hong Kong Customs requires renewal applications to be submitted at least 3 months before the expiry date. Failure to renew on time may result in licence suspension or revocation. We manage the entire renewal process on your behalf.'
+          ? 'An MSO licence is valid for 2 years. Hong Kong Customs states that a licensee should apply for renewal not later than 45 days before the licence expires; we recommend starting about 3 months ahead. Without a valid licence, the money service must stop. We manage the entire renewal process on your behalf.'
           : isSc
-          ? 'MSO牌照须每年续期。香港海关要求至少在到期日前3个月提交续期申请。未能按时续期可能导致牌照被暂停或撤销。我们全程代办续期手续。'
-          : 'MSO 牌照須每年續期。香港海關要求至少在到期日前 3 個月提交續期申請。未能按時續期可能導致牌照被暫停或撤銷。我們全程代辦續期手續。'
+          ? 'MSO牌照有效期为2年。香港海关指明，持牌人应于牌照届满前不少于45日申请续期，我们建议提前约3个月准备。没有有效牌照须停止经营金钱服务。我们全程代办续期手续。'
+          : 'MSO 牌照有效期為 2 年。香港海關指明，持牌人應於牌照屆滿前不少於 45 日申請續期，我們建議提前約 3 個月準備。沒有有效牌照須停止經營金錢服務。我們全程代辦續期手續。'
       } />
       <CategoryTitle text={isEn ? 'Renewal Services' : isSc ? '续期服务' : '續期服務'} />
       <SvcItem icon="🗓️" tc="提前3個月提醒" en="Advance Reminder" desc="我們主動追蹤您的牌照到期日，提前提醒並啟動續期流程，確保不會錯過截止日期。" />
@@ -408,6 +408,9 @@ function TransferContent({ isEn, isSc }: { isEn: boolean; isSc: boolean }) {
       <SvcItem icon="📜" tc="買賣協議草擬" en="SPA Drafting" desc="協調法律團隊草擬股份買賣協議，確保牌照轉讓條款清晰，保障雙方權益。" />
       <SvcItem icon="📋" tc="海關轉讓申請" en="Customs Application" desc="向香港海關遞交轉讓申請，協助新東主完成適當人選評核及合規文件更新。" />
       <SvcItem icon="🔄" tc="轉讓後合規重整" en="Post-transfer Compliance" desc="牌照轉讓後，協助新東主更新 AML 政策、更換 MLRO 及重新進行員工 AML 培訓。" />
+      <a href={`${isEn ? '/en' : isSc ? '/zh-Hans' : ''}/mso/transfer`} style={{ display: 'inline-block', marginTop: 16, fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#0F2557' }}>
+        {isEn ? 'Buying a ready-made MSO? Read the full acquisition guide ›' : isSc ? '想收购现成MSO公司？查看完整收购说明 ›' : '想收購現成MSO公司？查看完整收購說明 ›'}
+      </a>
     </div>
   );
 }

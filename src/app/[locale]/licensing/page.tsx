@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { title, description, keywords } = await getSeoMeta('licensing', lk, {
     title: isEn ? 'SFC Type 1–9 Licence Application Hong Kong' : isSc ? 'SFC牌照申请香港 | Type 1至9' : 'SFC牌照申請香港 | Type 1至9',
     description: isEn
-      ? 'SFC Type 1, 4, 9 licence applications, virtual asset (VASP) licensing, TCSP, and US MSB/MTL cross-border financial licences. Advisory by former SFC-regulated professionals.'
+      ? 'SFC Type 1, 4 and 9 licences, virtual asset (VASP) licensing, TCSP and US MSB/MTL applications, advised by former SFC-regulated professionals.'
       : isSc
       ? '专业处理SFC Type 1、4、9牌照申请、虚拟资产(VASP)牌照、TCSP及美国MSB/MTL跨境金融牌照，由前受SFC规管从业员提供顾问服务。'
       : '專業處理SFC Type 1、4、9牌照申請、虛擬資產(VASP)牌照、TCSP及美國MSB/MTL跨境金融牌照，由前受SFC規管從業員提供顧問服務。',

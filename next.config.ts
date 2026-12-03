@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  async redirects() {
+    return [
+      { source: '/tcsp', destination: '/corporate', permanent: true },
+      { source: '/en/tcsp', destination: '/en/corporate', permanent: true },
+      { source: '/zh-Hans/tcsp', destination: '/zh-Hans/corporate', permanent: true },
+      { source: '/zh-Hant/tcsp', destination: '/corporate', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**.vercel-storage.com' },

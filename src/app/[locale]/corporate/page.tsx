@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('corporate', lk, {
-    title: isEn ? 'Company Incorporation & Secretary Services Hong Kong' : isSc ? '香港公司成立及秘书服务' : '香港公司成立及秘書服務',
+    title: isEn ? 'Company Incorporation & Secretary, Hong Kong' : isSc ? '香港公司成立及秘书服务' : '香港公司成立及秘書服務',
     description: isEn
-      ? 'Hong Kong company incorporation, company secretary, accounting & audit, annual return filing and company deregistration. TCSP-licensed corporate service provider.'
+      ? 'Hong Kong company incorporation, company secretary, accounting and audit, annual returns and deregistration from a TCSP-licensed provider.'
       : isSc
       ? '香港公司成立、公司秘书、会计审计、周年申报及公司撤销服务，持牌TCSP企业服务提供商。'
       : '香港公司成立、公司秘書、會計審計、周年申報及公司撤銷服務，持牌TCSP企業服務提供商。',

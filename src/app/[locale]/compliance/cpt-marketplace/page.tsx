@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
 import SiteHeader from '@/components/SiteHeader';
+import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
 import SiteFooter from '@/components/SiteFooter';
 import Link from 'next/link';
@@ -21,7 +22,7 @@ function t(locale: Locale, tc: string, en: string, sc: string) {
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   return {
-    title: t(locale, 'CPT 持續專業培訓課程 — Sandbox Compliance', 'CPT Training Marketplace — Sandbox Compliance', 'CPT 持续专业培训课程 — Sandbox Compliance'),
+    title: t(locale, 'CPT 持續專業培訓課程 — Sandbox Compliance', 'CPT Training Courses — Sandbox Compliance', 'CPT 持续专业培训课程 — Sandbox Compliance'),
     description: t(locale, 'SFC 認可持續專業培訓課程。即時購買，立即觀看。', 'SFC-approved CPT courses. Buy instantly, watch immediately.', 'SFC 认可持续专业培训课程。即时购买，立即观看。'),
     alternates: hreflang('/compliance/cpt-marketplace', locale),
   };
@@ -40,6 +41,16 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
 
   return (
     <>
+      <OrgJsonLd />
+      <ServiceJsonLd
+        name={locale === 'en' ? 'CPT Training Courses' : locale === 'zh-Hans' ? 'CPT 持续专业培训课程' : 'CPT 持續專業培訓課程'}
+        description={locale === 'en' ? 'Online CPT courses on AML/CFT, regulatory updates, ESG and compliance practice from Sandbox Compliance.' : locale === 'zh-Hans' ? 'Sandbox Compliance 网上 CPT 课程，涵盖 AML/CFT、监管更新、ESG 及合规实务。' : 'Sandbox Compliance 網上 CPT 課程，涵蓋 AML/CFT、監管更新、ESG 及合規實務。'}
+        url={`${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}/compliance/cpt-marketplace`}
+      />
+      <BreadcrumbJsonLd items={[
+        { name: locale === 'en' ? 'Home' : locale === 'zh-Hans' ? '主页' : '主頁', item: `https://www.sandbox.ceo${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}` },
+        { name: locale === 'en' ? 'CPT Training Courses' : locale === 'zh-Hans' ? 'CPT 培训课程' : 'CPT 培訓課程', item: `https://www.sandbox.ceo${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}/compliance/cpt-marketplace` },
+      ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
 
       {/* Hero */}

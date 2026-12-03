@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
 import SiteHeader from '@/components/SiteHeader';
+import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
 import SiteFooter from '@/components/SiteFooter';
 import PackagesShell, { PkgItem, CptItem } from './PackagesShell';
@@ -61,6 +62,16 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
 
   return (
     <>
+      <OrgJsonLd />
+      <ServiceJsonLd
+        name={locale === 'en' ? 'Sandbox Marketplace: Corporate Services and CPT Training' : locale === 'zh-Hans' ? 'Sandbox 服务市场：企业服务及 CPT 培训' : 'Sandbox 服務市場：企業服務及 CPT 培訓'}
+        description={locale === 'en' ? 'Browse and purchase Hong Kong corporate services and CPT training courses in one place.' : locale === 'zh-Hans' ? '一站式选购香港企业服务及 CPT 培训课程。' : '一站式選購香港企業服務及 CPT 培訓課程。'}
+        url={`${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}/packages`}
+      />
+      <BreadcrumbJsonLd items={[
+        { name: locale === 'en' ? 'Home' : locale === 'zh-Hans' ? '主页' : '主頁', item: `https://www.sandbox.ceo${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}` },
+        { name: locale === 'en' ? 'Marketplace' : locale === 'zh-Hans' ? '服务市场' : '服務市場', item: `https://www.sandbox.ceo${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}/packages` },
+      ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
 
       {/* ── HERO ── */}

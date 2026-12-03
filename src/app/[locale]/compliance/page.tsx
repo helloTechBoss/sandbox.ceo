@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('compliance', lk, {
-    title: isEn ? 'Outsourced Compliance Officer & AML Audit Hong Kong' : isSc ? '外判合规主任及AML审计香港' : '外判合規主任及AML審計香港',
+    title: isEn ? 'Outsourced Compliance Officer & AML Audit HK' : isSc ? '外判合规主任及AML审计香港' : '外判合規主任及AML審計香港',
     description: isEn
       ? 'Outsourced MLRO and compliance officer, AML independent audit, CPT staff training and ESG advisory for MSOs, SFC-licensed firms and banks in Hong Kong.'
       : isSc

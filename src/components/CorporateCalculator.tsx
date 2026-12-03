@@ -461,10 +461,10 @@ export default function CorporateCalculator({
               <div style={{ padding: '20px' }}>
                 <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.75)', lineHeight: 1.8, marginBottom: 18 }}>
                   {isEn
-                    ? 'WhatsApp us now — reply within 1 hour during business hours. No obligation.'
+                    ? 'WhatsApp us for a free initial consultation. No obligation.'
                     : isSc
-                    ? '即刻 WhatsApp 我们，办公时间内1小时内回复，无需承诺。'
-                    : '即刻 WhatsApp 我們，辦公時間內1小時內回覆，無需承諾。'}
+                    ? '即刻 WhatsApp 我们，免费初步咨询，无需承诺。'
+                    : '即刻 WhatsApp 我們，免費初步諮詢，無需承諾。'}
                 </p>
                 <a
                   href={`${waBase}?text=${encodeURIComponent(isEn ? 'Hi Sandbox Corporate, I would like a free initial consultation.' : 'Hi Sandbox Corporate，我想預約免費初步諮詢。')}`}

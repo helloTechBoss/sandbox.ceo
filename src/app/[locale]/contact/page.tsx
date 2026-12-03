@@ -16,12 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('contact', lk, {
-    title: isEn ? 'Free Compliance Consultation Hong Kong — WhatsApp Sandbox Group' : isSc ? '免费合规咨询香港 | WhatsApp Sandbox Group' : '免費合規諮詢香港 | WhatsApp Sandbox Group',
+    title: isEn ? 'Free Compliance Consultation via WhatsApp' : isSc ? '免费合规咨询香港 | WhatsApp Sandbox Group' : '免費合規諮詢香港 | WhatsApp Sandbox Group',
     description: isEn
-      ? 'Get a free initial compliance and licensing consultation via WhatsApp. MSO, SFC, AML and corporate queries answered by former compliance officers — reply within 1 hour during business hours.'
+      ? 'Free initial compliance and licensing consultation via WhatsApp. MSO, SFC, AML and corporate questions answered by former compliance officers.'
       : isSc
-      ? '透过WhatsApp获取免费初步合规及牌照咨询，MSO、SFC、AML及企业问题由前合规主任解答，办公时间内1小时内回复。'
-      : '透過WhatsApp獲取免費初步合規及牌照諮詢，MSO、SFC、AML及企業問題由前合規主任解答，辦公時間內1小時內回覆。',
+      ? '透过WhatsApp获取免费初步合规及牌照咨询，MSO、SFC、AML及企业问题由前合规主任解答。'
+      : '透過WhatsApp獲取免費初步合規及牌照諮詢，MSO、SFC、AML及企業問題由前合規主任解答。',
     keywords: ['香港合規諮詢', '牌照申請查詢', 'WhatsApp合規顧問', 'compliance consultation Hong Kong', 'MSO licensing enquiry', 'SFC licence advice', 'free compliance consultation'],
   });
   return {
@@ -88,14 +88,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               {/* WhatsApp CTA box */}
               <div style={{ background: '#EF4444', padding: 28, marginBottom: 24 }}>
                 <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, color: '#fff', fontSize: '.95rem', marginBottom: 16 }}>
-                  {isEn ? 'Get Immediate Expert Response' : isSc ? '即时专家回复' : '即時專家回覆'}
+                  {isEn ? 'Talk to Our Advisers' : isSc ? '与顾问联络' : '與顧問聯絡'}
                 </h3>
                 <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.85rem', color: 'rgba(255,255,255,.85)', lineHeight: 1.7, marginBottom: 20 }}>
                   {isEn
-                    ? 'Our advisory team responds via WhatsApp within 1 hour during business hours. Send us a message describing your needs for a free initial assessment.'
+                    ? 'Send us a WhatsApp message describing your needs for a free initial assessment by our advisory team.'
                     : isSc
-                    ? '我们的顾问团队在办公时间内于 1 小时内透过 WhatsApp 回复。发送讯息描述您的需求，获取免费初步评估。'
-                    : '我們的顧問團隊在辦公時間內於 1 小時內透過 WhatsApp 回覆。發送訊息描述您的需求，獲取免費初步評估。'}
+                    ? '透过 WhatsApp 发送讯息描述您的需求，由我们的顾问团队提供免费初步评估。'
+                    : '透過 WhatsApp 發送訊息描述您的需求，由我們的顧問團隊提供免費初步評估。'}
                 </p>
                 <a href={waHref} target="_blank" rel="noopener noreferrer" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 8,

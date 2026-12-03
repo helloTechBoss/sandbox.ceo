@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -7,6 +7,7 @@ import { prisma } from '@/lib/prisma';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
+import { getWhatsappNumber } from '@/lib/cached';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 
@@ -16,9 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('about', lk, {
-    title: isEn ? 'About Sandbox Group — Former Banking Compliance Officers Hong Kong' : isSc ? '关于Sandbox Group | 前银行合规主任' : '關於Sandbox Group | 前銀行合規主任',
+    title: isEn ? 'About Us: Former Bank Compliance Officers' : isSc ? '关于Sandbox Group | 前银行合规主任' : '關於Sandbox Group | 前銀行合規主任',
     description: isEn
-      ? 'Sandbox Group is founded by former banking compliance officers and MLROs with 10+ years in Hong Kong financial regulation — SFC, HKMA and Customs. Institutional-grade compliance for MSOs, fund managers and fintech firms.'
+      ? 'Founded by former banking compliance officers and MLROs, Sandbox Group supports MSOs, fund managers and fintech firms with Hong Kong licensing and AML.'
       : isSc
       ? 'Sandbox Group由前银行合规主任及MLRO创立，在SFC、HKMA及海关合规领域深耕逾十年，为MSO、基金经理及金融科技公司提供机构级合规支持。'
       : 'Sandbox Group由前銀行合規主任及MLRO創立，在SFC、HKMA及海關合規領域深耕逾十年，為MSO、基金經理及金融科技公司提供機構級合規支援。',
@@ -41,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const [waSetting, dbTeam] = await Promise.all([
-    prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null),
+    getWhatsappNumber().then((value) => ({ value })),
     prisma.teamMember.findMany({ where: { active: true }, orderBy: { order: 'asc' } }).catch(() => []),
   ]);
   const waNumber = waSetting?.value || '+85292318254';

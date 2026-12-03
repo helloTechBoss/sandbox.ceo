@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { getSeoMetaRow } from '@/lib/cached';
 
 type Lk = 'tc' | 'en' | 'sc';
 
@@ -8,7 +8,7 @@ export async function getSeoMeta(
   defaults: { title: string; description: string; keywords?: string[] },
 ) {
   try {
-    const seo = await prisma.seoMeta.findFirst({ where: { page: { slug } } });
+    const seo = await getSeoMetaRow(slug);
     const storedDescription = (seo?.description as Record<string, string> | null)?.[lk];
     const hasUnsupportedMsoClaim = slug.startsWith('mso') && /Customs[- ]approved|fast approval|海[關关][認认]可|快速[審审]批|CSTB/i.test(storedDescription || '');
     return {

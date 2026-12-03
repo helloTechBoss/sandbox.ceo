@@ -1,12 +1,12 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
+import { getWhatsappNumber } from '@/lib/cached';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 
@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('mso-new-application', lk, {
-    title: isEn ? 'MSO New Licence Application Hong Kong' : isSc ? 'MSO新牌照申请香港' : 'MSO新牌照申請香港',
+    title: isEn ? 'New MSO Licence Application in Hong Kong' : isSc ? 'MSO新牌照申请香港' : 'MSO新牌照申請香港',
     description: isEn
-      ? 'Step-by-step MSO (Money Service Operator) new licence application in Hong Kong. Document preparation, AML/CFT policies and regulator liaison. Processing time depends on application completeness and Customs assessment.'
+      ? 'New Hong Kong MSO licence application support: documents, AML/CFT policies and Customs liaison. Timing depends on completeness and Customs review.'
       : isSc
       ? '香港MSO新牌照申请支持，包括文件准备、AML/CFT政策及海关联络。处理时间取决于资料完整程度及海关评估。'
       : '香港MSO新牌照申請支援，包括文件準備、AML/CFT政策及海關聯絡。處理時間取決於資料完整程度及海關評估。',
@@ -66,7 +66,7 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
   const { locale } = await params;
   const isEn = locale === 'en';
   const isSc = locale === 'zh-Hans';
-  const waNum = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null);
+  const waNum = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waNum?.value || '+85292318254';
   const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢MSO新牌照申請服務')}`;
   const faqs = isEn ? FAQ_EN : isSc ? FAQ_SC : FAQ_TC;
@@ -205,11 +205,12 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
                   {[
                     { href: '/mso', label: isEn ? 'MSO Overview' : 'MSO牌照概覽' },
                     { href: '/mso/renewal', label: isEn ? 'MSO Licence Renewal' : 'MSO牌照續期' },
+                    { href: '/mso/transfer', label: isEn ? 'Buy a Ready-Made MSO' : isSc ? '收购现成MSO公司' : '收購現成MSO公司' },
                     { href: '/compliance', label: isEn ? 'AML Compliance' : 'AML合規' },
                     { href: '/tech', label: isEn ? 'AML System Setup' : 'AML系統設置' },
                     { href: '/corporate', label: isEn ? 'Company Incorporation' : '公司成立' },
                   ].map(link => (
-                    <a key={link.href} href={link.href} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0', borderBottom: '1px solid #F1F5F9', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: '#0F2557', textDecoration: 'none' }}>
+                    <a key={link.href} href={`${isEn ? "/en" : isSc ? "/zh-Hans" : ""}${link.href}`} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0', borderBottom: '1px solid #F1F5F9', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: '#0F2557', textDecoration: 'none' }}>
                       <span style={{ color: '#C9A84C' }}>›</span> {link.label}
                     </a>
                   ))}

@@ -12,6 +12,7 @@ const HEADER = `# Sandbox Group (sandbox.ceo)
 - [MSO licensing overview](${BASE}/mso): services, requirements and FAQs for Hong Kong money service operators
 - [MSO new licence application](${BASE}/mso/new-application): process, documents and current government fees (effective 15 May 2026)
 - [MSO licence renewal](${BASE}/mso/renewal): 2-year validity, 45-day renewal deadline, renewal fees
+- [Buying a ready-made MSO company](${BASE}/mso/transfer): acquisition due diligence and Customs approval of new directors and ultimate owners (Form 4)
 
 ## Other services
 - [Licensing](${BASE}/licensing)

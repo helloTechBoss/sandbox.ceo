@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import CorporateCalculator from '@/components/CorporateCalculator';
 import SiteHeader from '@/components/SiteHeader';
+import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import SiteFooter from '@/components/SiteFooter';
 import { hreflang, localeUrl, ogImage } from '@/lib/seo';
 
@@ -28,12 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const lk = lkOf(locale);
   const seo = await getSeoMeta('quotation-corporate', lk, {
     title: lk === 'en'
-      ? 'Corporate Services Fee Calculator — Sandbox Corporate Hong Kong'
+      ? 'Corporate Services Fee Calculator Hong Kong'
       : lk === 'sc'
       ? '企业服务报价计算器 — Sandbox Corporate 香港'
       : '企業服務報價計算器 — Sandbox Corporate 香港',
     description: lk === 'en'
-      ? 'Instant accounting, audit and tax fee estimate for Hong Kong companies. Company formation, company secretary, bookkeeping, audit and tax filing — transparent pricing.'
+      ? 'Instant fee estimate for Hong Kong company formation, company secretary, bookkeeping, audit and tax filing.'
       : lk === 'sc'
       ? '香港公司会计、审计及税务费用即时估算。公司成立、公司秘书、记账、审计及报税，费用透明，一站式企业服务。'
       : '香港公司會計、審計及稅務費用即時估算。公司成立、公司秘書、簿記、審計及報稅，費用透明，一站式企業服務。',
@@ -69,6 +70,16 @@ export default async function CorporateQuotationPage({ params }: { params: Promi
 
   return (
     <>
+      <OrgJsonLd />
+      <ServiceJsonLd
+        name={locale === 'en' ? 'Hong Kong Corporate Services Fee Calculator' : locale === 'zh-Hans' ? '香港企业服务报价计算器' : '香港企業服務報價計算器'}
+        description={locale === 'en' ? 'Fee estimate for Hong Kong company formation, company secretary, bookkeeping, audit and tax filing.' : locale === 'zh-Hans' ? '香港公司成立、公司秘书、记账、审计及报税费用估算。' : '香港公司成立、公司秘書、記賬、審計及報稅費用估算。'}
+        url={`${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}/quotation/corporate`}
+      />
+      <BreadcrumbJsonLd items={[
+        { name: locale === 'en' ? 'Home' : locale === 'zh-Hans' ? '主页' : '主頁', item: `https://www.sandbox.ceo${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}` },
+        { name: locale === 'en' ? 'Corporate Fee Calculator' : locale === 'zh-Hans' ? '企业服务报价' : '企業服務報價', item: `https://www.sandbox.ceo${locale === 'en' ? '/en' : locale === 'zh-Hans' ? '/zh-Hans' : ''}/quotation/corporate` },
+      ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <CorporateCalculator
         locale={locale}
