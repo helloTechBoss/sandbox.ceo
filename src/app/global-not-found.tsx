@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import RootDocument from '@/components/RootDocument';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.sandbox.ceo'),
   title: '404 | Sandbox Group',
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function GlobalNotFound() {

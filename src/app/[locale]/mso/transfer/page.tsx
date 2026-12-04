@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import { getWhatsappNumber } from '@/lib/cached';
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/mso/transfer', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/mso/transfer', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/mso/transfer', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -79,9 +79,9 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
         url="/mso/transfer"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: 'https://www.sandbox.ceo/mso' },
-        { name: isEn ? 'Acquisition & Transfer' : isSc ? '收购及转让' : '收購及轉讓', item: 'https://www.sandbox.ceo/mso/transfer' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: localeUrl('/mso', locale) },
+        { name: isEn ? 'Acquisition & Transfer' : isSc ? '收购及转让' : '收購及轉讓', item: localeUrl('/mso/transfer', locale) },
       ]} />
       <FaqPageJsonLd faqs={faqs} />
       <SiteHeader locale={locale} waNumber={waNumber} />

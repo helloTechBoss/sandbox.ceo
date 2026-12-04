@@ -6,7 +6,7 @@ import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
 import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/compliance', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/compliance', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/compliance', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -165,8 +165,8 @@ export default async function CompliancePage({
         url="/compliance"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'AML & Ongoing Compliance' : isSc ? 'AML及持续合规' : 'AML及持續合規', item: 'https://www.sandbox.ceo/compliance' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'AML & Ongoing Compliance' : isSc ? 'AML及持续合规' : 'AML及持續合規', item: localeUrl('/compliance', locale) },
       ]} />
       {Object.values(faqsBySubTab).flat().length > 0 && (
         <FaqPageJsonLd faqs={Object.values(faqsBySubTab).flat()} />

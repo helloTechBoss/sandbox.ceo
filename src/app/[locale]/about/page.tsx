@@ -5,7 +5,7 @@ import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
 import { prisma } from '@/lib/prisma';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import { getWhatsappNumber } from '@/lib/cached';
 
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('about', lk, {
-    title: isEn ? 'About Us: Former Bank Compliance Officers' : isSc ? '关于Sandbox Group | 前银行合规主任' : '關於Sandbox Group | 前銀行合規主任',
+    title: isEn ? 'About Us: Former Bank Compliance Officers' : isSc ? '关于我们 | 前银行合规主任' : '關於我們 | 前銀行合規主任',
     description: isEn
       ? 'Founded by former banking compliance officers and MLROs, Sandbox Group supports MSOs, fund managers and fintech firms with Hong Kong licensing and AML.'
       : isSc
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/about', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/about', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/about', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -125,8 +125,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <>
       <OrgJsonLd />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'About Us' : isSc ? '关于我们' : '關於我們', item: 'https://www.sandbox.ceo/about' },
+        { name: isEn ? 'Home' : isSc ? '主页' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'About Us' : isSc ? '关于我们' : '關於我們', item: localeUrl('/about', locale) },
       ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <style>{`

@@ -6,7 +6,7 @@ import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
 import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/licensing', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/licensing', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/licensing', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -172,8 +172,8 @@ export default async function LicensingPage({
         url="/licensing"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'SFC & Cross-border Licensing' : isSc ? 'SFC及跨境牌照' : 'SFC及跨境牌照', item: 'https://www.sandbox.ceo/licensing' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'SFC & Cross-border Licensing' : isSc ? 'SFC及跨境牌照' : 'SFC及跨境牌照', item: localeUrl('/licensing', locale) },
       ]} />
       {Object.values(faqsBySubTab).flat().length > 0 && (
         <FaqPageJsonLd faqs={Object.values(faqsBySubTab).flat()} />

@@ -5,6 +5,12 @@ export function localeUrl(path: string, locale: string = 'zh-Hant') {
   return `${BASE}${prefix}${path === '/' ? '' : path}`;
 }
 
+export function ogLocale(locale: string = 'zh-Hant') {
+  if (locale === 'en') return { locale: 'en_HK', alternateLocale: ['zh_HK', 'zh_CN'] };
+  if (locale === 'zh-Hans') return { locale: 'zh_CN', alternateLocale: ['zh_HK', 'en_HK'] };
+  return { locale: 'zh_HK', alternateLocale: ['en_HK', 'zh_CN'] };
+}
+
 export function hreflang(path: string, locale: string = 'zh-Hant') {
   return {
     canonical: localeUrl(path, locale),
@@ -17,9 +23,31 @@ export function hreflang(path: string, locale: string = 'zh-Hant') {
   };
 }
 
+export function openGraphMeta(
+  title: string,
+  description: string,
+  path: string,
+  locale: string = 'zh-Hant',
+) {
+  const { locale: ogLoc, alternateLocale } = ogLocale(locale);
+  return {
+    type: 'website' as const,
+    siteName: 'Sandbox Group',
+    locale: ogLoc,
+    alternateLocale,
+    title,
+    description,
+    url: localeUrl(path, locale),
+    images: ogImage(title),
+  };
+}
+
 export function ogMeta(title: string, description: string, url: string) {
   return {
     type: 'website' as const,
+    siteName: 'Sandbox Group',
+    locale: 'zh_HK',
+    alternateLocale: ['en_HK', 'zh_CN'],
     title,
     description,
     url: `https://www.sandbox.ceo${url}`,

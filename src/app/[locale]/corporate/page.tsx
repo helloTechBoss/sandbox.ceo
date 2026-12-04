@@ -6,7 +6,7 @@ import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
 import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
 import { prisma } from '@/lib/prisma';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/corporate', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/corporate', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/corporate', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -207,8 +207,8 @@ export default async function CorporatePage({
         url="/corporate"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'Corporate Services' : isSc ? '企业服务' : '企業服務', item: 'https://www.sandbox.ceo/corporate' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'Corporate Services' : isSc ? '企业服务' : '企業服務', item: localeUrl('/corporate', locale) },
       ]} />
       {Object.values(faqsBySubTab).flat().length > 0 && (
         <FaqPageJsonLd faqs={Object.values(faqsBySubTab).flat()} />

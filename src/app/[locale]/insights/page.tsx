@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { prisma } from '@/lib/prisma';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import { getPublishedArticles } from '@/lib/articles';
 import { setRequestLocale } from 'next-intl/server';
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/insights', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/insights', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/insights', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -130,9 +130,9 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
                             )}
                           </div>
                         )}
-                        <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', marginBottom: 10, lineHeight: 1.55 }}>
+                        <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', marginBottom: 10, lineHeight: 1.55 }}>
                           {title}
-                        </h3>
+                        </h2>
                         {excerpt && (
                           <p style={{
                             fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: '#64748B', lineHeight: 1.75,

@@ -14,6 +14,11 @@ export const siteMetadata: Metadata = {
   verification: {
     google: 'm6eXofzH_iaWhoWCixuGiV32NqVNn3uR8J2G0cFWYc4',
   },
+  alternates: {
+    types: {
+      'application/rss+xml': 'https://www.sandbox.ceo/feed.xml',
+    },
+  },
   robots: {
     index: true,
     follow: true,

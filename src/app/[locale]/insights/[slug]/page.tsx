@@ -4,8 +4,8 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
 import { prisma } from '@/lib/prisma';
-import { ArticleJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl } from '@/lib/seo';
+import { ArticleJsonLd, BreadcrumbJsonLd, OrgJsonLd } from '@/components/JsonLd';
+import { hreflang, localeUrl, ogLocale } from '@/lib/seo';
 import { getArticleBySlug, getPublishedArticles } from '@/lib/articles';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -33,17 +33,25 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   if (!article) return { title: 'Article Not Found', robots: { index: false } };
   const title = article.title[lk] ?? '';
   const description = article.excerpt[lk] ?? '';
+  const { locale: ogLoc, alternateLocale } = ogLocale(locale);
+  const effectiveModified =
+    article.publishedAt && article.updatedAt < article.publishedAt
+      ? article.publishedAt
+      : article.updatedAt;
   return {
     title: title.length > 44 ? { absolute: title } : title,
     description: snippet(description),
     alternates: hreflang(`/insights/${slug}`, locale),
     openGraph: {
       type: 'article',
+      siteName: 'Sandbox Group',
+      locale: ogLoc,
+      alternateLocale,
       title,
       description,
       url: localeUrl(`/insights/${slug}`, locale),
       publishedTime: article.publishedAt?.toISOString(),
-      modifiedTime: article.updatedAt.toISOString(),
+      modifiedTime: effectiveModified.toISOString(),
       authors: ['Sandbox Group Compliance Team'],
       images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: title }],
     },
@@ -87,6 +95,12 @@ export default async function ArticlePage({
 
   return (
     <>
+      <OrgJsonLd />
+      <BreadcrumbJsonLd items={[
+        { name: isEn ? 'Home' : isSc ? '主页' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'Insights' : isSc ? '专业见解' : '專業見解', item: localeUrl('/insights', locale) },
+        { name: title, item: localeUrl(`/insights/${slug}`, locale) },
+      ]} />
       <ArticleJsonLd title={title} description={excerpt} slug={slug} publishedAt={article.publishedAt} modifiedAt={article.updatedAt} url={localeUrl(`/insights/${slug}`, locale)} inLanguage={locale} section={cat} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>

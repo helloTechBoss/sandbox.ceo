@@ -9,10 +9,25 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Default locale prefix normalization (308 permanent instead of 307 temporary)
+      { source: '/zh-Hant', destination: '/', permanent: true },
+      { source: '/zh-Hant/:path*', destination: '/:path*', permanent: true },
+
+      // Legacy TCSP URLs
       { source: '/tcsp', destination: '/corporate', permanent: true },
       { source: '/en/tcsp', destination: '/en/corporate', permanent: true },
       { source: '/zh-Hans/tcsp', destination: '/zh-Hans/corporate', permanent: true },
-      { source: '/zh-Hant/tcsp', destination: '/corporate', permanent: true },
+
+      // Legacy 404 slugs detected in Google Search Console
+      { source: '/mso-licence', destination: '/mso', permanent: true },
+      { source: '/mso-licence/cost', destination: '/mso/new-application', permanent: true },
+      { source: '/mso-licence/requirements', destination: '/mso/new-application', permanent: true },
+      { source: '/mso-licence/application', destination: '/mso/new-application', permanent: true },
+      { source: '/mso-licence/renewal', destination: '/mso/renewal', permanent: true },
+      { source: '/sfc-licence', destination: '/licensing', permanent: true },
+      { source: '/corporate-services', destination: '/corporate', permanent: true },
+      { source: '/aml-compliance', destination: '/compliance', permanent: true },
+      { source: '/professional-insights', destination: '/insights', permanent: true },
     ];
   },
   images: {

@@ -5,7 +5,7 @@ import CorporateCalculator from '@/components/CorporateCalculator';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import SiteFooter from '@/components/SiteFooter';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     title: seo.title,
     description: seo.description,
     alternates: hreflang('/quotation/corporate', locale),
-    openGraph: { type: 'website', title: seo.title, description: seo.description, url: localeUrl('/quotation/corporate', locale), images: ogImage(seo.title) },
+    openGraph: openGraphMeta(seo.title, seo.description, '/quotation/corporate', locale),
   };
 }
 

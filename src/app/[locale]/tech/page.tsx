@@ -5,7 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/tech', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/tech', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/tech', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -117,8 +117,8 @@ export default async function TechPage({ params }: { params: Promise<{ locale: L
         url="/tech"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'RegTech Solutions' : isSc ? '合规科技' : '合規科技', item: 'https://www.sandbox.ceo/tech' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'RegTech Solutions' : isSc ? '合规科技' : '合規科技', item: localeUrl('/tech', locale) },
       ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>

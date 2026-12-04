@@ -20,20 +20,26 @@ export type SiteArticle = {
 
 // Articles maintained in code (src/content/insights-articles.json). A database
 // article with the same slug, created in /admin, takes precedence.
-const CODE_ARTICLES: SiteArticle[] = codeArticles.map(a => ({
-  id: `code-${a.slug}`,
-  slug: a.slug,
-  category: a.category,
-  categoryColor: a.categoryColor,
-  title: a.title,
-  excerpt: a.excerpt,
-  body: a.body,
-  ctaLabel: a.ctaLabel,
-  ctaWhatsappMessage: a.ctaWhatsappMessage,
-  publishedAt: new Date(`${a.publishedAt}T09:00:00+08:00`),
-  updatedAt: new Date('2026-10-28T09:00:00+08:00'),
-  order: 0,
-}));
+const CODE_ARTICLES: SiteArticle[] = codeArticles.map(a => {
+  const publishedAt = new Date(`${a.publishedAt}T09:00:00+08:00`);
+  const rawUpdated = (a as { updatedAt?: string }).updatedAt
+    ? new Date(`${(a as { updatedAt?: string }).updatedAt}T09:00:00+08:00`)
+    : publishedAt;
+  return {
+    id: `code-${a.slug}`,
+    slug: a.slug,
+    category: a.category,
+    categoryColor: a.categoryColor,
+    title: a.title,
+    excerpt: a.excerpt,
+    body: a.body,
+    ctaLabel: a.ctaLabel,
+    ctaWhatsappMessage: a.ctaWhatsappMessage,
+    publishedAt,
+    updatedAt: rawUpdated < publishedAt ? publishedAt : rawUpdated,
+    order: 0,
+  };
+});
 
 // Corrects a known factual error in a legacy database article: Hong Kong Customs is
 // the Customs and Excise Department (C&ED), not "關稅及邊境保護局 (CSTB)".
@@ -70,7 +76,7 @@ function fromDb(a: DbArticle): SiteArticle {
     ctaLabel: correctTri(a.ctaLabel),
     ctaWhatsappMessage: a.ctaWhatsappMessage,
     publishedAt: a.publishedAt,
-    updatedAt: a.updatedAt,
+    updatedAt: a.publishedAt && a.updatedAt < a.publishedAt ? a.publishedAt : a.updatedAt,
     order: a.order,
   };
 }

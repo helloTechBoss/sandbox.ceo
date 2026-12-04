@@ -5,7 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('contact', lk, {
-    title: isEn ? 'Free Compliance Consultation via WhatsApp' : isSc ? '免费合规咨询香港 | WhatsApp Sandbox Group' : '免費合規諮詢香港 | WhatsApp Sandbox Group',
+    title: isEn ? 'Free Compliance Consultation via WhatsApp' : isSc ? '免费合规咨询香港 | WhatsApp 即时查询' : '免費合規諮詢香港 | WhatsApp 即時查詢',
     description: isEn
       ? 'Free initial compliance and licensing consultation via WhatsApp. MSO, SFC, AML and corporate questions answered by former compliance officers.'
       : isSc
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/contact', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/contact', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/contact', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -46,8 +46,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <>
       <OrgJsonLd />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'Contact Us' : isSc ? '联络我们' : '聯絡我們', item: 'https://www.sandbox.ceo/contact' },
+        { name: isEn ? 'Home' : isSc ? '主页' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'Contact Us' : isSc ? '联络我们' : '聯絡我們', item: localeUrl('/contact', locale) },
       ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>

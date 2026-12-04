@@ -1,23 +1,41 @@
 const BASE = 'https://www.sandbox.ceo';
 
+export function WebSiteJsonLd() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Sandbox Group',
+    alternateName: ['Sandbox.CEO', 'Sandbox Corporate Services'],
+    url: BASE,
+    inLanguage: ['zh-Hant', 'en', 'zh-Hans'],
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sandbox Group',
+      url: BASE,
+    },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
+
 export function OrgJsonLd() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness', 'FinancialService'],
     name: 'Sandbox Group',
-    alternateName: ['Tech Boss Limited', 'Sandbox.CEO'],
+    legalName: 'Tech Boss Limited',
+    alternateName: ['Sandbox Corporate Services', 'Tech Boss Limited', 'Sandbox.CEO'],
     url: BASE,
     logo: `${BASE}/logo.png`,
-    image: `${BASE}/og-default.png`,
-    description: 'Hong Kong compliance and licensing specialists — MSO, SFC, AML, corporate services and RegTech solutions.',
+    image: `${BASE}/opengraph-image`,
+    description: 'Hong Kong compliance and licensing specialists — MSO, SFC, AML, TCSP corporate services and RegTech solutions.',
     telephone: '+85292318254',
+    email: 'hello@sandbox.ceo',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Room 1002B, 10/F, Metro Centre II, 21 Lam Hing Street',
       addressLocality: 'Kowloon Bay',
       addressRegion: 'Kowloon',
       addressCountry: 'HK',
-      postalCode: '',
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
@@ -29,9 +47,27 @@ export function OrgJsonLd() {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       telephone: '+85292318254',
+      email: 'hello@sandbox.ceo',
       availableLanguage: ['Chinese', 'English'],
     },
-    sameAs: [],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Trust or Company Service Provider (TCSP) Licence',
+      identifier: 'TC011116',
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Companies Registry, Hong Kong SAR',
+      },
+    },
+    knowsAbout: [
+      'Hong Kong MSO Licence Application & Renewal',
+      'Money Service Operator (MSO) Acquisition & Form 4 Approval',
+      'SFC Licensing Hong Kong (Type 1–9)',
+      'AML/CFT Compliance & Independent AML Audits',
+      'Hong Kong TCSP & Company Secretarial Services',
+      'DPMS Registration Hong Kong',
+      'Regulatory Technology (RegTech)',
+    ],
     areaServed: { '@type': 'Country', name: 'Hong Kong' },
     serviceArea: { '@type': 'Country', name: 'Hong Kong' },
   };
@@ -44,7 +80,7 @@ export function ServiceJsonLd({ name, description, url }: { name: string; descri
     '@type': 'Service',
     name,
     description,
-    url: `${BASE}${url}`,
+    url: url.startsWith('http') ? url : `${BASE}${url}`,
     provider: {
       '@type': 'Organization',
       name: 'Sandbox Group',
@@ -88,6 +124,10 @@ export function ArticleJsonLd({ title, description, slug, publishedAt, modifiedA
   url?: string; inLanguage?: string; section?: string;
 }) {
   const pageUrl = url ?? `${BASE}/insights/${slug}`;
+  const effectiveModified =
+    publishedAt && modifiedAt && modifiedAt < publishedAt
+      ? publishedAt
+      : (modifiedAt ?? publishedAt);
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -99,7 +139,7 @@ export function ArticleJsonLd({ title, description, slug, publishedAt, modifiedA
     articleSection: section || undefined,
     image: `${BASE}/opengraph-image`,
     datePublished: publishedAt?.toISOString(),
-    dateModified: modifiedAt?.toISOString() ?? publishedAt?.toISOString(),
+    dateModified: effectiveModified?.toISOString(),
     author: { '@type': 'Organization', name: 'Sandbox Group Compliance Team', url: `${BASE}/about` },
     publisher: {
       '@type': 'Organization',

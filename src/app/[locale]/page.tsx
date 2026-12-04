@@ -7,7 +7,8 @@ import HomeAnimations from '@/components/HomeAnimations';
 import { prisma } from '@/lib/prisma';
 import { getPublishedArticles } from '@/lib/articles';
 import { setRequestLocale } from 'next-intl/server';
-import { OrgJsonLd } from '@/components/JsonLd';
+import { OrgJsonLd, WebSiteJsonLd } from '@/components/JsonLd';
+import { hreflang, openGraphMeta } from '@/lib/seo';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 
@@ -27,22 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     title: { absolute: title },
     description,
     keywords: ['Sandbox Group', 'MSO牌照香港', 'SFC牌照申請', 'AML合規', '公司秘書', 'RegTech', '合規顧問香港', 'MSO licensing Hong Kong', 'SFC licence', 'AML compliance Hong Kong', 'company secretary Hong Kong', 'compliance consultant', 'sandbox.ceo'],
-    alternates: {
-      canonical: locale === 'zh-Hant' ? 'https://www.sandbox.ceo/' : `https://www.sandbox.ceo/${locale}`,
-      languages: {
-        'zh-Hant': 'https://www.sandbox.ceo/',
-        'en': 'https://www.sandbox.ceo/en',
-        'zh-Hans': 'https://www.sandbox.ceo/zh-Hans',
-        'x-default': 'https://www.sandbox.ceo/',
-      },
-    },
-    openGraph: {
-      type: 'website',
-      title,
-      description,
-      url: locale === 'zh-Hant' ? 'https://www.sandbox.ceo/' : `https://www.sandbox.ceo/${locale}`,
-      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: title }],
-    },
+    alternates: hreflang('/', locale),
+    openGraph: openGraphMeta(title, description, '/', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -86,6 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   return (
     <>
       <OrgJsonLd />
+      <WebSiteJsonLd />
       {/* Scroll progress bar */}
       <div id="sb-progress" aria-hidden="true" style={{ position:'fixed', top:0, left:0, height:3, width:0, background:'linear-gradient(90deg,#EF4444,#C9A84C)', zIndex:9999, transition:'width .1s linear', pointerEvents:'none' }} />
       <SiteHeader locale={locale} waNumber={waNumber} />
@@ -116,11 +104,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {isEn ? 'Hong Kong' : '香港'} · {isEn ? 'Compliance & Licensing Experts' : isSc ? '合规与牌照申请专家' : '合規與牌照申請專家'}
                 </span>
               </div>
-              <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(2.4rem,5.5vw,4rem)', color: '#fff', letterSpacing: '.04em', lineHeight: 1.05, marginBottom: 14 }}>
+              <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(2.4rem,5.5vw,4rem)', color: '#fff', letterSpacing: '.04em', lineHeight: 1.05, marginBottom: 16 }}>
                 SANDBOX<br /><span style={{ color: '#EF4444' }}>GROUP</span>
-                <span style={{ display: 'block', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: 'clamp(1rem,2.2vw,1.35rem)', letterSpacing: '.02em', lineHeight: 1.5, color: '#fff', marginTop: 16 }}>
-                  {isEn ? 'Hong Kong MSO, TCSP & Virtual Asset Licensing and AML Compliance' : isSc ? '香港 MSO、TCSP 及虚拟资产牌照申请与 AML 合规服务' : '香港 MSO、TCSP 及虛擬資產牌照申請與 AML 合規服務'}
-                </span>
+              </div>
+              <h1 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: 'clamp(1rem,2.2vw,1.35rem)', letterSpacing: '.02em', lineHeight: 1.5, color: '#fff', marginBottom: 14 }}>
+                {isEn ? 'Hong Kong MSO, TCSP & Virtual Asset Licensing and AML Compliance' : isSc ? '香港 MSO、TCSP 及虚拟资产牌照申请与 AML 合规服务' : '香港 MSO、TCSP 及虛擬資產牌照申請與 AML 合規服務'}
               </h1>
               <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: 'clamp(1rem,2vw,1.3rem)', color: '#E8D28A', marginBottom: 10 }}>
                 {heroTagline || (isEn ? 'Your Compliance & Business Growth Partner' : isSc ? '您的合规与业务增长伙伴' : '您的合規與業務增長夥伴')}
@@ -135,7 +123,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <a href={waMso} target="_blank" rel="noopener noreferrer" style={btnRed} className="magnet-btn">
                   <WaIcon /> {isEn ? 'Free WhatsApp Consult' : isSc ? '免费 WhatsApp 咨询' : '免費 WhatsApp 諮詢'}
                 </a>
-                <a href="/about" style={btnGhost}>{isEn ? 'About Our Team' : isSc ? '认识我们的团队' : '認識我們的團隊'}</a>
+                <a href={`${lp}/about`} style={btnGhost}>{isEn ? 'About Our Team' : isSc ? '认识我们的团队' : '認識我們的團隊'}</a>
               </div>
               {/* Stats */}
               <div className="hero-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: 'rgba(255,255,255,.15)', border: '1px solid rgba(255,255,255,.15)', marginTop: 40 }}>
@@ -492,7 +480,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               }}>
                 <WaIcon /> {isEn ? 'WhatsApp Now' : isSc ? '立即 WhatsApp' : '立即 WhatsApp'}
               </a>
-              <a href="/contact" style={{
+              <a href={`${lp}/contact`} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 8,
                 border: '2px solid rgba(255,255,255,.6)', color: '#fff', padding: '11px 22px',
                 fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.9rem', fontWeight: 700,

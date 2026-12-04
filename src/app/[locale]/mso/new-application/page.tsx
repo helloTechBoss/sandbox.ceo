@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import { getWhatsappNumber } from '@/lib/cached';
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/mso/new-application', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/mso/new-application', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/mso/new-application', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -81,9 +81,9 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
         url="/mso/new-application"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: 'https://www.sandbox.ceo/mso' },
-        { name: isEn ? 'New Application' : isEn ? 'New Application' : '新牌申請', item: 'https://www.sandbox.ceo/mso/new-application' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: localeUrl('/mso', locale) },
+        { name: isEn ? 'New Application' : isEn ? 'New Application' : '新牌申請', item: localeUrl('/mso/new-application', locale) },
       ]} />
       <FaqPageJsonLd faqs={faqs} />
       <SiteHeader locale={locale} waNumber={waNumber} />

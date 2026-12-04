@@ -5,7 +5,7 @@ import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
 import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
-import { hreflang, localeUrl, ogImage } from '@/lib/seo';
+import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import { getWhatsappNumber, getPageFaqs } from '@/lib/cached';
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description,
     keywords,
     alternates: hreflang('/mso', locale),
-    openGraph: { type: 'website', title, description, url: localeUrl('/mso', locale), images: ogImage(title) },
+    openGraph: openGraphMeta(title, description, '/mso', locale),
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -116,8 +116,8 @@ export default async function MsoPage({
         url="/mso"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: 'https://www.sandbox.ceo' },
-        { name: isEn ? 'MSO Licence Application' : 'MSO牌照申請', item: 'https://www.sandbox.ceo/mso' },
+        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'MSO Licence Application' : 'MSO牌照申請', item: localeUrl('/mso', locale) },
       ]} />
       <FaqPageJsonLd faqs={faqItems.length > 0 ? faqItems : FAQ_NEW} />
       <SiteHeader locale={locale} waNumber={waNumber} />
