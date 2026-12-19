@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       { source: '/zh-Hant', destination: '/', permanent: true },
       { source: '/zh-Hant/:path*', destination: '/:path*', permanent: true },
 
+      // Compliance tab renamed to Inspection Readiness
+      { source: '/compliance', has: [{ type: 'query', key: 'tab', value: 'audit' }], destination: '/compliance?tab=readiness', permanent: true },
+      { source: '/:locale(en|zh-Hans)/compliance', has: [{ type: 'query', key: 'tab', value: 'audit' }], destination: '/:locale/compliance?tab=readiness', permanent: true },
+
       // Legacy TCSP URLs
       { source: '/tcsp', destination: '/corporate', permanent: true },
       { source: '/en/tcsp', destination: '/en/corporate', permanent: true },

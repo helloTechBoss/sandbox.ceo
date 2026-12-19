@@ -42,9 +42,7 @@ export default async function CompliancePage({ params, searchParams }: {
   const { locale } = await params;
   const { tab } = await searchParams;
   const t = (tc: string, en: string, sc: string) => tri(locale, tc, en, sc);
-  // Links saved before the tab was renamed still land on the right content.
-  const requested = tab === 'audit' ? 'readiness' : tab;
-  const activeTab = requested && TAB_KEYS.includes(requested) ? requested : 'overview';
+  const activeTab = tab && TAB_KEYS.includes(tab) ? tab : 'overview';
 
   const lk = locale === 'en' ? 'en' : locale === 'zh-Hans' ? 'sc' : 'tc';
   const [waNumber, dbFaqs] = await Promise.all([getWhatsappNumber(), getPageFaqsBySubTab('compliance')]);
