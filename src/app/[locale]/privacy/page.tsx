@@ -1,131 +1,115 @@
 export const revalidate = 300;
+import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import { getWhatsappNumber } from '@/lib/cached';
 import { hreflang } from '@/lib/seo';
-import SiteFooter from '@/components/SiteFooter';
-import type { Metadata } from 'next';
+import { tri, type Locale } from '@/components/ServiceUI';
 
-type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
+type Text = [tc: string, en: string, sc: string];
+const SECTIONS: { title: Text; body?: Text[]; list?: Text[] }[] = [
+  {
+    title: ['適用範圍', 'Who this covers', '适用范围'],
+    body: [
+      ['本政策說明 Tech Boss Limited（以 Sandbox Group 名義營運，下稱「我們」）如何處理透過 www.sandbox.ceo 及相關服務收集的個人資料。', 'This policy explains how Tech Boss Limited, trading as Sandbox Group ("we"), handles personal data collected through www.sandbox.ceo and our services.', '本政策说明 Tech Boss Limited（以 Sandbox Group 名义营运，下称「我们」）如何处理通过 www.sandbox.ceo 及相关服务收集的个人资料。'],
+    ],
+  },
+  {
+    title: ['我們收集的資料', 'What we collect', '我们收集的资料'],
+    list: [
+      ['查詢：姓名、電話號碼、電郵地址、所查詢的服務及訊息內容。', 'Enquiries: your name, phone number, email address, the service you ask about and your message.', '咨询：姓名、电话号码、电邮地址、所咨询的服务及信息内容。'],
+      ['會員登記及訂單：姓名、電郵地址、電話號碼、已選服務及付款狀態。', 'Member registration and orders: your name, email address, phone number, the services chosen and payment status.', '会员注册及订单：姓名、电邮地址、电话号码、已选服务及付款状态。'],
+      ['服務文件：付款後為辦理服務而提交的公司資料及身份證明等文件。', 'Service documents: company details, identity documents and other files you submit after payment so we can carry out the service.', '服务文件：付款后为办理服务而提交的公司资料及身份证明等文件。'],
+      ['網站使用：瀏覽頁面、裝置及瀏覽器資料，以及是否按下 WhatsApp 連結。', 'Website use: pages visited, device and browser information, and whether you click a WhatsApp link.', '网站使用：浏览页面、设备及浏览器资料，以及是否按下 WhatsApp 链接。'],
+    ],
+  },
+  {
+    title: ['使用目的', 'How we use it', '使用目的'],
+    body: [
+      ['我們使用資料以回覆查詢、提供所需服務、處理訂單及付款、發送與服務有關的通知、改善網站，以及符合法律及監管要求。', 'We use your data to answer enquiries, provide the services you ask for, process orders and payments, send service notices, improve the website, and meet legal and regulatory requirements.', '我们使用资料以回复咨询、提供所需服务、处理订单及付款、发送与服务有关的通知、改善网站，以及符合法律及监管要求。'],
+      ['未經您同意，我們不會把您的個人資料用於直接促銷。', 'We will not use your personal data for direct marketing without your consent.', '未经您同意，我们不会把您的个人资料用于直接促销。'],
+    ],
+  },
+  {
+    title: ['為我們處理資料的服務供應商', 'Providers that process data for us', '为我们处理资料的服务供应商'],
+    body: [
+      ['以下供應商會因應其服務處理部分資料，部分可能位於香港以外地區：', 'These providers handle some data in order to deliver their service. Some may be outside Hong Kong:', '以下供应商会因应其服务处理部分资料，部分可能位于香港以外地区：'],
+    ],
+    list: [
+      ['Stripe：處理網上付款。您的信用卡資料直接交予 Stripe，我們不會儲存完整卡號。', 'Stripe: online payments. Your card details go directly to Stripe, and we do not store full card numbers.', 'Stripe：处理网上付款。您的信用卡资料直接交予 Stripe，我们不会储存完整卡号。'],
+      ['Google Analytics：統計網站使用情況，會使用 Cookie。', 'Google Analytics: website usage statistics. It uses cookies.', 'Google Analytics：统计网站使用情况，会使用 Cookie。'],
+      ['Google Fonts：載入網頁字型時會接收您的 IP 地址。', 'Google Fonts: receives your IP address when page fonts load.', 'Google Fonts：载入网页字体时会接收您的 IP 地址。'],
+      ['Resend：發送確認及通知電郵。', 'Resend: sends confirmation and notification emails.', 'Resend：发送确认及通知电邮。'],
+      ['Vercel 及雲端資料庫供應商：寄存網站、上載文件及記錄。', 'Vercel and our cloud database provider: host the website, uploaded files and records.', 'Vercel 及云端数据库供应商：托管网站、上传文件及记录。'],
+      ['WhatsApp：當您選擇以 WhatsApp 聯絡我們時，訊息亦受 WhatsApp 的條款規管。', 'WhatsApp: if you choose to message us there, WhatsApp\'s own terms also apply.', 'WhatsApp：当您选择以 WhatsApp 联络我们时，信息亦受 WhatsApp 的条款规管。'],
+    ],
+  },
+  {
+    title: ['其他披露', 'Other disclosure', '其他披露'],
+    body: [
+      ['我們不會出售您的個人資料。除上述供應商外，我們只會在辦理您委託的服務（例如向監管機構或公司註冊處遞交申請）、得到您同意，或法律要求時披露資料。', 'We do not sell your personal data. Apart from the providers above, we disclose it only to carry out work you have asked for (such as filing with a regulator or the Companies Registry), with your consent, or where the law requires it.', '我们不会出售您的个人资料。除上述供应商外，我们只会在办理您委托的服务（例如向监管机构或公司注册处递交申请）、得到您同意，或法律要求时披露资料。'],
+    ],
+  },
+  {
+    title: ['Cookie', 'Cookies', 'Cookie'],
+    body: [
+      ['網站使用 Google Analytics 的 Cookie 統計瀏覽情況，並在您的瀏覽器儲存會員登記狀態。您可在瀏覽器設定中封鎖或刪除 Cookie，網站主要內容仍可瀏覽。', 'The site uses Google Analytics cookies to measure visits, and stores your member sign-in details in your browser. You can block or delete these in your browser settings and still read the site.', '网站使用 Google Analytics 的 Cookie 统计浏览情况，并在您的浏览器储存会员登录状态。您可在浏览器设置中封锁或删除 Cookie，网站主要内容仍可浏览。'],
+    ],
+  },
+  {
+    title: ['保障及保留', 'Security and retention', '保障及保留'],
+    body: [
+      ['我們採取合理的技術及管理措施保護個人資料。客戶資料一般於服務結束後保留七年，以符合法律及業務需要。', 'We take reasonable technical and organisational measures to protect personal data. Client records are generally kept for seven years after a service ends, to meet legal and business needs.', '我们采取合理的技术及管理措施保护个人资料。客户资料一般于服务结束后保留七年，以符合法律及业务需要。'],
+    ],
+  },
+  {
+    title: ['您的權利', 'Your rights', '您的权利'],
+    body: [
+      ['根據《個人資料（私隱）條例》（第 486 章），您有權查閱及更正我們持有的個人資料。請以下列方式聯絡我們提出要求。', 'Under the Personal Data (Privacy) Ordinance (Cap. 486), you may ask to see and correct the personal data we hold about you. Use the contact details below to make a request.', '根据《个人资料（私隐）条例》（第 486 章），您有权查阅及更正我们持有的个人资料。请以下列方式联络我们提出要求。'],
+    ],
+  },
+];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  const isEn = locale === 'en';
-  const isSc = locale === 'zh-Hans';
   return {
-    title: isEn ? 'Privacy Policy | Sandbox Group' : isSc ? '隐私政策 | Sandbox Group' : '私隱政策 | Sandbox Group',
-    description: isEn ? 'Privacy Policy for Sandbox Group compliance and licensing services.' : isSc ? 'Sandbox Group 合规及牌照服务隐私政策。' : 'Sandbox Group 合規及牌照服務私隱政策。',
+    title: tri(locale, ...(['私隱政策', 'Privacy Policy', '隐私政策'] as Text)),
+    description: tri(locale, ...(['Sandbox Group 如何收集、使用及保護您的個人資料。', 'How Sandbox Group collects, uses and protects your personal data.', 'Sandbox Group 如何收集、使用及保护您的个人资料。'] as Text)),
     alternates: hreflang('/privacy', locale),
   };
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
-  const isEn = locale === 'en';
-  const isSc = locale === 'zh-Hans';
-
-  const waNum = await getWhatsappNumber().then((value) => ({ value }));
-  const waNumber = waNum?.value || '+85292318254';
+  const tx = (text: Text) => tri(locale, ...text);
+  const waNumber = await getWhatsappNumber();
 
   return (
     <>
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>
-        <section style={{ background: '#0F2557', padding: '48px 24px' }}>
-          <div style={{ maxWidth: 800, margin: '0 auto' }}>
-            <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: '#fff', marginBottom: 8 }}>
-              {isEn ? 'Privacy Policy' : isSc ? '隐私政策' : '私隱政策'}
-            </h1>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.85rem', color: 'rgba(255,255,255,.6)' }}>
-              {isEn ? 'Last updated: January 2024' : isSc ? '最后更新：2024年1月' : '最後更新：2024年1月'}
-            </p>
+        <section className="sg-hero">
+          <div className="sg-wrap" style={{ padding: '52px 24px' }}>
+            <h1 className="sg-hero__title">{tx(['私隱政策', 'Privacy Policy', '隐私政策'])}</h1>
+            <p className="sg-hero__intro">{tx(['最後更新：2026 年 12 月 19 日', 'Last updated: 19 December 2026', '最后更新：2026 年 12 月 19 日'])}</p>
           </div>
         </section>
-
-        <section style={{ padding: '60px 24px' }}>
-          <div style={{ maxWidth: 800, margin: '0 auto', background: '#fff', padding: '48px' }}>
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'Information We Collect' : isSc ? '收集的资料' : '收集的資料'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'We collect personal information you provide, including name, phone number, email address, and business details, in order to provide services and follow up on enquiries.'
-                : isSc
-                ? '我们收集您提供的个人资料，包括姓名、电话号码、电邮地址及业务详情，以便提供服务及跟进查询。'
-                : '我們收集您提供的個人資料，包括姓名、電話號碼、電郵地址及業務詳情，以便提供服務及跟進查詢。'}
-            </p>
-
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'How We Use Your Information' : isSc ? '资料使用' : '資料使用'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'Your information is used only for: providing requested services; responding to enquiries; sending service-related notifications; and complying with legal and regulatory requirements.'
-                : isSc
-                ? '您的资料仅用于以下目的：提供所申请的服务；回覆查询；发送服务相关通知；符合法律及监管要求。'
-                : '您的資料僅用於以下目的：提供所申請的服務；回覆查詢；發送服務相關通知；符合法律及監管要求。'}
-            </p>
-
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'Data Protection' : isSc ? '资料保护' : '資料保護'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'The Company takes reasonable technical and organisational measures to protect your personal data against unauthorised access, disclosure, or destruction.'
-                : isSc
-                ? '本公司采取合理的技术及组织措施保护您的个人资料，防止未经授权的存取、披露或损毁。'
-                : '本公司採取合理的技術及組織措施保護您的個人資料，防止未經授權的存取、披露或損毀。'}
-            </p>
-
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'Data Retention' : isSc ? '资料保留' : '資料保留'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'We retain your personal data in accordance with Hong Kong legal requirements and business needs. Generally, client data is retained for seven years after the end of services.'
-                : isSc
-                ? '我们根据香港法律要求及业务需要保留您的个人资料。一般而言，客户资料保留期为服务结束后七年。'
-                : '我們根據香港法律要求及業務需要保留您的個人資料。一般而言，客戶資料保留期為服務結束後七年。'}
-            </p>
-
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'Third-Party Disclosure' : isSc ? '第三方披露' : '第三方披露'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'Except as required by law, the Company will not sell, transfer, or disclose your personal data to any third party.'
-                : isSc
-                ? '除法律要求外，本公司不会将您的个人资料出售、转让或披露予任何第三方。'
-                : '除法律要求外，本公司不會將您的個人資料出售、轉讓或披露予任何第三方。'}
-            </p>
-
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'Your Rights' : isSc ? '您的权利' : '您的權利'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'Under the Personal Data (Privacy) Ordinance (Cap. 486), you have the right to access and correct your personal data held by the Company. To exercise this right, please contact us.'
-                : isSc
-                ? '根据《个人资料（私隐）条例》（第486章），您有权查阅及更正本公司持有的您的个人资料。如需行使此权利，请联络我们。'
-                : '根據《個人資料（私隱）條例》（第486章），您有權查閱及更正本公司持有的您的個人資料。如需行使此權利，請聯絡我們。'}
-            </p>
-
-            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', paddingBottom: 10, borderBottom: '1px solid #E2E8F0', marginBottom: 12, marginTop: 32 }}>
-              {isEn ? 'Contact Us' : isSc ? '联络我们' : '聯絡我們'}
-            </h2>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
-              {isEn
-                ? 'If you have any questions about this Privacy Policy, please contact us at:'
-                : isSc
-                ? '如对本私隐政策有任何疑问，请透过以下方式联络我们：'
-                : '如對本私隱政策有任何疑問，請透過以下方式聯絡我們：'}
-            </p>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85, marginTop: 12 }}>
-              Email: <a href="mailto:info@sandbox.ceo" style={{ color: '#0F2557' }}>info@sandbox.ceo</a>
-              <br />
-              WhatsApp: <a href={`https://wa.me/${waNumber.replace(/\D/g, '')}`} style={{ color: '#0F2557' }}>+852 9231 8254</a>
-            </p>
-          </div>
-        </section>
+        <div className="sg-legal">
+          {SECTIONS.map(s => (
+            <section key={s.title[1]}>
+              <h2>{tx(s.title)}</h2>
+              {s.body?.map(b => <p key={b[1]}>{tx(b)}</p>)}
+              {s.list && <ul>{s.list.map(l => <li key={l[1]}>{tx(l)}</li>)}</ul>}
+            </section>
+          ))}
+          <h2>{tx(['聯絡我們', 'Contact us', '联络我们'])}</h2>
+          <p>
+            Tech Boss Limited (Sandbox Group)<br />
+            {tx(['香港九龍灣臨興街21號美羅中心二期10樓1002B室', 'Room 1002B, 10/F, Metro Centre II, 21 Lam Hing Street, Kowloon Bay, Hong Kong', '香港九龙湾临兴街21号美罗中心二期10楼1002B室'])}<br />
+            {tx(['電郵', 'Email', '电邮'])}: <a href="mailto:hello@sandbox.ceo">hello@sandbox.ceo</a><br />
+            WhatsApp: <a href={`https://wa.me/${waNumber.replace(/\D/g, '')}`}>+852 9231 8254</a>
+          </p>
+        </div>
       </main>
       <SiteFooter locale={locale} waNumber={waNumber} />
     </>

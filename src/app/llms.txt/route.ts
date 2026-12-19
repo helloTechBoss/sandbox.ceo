@@ -6,7 +6,7 @@ const BASE = 'https://www.sandbox.ceo';
 
 const HEADER = `# Sandbox Group (sandbox.ceo)
 
-> Hong Kong compliance, licensing and corporate services provider (also listed on Google Business Profile as Sandbox Corporate Services). Legal entity listed on the website: Tech Boss Limited (Hong Kong TCSP licence TC011116). Services include Money Service Operator (MSO) licence applications, renewals and ready-made MSO acquisition/Form 4 approvals with Hong Kong Customs and Excise Department (C&ED), SFC licensing support, AML/CFT compliance and independent audits, company secretarial and corporate services, and RegTech solutions. Pages are available in Traditional Chinese (default at ${BASE}), English (${BASE}/en) and Simplified Chinese (${BASE}/zh-Hans).
+> Hong Kong compliance, licensing and corporate services provider (also listed on Google Business Profile as Sandbox Corporate Services). Legal entity listed on the website: Tech Boss Limited (Hong Kong TCSP licence TC011116). Services include Money Service Operator (MSO) licence applications, renewals and ready-made MSO acquisition/Form 4 approvals with Hong Kong Customs and Excise Department (C&ED), SFC licensing support, AML/CFT compliance support, company secretarial and corporate services, and RegTech solutions. Pages are available in Traditional Chinese (default at ${BASE}), English (${BASE}/en) and Simplified Chinese (${BASE}/zh-Hans).
 
 ## Full reference & feeds
 - [Extended Markdown summary](${BASE}/llms-full.txt): detailed company facts, MSO fee schedule (effective 15 May 2026), FAQs and full regulatory insights index
@@ -22,9 +22,9 @@ const HEADER = `# Sandbox Group (sandbox.ceo)
 ## Other services (English)
 - [SFC & cross-border licensing](${BASE}/en/licensing)
 - [AML & ongoing compliance](${BASE}/en/compliance)
-- [Compliance training (CPT) marketplace](${BASE}/en/compliance/cpt-marketplace)
+- [Compliance training (CPT) courses](${BASE}/en/compliance/cpt-marketplace)
 - [Corporate services](${BASE}/en/corporate): company incorporation, company secretarial and accounting
-- [Corporate services fee calculator](${BASE}/en/quotation/corporate)
+- [Corporate services fees and quotation](${BASE}/en/quotation/corporate)
 - [Service packages](${BASE}/en/packages)
 - [Compliance technology (RegTech)](${BASE}/en/tech)
 `;

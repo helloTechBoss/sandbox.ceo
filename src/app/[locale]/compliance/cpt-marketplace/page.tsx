@@ -4,6 +4,7 @@ import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
+import { Icon } from '@/components/ServiceUI';
 import SiteFooter from '@/components/SiteFooter';
 import Link from 'next/link';
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   return {
     title: t(locale, 'CPT 持續專業培訓課程 — Sandbox Compliance', 'CPT Training Courses — Sandbox Compliance', 'CPT 持续专业培训课程 — Sandbox Compliance'),
-    description: t(locale, '持續專業培訓課程。即時購買，立即觀看。', 'CPT courses. Buy instantly, watch immediately.', '持续专业培训课程。即时购买，立即观看。'),
+    description: t(locale, 'CPT 持續專業培訓課程，涵蓋 AML/CFT、監管更新及合規實務。歡迎查詢。', 'CPT courses on AML/CFT, regulatory updates and compliance practice. Contact us to enrol.', 'CPT 持续专业培训课程，涵盖 AML/CFT、监管更新及合规实务。欢迎咨询。'),
     alternates: hreflang('/compliance/cpt-marketplace', locale),
   };
 }
@@ -61,16 +62,16 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg,rgba(9,26,62,.95) 0%,rgba(9,26,62,.88) 55%,rgba(9,26,62,.55) 100%)', zIndex: 1 }} />
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
           <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 14 }}>
-            — SANDBOX COMPLIANCE · CPT MARKETPLACE
+            Sandbox Compliance
           </p>
           <h1 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 800, fontSize: 'clamp(1.8rem,4vw,2.6rem)', color: '#fff', lineHeight: 1.15, marginBottom: 12 }}>
             {t(locale, '持續專業培訓課程', 'CPT Training Courses', '持续专业培训课程')}
           </h1>
-          <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: 'rgba(255,255,255,.7)', maxWidth: 560, lineHeight: 1.8, marginBottom: 0 }}>
+          <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: 'rgba(255,255,255,.86)', maxWidth: 560, lineHeight: 1.8, marginBottom: 0 }}>
             {t(locale,
-              'CPT 課程，即購即看。課程涵蓋 AML/CFT、監管更新、ESG 及合規最佳實踐。',
-              'CPT courses. Buy and watch instantly. Topics include AML/CFT, regulatory updates, ESG and compliance best practices.',
-              'CPT 课程，即购即看。课程涵盖 AML/CFT、监管更新、ESG 及合规最佳实践。'
+              '課程涵蓋 AML/CFT、監管更新、ESG 及合規實務。請先查詢，我們會確認課程安排及報名方法。',
+              'Topics include AML/CFT, regulatory updates, ESG and compliance practice. Ask us first and we will confirm the arrangements and how to enrol.',
+              '课程涵盖 AML/CFT、监管更新、ESG 及合规实务。请先咨询，我们会确认课程安排及报名方法。'
             )}
           </p>
         </div>
@@ -90,7 +91,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
           {courses.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
-              <div style={{ fontSize: '3rem', marginBottom: 16 }}>🎓</div>
+              
               <p style={{ fontSize: '1rem', color: '#94A3B8' }}>{t(locale, '課程即將推出，敬請期待。', 'Courses coming soon.', '课程即将推出，敬请期待。')}</p>
             </div>
           ) : (
@@ -107,7 +108,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
                           <img src={c.thumbnailUrl} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (
                           <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="rgba(255,255,255,.2)"><path d="M8 5v14l11-7z"/></svg>
+                            <span style={{ color: 'rgba(255,255,255,.55)', display: 'flex' }}><Icon name="book" size={48} /></span>
                           </div>
                         )}
                         {c.featured && (
@@ -115,11 +116,6 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
                             {t(locale, '精選', 'FEATURED', '精选')}
                           </span>
                         )}
-                        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(239,68,68,.9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
-                          </div>
-                        </div>
                       </div>
 
                       {/* Content */}
@@ -129,7 +125,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 14, borderTop: '1px solid #F1F5F9' }}>
                           <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.15rem', color: '#EF4444' }}>HK${c.price.toLocaleString()}</span>
                           <span style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.8rem', color: '#0F2557', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-                            {t(locale, '立即購買 →', 'Buy Now →', '立即购买 →')}
+                            {t(locale, '課程詳情 →', 'Course details →', '课程详情 →')}
                           </span>
                         </div>
                       </div>

@@ -41,13 +41,13 @@ export async function GET() {
   - Due diligence on existing licensed entity, transaction coordination, and prior approval from Hong Kong Customs (Form 4) before adding new directors, partners or ultimate owners.
 
 ### 2. SFC & Cross-Border Licensing (${BASE}/en/licensing)
-- Advisory for SFC Type 1–9 regulated activities, TCSP, DPMS registration, money lenders, insurance intermediaries and cross-border licences (e.g. US MSB / MTL).
+- Advisory for SFC Type 1–9 regulated activities, TCSP, DPMS registration, money lenders, insurance intermediaries and cross-border licences (e.g. US MSB / MTL). FINTRAC has temporarily stopped adding new Canadian MSB registrations since 7 December 2026 (source: FINTRAC).
 
 ### 3. AML/CFT & Ongoing Compliance (${BASE}/en/compliance)
-- Outsourced compliance officer support, independent AML/CFT audits, policy updates, sanctions screening workflows, and CPT training courses (${BASE}/en/compliance/cpt-marketplace).
+- Outsourced compliance officer support, inspection readiness, policy updates, sanctions screening workflows, and CPT training courses (${BASE}/en/compliance/cpt-marketplace).
 
 ### 4. Corporate Services (${BASE}/en/corporate)
-- Hong Kong company incorporation, company secretarial services under TCSP licence TC011116, accounting and audit coordination, plus an interactive corporate fee calculator (${BASE}/en/quotation/corporate).
+- Hong Kong company incorporation, company secretarial services under TCSP licence TC011116, bookkeeping and tax filing, plus an online corporate services quotation tool (${BASE}/en/quotation/corporate).
 
 ### 5. Compliance Technology / RegTech (${BASE}/en/tech)
 - KYC/CDD onboarding, sanctions/PEP screening and transaction monitoring solutions tailored to Hong Kong regulated entities.

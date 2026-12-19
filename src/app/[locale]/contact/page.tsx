@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('contact', lk, {
-    title: isEn ? 'Free Compliance Consultation via WhatsApp' : isSc ? '免费合规咨询香港 | WhatsApp 即时查询' : '免費合規諮詢香港 | WhatsApp 即時查詢',
+    title: isEn ? 'Free Compliance Consultation via WhatsApp' : isSc ? '免费合规咨询香港 | WhatsApp 咨询' : '免費合規諮詢香港 | WhatsApp 查詢',
     description: isEn
       ? 'Free initial compliance and licensing consultation via WhatsApp. MSO, SFC, AML and corporate questions answered by former compliance officers.'
       : isSc
@@ -40,7 +40,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const isSc = locale === 'zh-Hans';
   const waNum = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waNum?.value || '+85292318254';
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢合規及牌照服務')}`;
+  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about compliance and licensing' : isSc ? 'Hi，我想咨询合规及牌照服务' : 'Hi，我想查詢合規及牌照服務')}`;
 
   return (
     <>
@@ -61,17 +61,17 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               CONTACT
             </p>
             <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(1.8rem,4vw,2.8rem)', color: '#fff', letterSpacing: '.02em', marginBottom: 8 }}>
-              {isEn ? 'Get Immediate Expert Advice' : isSc ? '即时获取专业建议' : '即時獲取專業建議'}
+              {isEn ? 'Contact Us' : isSc ? '联络我们' : '聯絡我們'}
             </h1>
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#C9A84C', fontWeight: 700, marginBottom: 10 }}>
-              {isEn ? 'Get Immediate Expert Response' : isSc ? '立即获取专家回复' : '立即獲取專家回覆'}
+              {isEn ? 'Free initial consultation' : isSc ? '免费初步咨询' : '免費初步諮詢'}
             </p>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
+            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.86)', maxWidth: 560, lineHeight: 1.85 }}>
               {isEn
-                ? 'Our professional advisory team provides fast WhatsApp responses, giving you the compliance and licensing information you need right away.'
+                ? 'Tell us about your business by WhatsApp, email or the form. We reply during office hours.'
                 : isSc
-                ? '我们的专业顾问团队提供快速 WhatsApp 回复，即时为您提供所需的合规及牌照资讯。'
-                : '我們的專業顧問團隊提供快速 WhatsApp 回覆，即時為您提供所需的合規及牌照資訊。'}
+                ? '通过 WhatsApp、电邮或表格说明您的业务，我们会于办公时间内回复。'
+                : '透過 WhatsApp、電郵或表格說明您的業務，我們會於辦公時間內回覆。'}
             </p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               <div style={{ width: 44, height: 3, background: '#C9A84C', margin: '12px 0 32px' }} />
 
               {/* WhatsApp CTA box */}
-              <div style={{ background: '#EF4444', padding: 28, marginBottom: 24 }}>
+              <div style={{ background: '#DC2626', padding: 28, marginBottom: 24 }}>
                 <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, color: '#fff', fontSize: '.95rem', marginBottom: 16 }}>
                   {isEn ? 'Talk to Our Advisers' : isSc ? '与顾问联络' : '與顧問聯絡'}
                 </h3>
@@ -114,7 +114,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               <div style={{ border: '1px solid #E2E8F0', padding: 24 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                   <div>
-                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 6 }}>
+                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.76rem', fontWeight: 700, letterSpacing: '.15em', color: '#7A5F1A', textTransform: 'uppercase', marginBottom: 6 }}>
                       WhatsApp
                     </div>
                     <a href={waHref} style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#0F2557', fontWeight: 700, textDecoration: 'none' }}>
@@ -122,7 +122,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     </a>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 6 }}>
+                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.76rem', fontWeight: 700, letterSpacing: '.15em', color: '#7A5F1A', textTransform: 'uppercase', marginBottom: 6 }}>
+                      {isEn ? 'Email' : isSc ? '电邮' : '電郵'}
+                    </div>
+                    <a href="mailto:hello@sandbox.ceo" style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#0F2557', fontWeight: 700, textDecoration: 'none' }}>hello@sandbox.ceo</a>
+                  </div>
+                  <div>
+                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.76rem', fontWeight: 700, letterSpacing: '.15em', color: '#7A5F1A', textTransform: 'uppercase', marginBottom: 6 }}>
                       {isEn ? 'Office' : isSc ? '办公室' : '辦公室'}
                     </div>
                     <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.9rem', color: '#334155', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
@@ -134,7 +140,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     </p>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 6 }}>
+                    <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.76rem', fontWeight: 700, letterSpacing: '.15em', color: '#7A5F1A', textTransform: 'uppercase', marginBottom: 6 }}>
                       {isEn ? 'Office Hours' : isSc ? '办公时间' : '辦公時間'}
                     </div>
                     <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.9rem', color: '#334155', lineHeight: 1.6, whiteSpace: 'pre-line' }}>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { prisma } from '@/lib/prisma';
+import { CPT_PURCHASE_ENABLED, publicPackages } from '@/lib/content-filter';
 
 interface CartItem {
   type: 'package' | 'cpt';
@@ -19,14 +20,21 @@ export async function POST(req: NextRequest) {
     const pkgIds = items.filter(i => i.type === 'package').map(i => i.id);
     const cptIds = items.filter(i => i.type === 'cpt').map(i => i.id);
 
-    const [packages, courses] = await Promise.all([
+    const [storedPackages, courses] = await Promise.all([
       pkgIds.length > 0
         ? prisma.package.findMany({ where: { id: { in: pkgIds }, stripeAmount: { not: null } } })
         : Promise.resolve([]),
-      cptIds.length > 0
+      CPT_PURCHASE_ENABLED && cptIds.length > 0
         ? prisma.cptCourse.findMany({ where: { id: { in: cptIds }, published: true } })
         : Promise.resolve([]),
     ]);
+
+    const packages = publicPackages(storedPackages).filter(p => p.stripeAmount !== null);
+
+    // Refuse the whole cart rather than silently charging for part of it.
+    if (packages.length + courses.length !== new Set(items.map(i => `${i.type}:${i.id}`)).size) {
+      return NextResponse.json({ error: 'One or more items are no longer available online' }, { status: 409 });
+    }
 
     const lineItems: {
       quantity: number;

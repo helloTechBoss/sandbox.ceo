@@ -6,17 +6,18 @@ import Link from 'next/link';
 const WA_NUMBER = '+85292318254';
 
 const navServices = [
-  { href: '/mso', tc: 'Sandbox MSO', sc: 'Sandbox MSO', en: 'Sandbox MSO' },
-  { href: '/licensing', tc: 'Sandbox Licensing', sc: 'Sandbox Licensing', en: 'Sandbox Licensing' },
-  { href: '/compliance', tc: 'Sandbox Compliance', sc: 'Sandbox Compliance', en: 'Sandbox Compliance' },
-  { href: '/packages', tc: 'Sandbox Marketplace', sc: 'Sandbox Marketplace', en: 'Sandbox Marketplace' },
+  { href: '/mso', tc: 'MSO 牌照', sc: 'MSO 牌照', en: 'MSO Licensing' },
+  { href: '/licensing', tc: 'SFC 及其他牌照', sc: 'SFC 及其他牌照', en: 'SFC & Other Licences' },
+  { href: '/compliance', tc: '持續合規', sc: '持续合规', en: 'Ongoing Compliance' },
+  { href: '/packages', tc: '服務市場', sc: '服务市场', en: 'Service Marketplace' },
 ];
 
 const navCorporate = [
-  { href: '/corporate', tc: 'Sandbox Corporate', sc: 'Sandbox Corporate', en: 'Sandbox Corporate' },
+  { href: '/corporate', tc: '企業服務概覽', sc: '企业服务概览', en: 'Corporate Overview' },
   { href: '/corporate/incorporation', tc: '公司註冊', sc: '公司注册', en: 'Incorporation' },
   { href: '/corporate/secretarial', tc: '公司秘書', sc: '公司秘书', en: 'Company Secretary' },
   { href: '/corporate/accounting', tc: '會計及稅務', sc: '会计及税务', en: 'Accounting & Tax' },
+  { href: '/corporate/hr', tc: '人才及簽證', sc: '人才及签证', en: 'HR & Visas' },
 ];
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -36,7 +37,7 @@ const t = (locale: Locale, tc: string, en: string, sc: string) =>
   locale === 'en' ? en : locale === 'zh-Hans' ? sc : tc;
 
 const localePath = (locale: Locale, path: string) =>
-  locale === 'zh-Hant' ? path : `/${locale}${path}`;
+  locale === 'zh-Hant' ? path : `/${locale}${path === '/' ? '' : path}`;
 
 export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
   const [scrolled, setScrolled] = useState(false);
@@ -85,7 +86,7 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
     window.location.href = target;
   };
 
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢合規及牌照服務')}`;
+  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent(t(locale, 'Hi，我想查詢合規及牌照服務', 'Hi, I would like to ask about compliance and licensing', 'Hi，我想咨询合规及牌照服务'))}`;
 
   return (
     <>
@@ -99,11 +100,11 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
           transition: 'box-shadow .3s, border-color .3s',
         }}
       >
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
+        <div className="hdr-bar">
           {/* Logo */}
-          <Link href="/" style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.2rem', color: '#0F2557', letterSpacing: '.05em', whiteSpace: 'nowrap', textDecoration: 'none' }}>
+          <Link href={localePath(locale, '/')} className="hdr-logo" style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.2rem', color: '#0F2557', letterSpacing: '.05em', whiteSpace: 'nowrap', textDecoration: 'none' }}>
             SANDBOX <span style={{ color: '#EF4444' }}>GROUP</span>
-            <small style={{ display: 'block', fontSize: '.55rem', fontWeight: 600, letterSpacing: '.12em', color: '#64748B', textTransform: 'uppercase', marginTop: -2 }}>
+            <small className="hdr-tag" style={{ fontSize: '.55rem', fontWeight: 600, letterSpacing: '.12em', color: '#64748B', textTransform: 'uppercase', marginTop: -2 }}>
               Compliance · Licensing · Corporate Services
             </small>
           </Link>
@@ -119,9 +120,9 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
 
             {/* Services dropdown */}
             <div style={{ position: 'relative' }} className="dropdown">
-              <span style={{ ...navLinkStyle, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
-                {t(locale, '服務範疇', 'Services', '服务范畴')} <span style={{ fontSize: '.6rem' }}>▾</span>
-              </span>
+              <button type="button" aria-haspopup="true" style={{ ...navLinkStyle, background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+                {t(locale, '服務範疇', 'Services', '服务范畴')} <span aria-hidden="true" style={{ fontSize: '.6rem' }}>▾</span>
+              </button>
               <div style={dropdownMenuStyle}>
                 {navServices.map(s => (
                   <Link key={s.href} href={localePath(locale, s.href)} style={dropdownItemStyle}>
@@ -134,9 +135,9 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
 
             {/* Corporate dropdown */}
             <div style={{ position: 'relative' }} className="dropdown">
-              <span style={{ ...navLinkStyle, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
-                {t(locale, '企業服務', 'Corporate', '企业服务')} <span style={{ fontSize: '.6rem' }}>▾</span>
-              </span>
+              <button type="button" aria-haspopup="true" style={{ ...navLinkStyle, background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+                {t(locale, '企業服務', 'Corporate', '企业服务')} <span aria-hidden="true" style={{ fontSize: '.6rem' }}>▾</span>
+              </button>
               <div style={dropdownMenuStyle}>
                 {navCorporate.map(s => (
                   <Link key={s.href} href={localePath(locale, s.href)} style={dropdownItemStyle}>
@@ -157,6 +158,8 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
             <div style={{ position: 'relative' }} data-lang-switcher>
               <button
                 onClick={() => setLangOpen(!langOpen)}
+                aria-expanded={langOpen}
+                aria-label={t(locale, '選擇語言', 'Choose language', '选择语言')}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '7px 12px', background: 'transparent',
@@ -197,7 +200,7 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
 
             {/* Quotation CTA — links to corporate calculator page */}
             <a
-              href={`/${locale}/quotation/corporate#calc-section`}
+              href={localePath(locale, '/quotation/corporate')}
               className="wa-cta-desktop"
               style={{
                 background: '#EF4444', color: '#fff',
@@ -220,9 +223,10 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               data-hamburger
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 8, flexShrink: 0, border: 'none', background: 'none', width: 40, height: 40 }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 8, flexShrink: 0, border: 'none', background: 'none', width: 44, height: 44 }}
               className="hamburger"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? t(locale, '關閉選單', 'Close menu', '关闭菜单') : t(locale, '開啟選單', 'Open menu', '打开菜单')}
             >
               {mobileOpen ? (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2557" strokeWidth="2.5" strokeLinecap="round">
@@ -263,7 +267,7 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
             ))}
 
             {/* 服務範疇 section */}
-            <div style={{ padding: '10px 24px 6px', fontFamily: "'Montserrat',sans-serif", fontSize: '.6rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', background: '#FAFAFA', borderBottom: '1px solid #F1F5F9' }}>
+            <div style={{ padding: '10px 24px 6px', fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', fontWeight: 700, letterSpacing: '.1em', color: '#7A5F1A', textTransform: 'uppercase', background: '#FAFAFA', borderBottom: '1px solid #F1F5F9' }}>
               {t(locale, '服務範疇', 'Services', '服务范畴')}
             </div>
             {navServices.map(s => (
@@ -275,7 +279,7 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
             ))}
 
             {/* 企業服務 section */}
-            <div style={{ padding: '10px 24px 6px', fontFamily: "'Montserrat',sans-serif", fontSize: '.6rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', background: '#FAFAFA', borderBottom: '1px solid #F1F5F9' }}>
+            <div style={{ padding: '10px 24px 6px', fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', fontWeight: 700, letterSpacing: '.1em', color: '#7A5F1A', textTransform: 'uppercase', background: '#FAFAFA', borderBottom: '1px solid #F1F5F9' }}>
               {t(locale, '企業服務', 'Corporate', '企业服务')}
             </div>
             {navCorporate.map(s => (
@@ -314,7 +318,7 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
             </div>
 
             {/* CTA */}
-            <a href={`/${locale}/quotation/corporate#calc-section`} onClick={() => setMobileOpen(false)}
+            <a href={localePath(locale, '/quotation/corporate')} onClick={() => setMobileOpen(false)}
               style={{ margin: '14px 24px 4px', display: 'block', textAlign: 'center', background: '#EF4444', color: '#fff', padding: '14px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.9rem', textDecoration: 'none' }}>
               {t(locale, '企業報價', 'Quotation', '企业报价')}
             </a>
@@ -349,10 +353,12 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
       </a>
 
       <style>{`
-        @media(min-width:901px){.hamburger{display:none!important}}
-        @media(max-width:900px){.desktop-nav{display:none!important}}
-        @media(max-width:900px){.wa-cta-desktop{display:none!important}}
-        .dropdown:hover > div:last-child{display:block!important}
+        .hdr-bar{max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .hdr-tag{display:block}
+        @media(min-width:1041px){.hamburger{display:none!important}}
+        @media(max-width:1040px){.desktop-nav,.wa-cta-desktop{display:none!important}}
+        @media(max-width:560px){.hdr-bar{padding:0 14px;gap:8px}.hdr-tag{display:none}.hdr-logo{font-size:1.05rem!important}}
+        .dropdown:hover > div:last-child,.dropdown:focus-within > div:last-child{display:block!important}
 
         /* Mobile backdrop */
         .mob-backdrop{
@@ -404,7 +410,7 @@ const navLinkStyle: React.CSSProperties = {
 const dropdownMenuStyle: React.CSSProperties = {
   display: 'none',
   position: 'absolute',
-  top: 'calc(100% + 4px)',
+  top: '100%',
   left: 0,
   background: '#fff',
   border: '1px solid #E2E8F0',

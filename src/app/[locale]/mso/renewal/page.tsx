@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 const FAQ_EN = [
   { question: 'When should I start my MSO licence renewal?', answer: 'We recommend starting about 3 months before expiry. Hong Kong Customs states that a licensee should apply for renewal not later than 45 days before the licence expires. Operating a money service without a valid licence is an offence under the AMLO.' },
-  { question: 'What is required for MSO licence renewal?', answer: 'Renewal requires updated AML/CFT programme, evidence of ongoing compliance, updated fit-and-proper declarations, audited accounts, and premises confirmation. Our team reviews everything and prepares the renewal submission.' },
+  { question: 'What is required for MSO licence renewal?', answer: 'Renewal requires updated AML/CFT programme, evidence of ongoing compliance, updated fit-and-proper declarations and premises confirmation. Our team reviews everything and prepares the renewal submission.' },
   { question: 'What is the MSO renewal fee?', answer: 'Since 15 May 2026, the government fee for a licence renewal application is HK$910, plus HK$945 for each person subject to the fit-and-proper test and HK$410 for each additional business premises (source: HKSAR Government press release, 13 March 2026). Our professional fee is separate and quoted based on your business complexity.' },
   { question: 'Can I renew if I have had compliance issues?', answer: 'Yes, but you should address and document remediation of any past issues before renewal. Customs may ask about prior compliance matters. Our team can advise on how to approach this.' },
   { question: 'How long is an MSO licence valid?', answer: 'An MSO licence is valid for 2 years. Apply for renewal not later than 45 days before expiry; without a valid licence, the money service must stop.' },
@@ -44,7 +44,7 @@ const FAQ_EN = [
 
 const FAQ_TC = [
   { question: '何時應該開始辦理MSO牌照續期？', answer: '建議在牌照到期前約3個月開始準備。香港海關指明，持牌人應於牌照屆滿前不少於45日申請續期。沒有有效牌照經營金錢服務屬《打擊洗錢及恐怖分子資金籌集條例》下的罪行。' },
-  { question: 'MSO牌照續期需要哪些文件？', answer: '續期須提供更新的AML/CFT計劃、持續合規證明、更新的適當人選聲明、經審計賬目及營業地點確認。我們的團隊審閱所有文件並準備續期申請。' },
+  { question: 'MSO牌照續期需要哪些文件？', answer: '續期須提供更新的AML/CFT計劃、持續合規證明、更新的適當人選聲明及營業地點確認。我們的團隊審閱所有文件並準備續期申請。' },
   { question: 'MSO續期費用是多少？', answer: '自2026年5月15日起，MSO牌照續期申請的政府費用為HK$910，另每名須接受適當人選審查的人士加HK$945，每個額外營業地點加HK$410（資料來源：香港特區政府新聞公報，2026年3月13日）。我們的專業費用另行按業務複雜程度報價。' },
   { question: '如曾有合規問題，可否申請續期？', answer: '可以，但應在續期前解決並記錄任何過往問題的補救措施。海關可能就過往合規事宜提問。我們的團隊可就如何應對提供建議。' },
   { question: 'MSO牌照有效期多長？', answer: 'MSO牌照有效期為2年，應於屆滿前不少於45日申請續期；沒有有效牌照須停止經營金錢服務。' },
@@ -52,15 +52,15 @@ const FAQ_TC = [
 
 const FAQ_SC = [
   { question: '何时应该开始办理MSO牌照续期？', answer: '建议在牌照到期前约3个月开始准备。香港海关指明，持牌人应于牌照届满前不少于45日申请续期。没有有效牌照经营金钱服务属《打击洗钱及恐怖分子资金筹集条例》下的罪行。' },
-  { question: 'MSO牌照续期需要哪些文件？', answer: '续期须提供更新的AML/CFT计划、持续合规证明、更新的适当人选声明、经审计账目及营业地点确认。我们的团队审阅所有文件并准备续期申请。' },
+  { question: 'MSO牌照续期需要哪些文件？', answer: '续期须提供更新的AML/CFT计划、持续合规证明、更新的适当人选声明及营业地点确认。我们的团队审阅所有文件并准备续期申请。' },
   { question: 'MSO续期费用是多少？', answer: '自2026年5月15日起，MSO牌照续期申请的政府费用为HK$910，另每名须接受适当人选审查的人士加HK$945，每个额外营业地点加HK$410（资料来源：香港特区政府新闻公报，2026年3月13日）。我们的专业费用另行按业务复杂程度报价。' },
   { question: '如曾有合规问题，可否申请续期？', answer: '可以，但应在续期前解决并记录任何过往问题的补救措施。海关可能就过往合规事宜提问。我们的团队可就如何应对提供建议。' },
   { question: 'MSO牌照有效期多长？', answer: 'MSO牌照有效期为2年，应于届满前不少于45日申请续期；没有有效牌照须停止经营金钱服务。' },
 ];
 
-const CHECKLIST_EN = ['AML/CFT programme review and update', 'Fit & Proper declarations (all responsible persons)', 'Audited accounts for renewal period', 'Premises confirmation', 'Compliance record review', 'Government fee payment', 'Submission to Hong Kong Customs'];
-const CHECKLIST_TC = ['AML/CFT計劃審閱及更新', '適當人選聲明（所有負責人）', '續期期間的經審計賬目', '營業地點確認', '合規記錄審閱', '繳付政府費用', '遞交香港海關'];
-const CHECKLIST_SC = ['AML/CFT计划审阅及更新', '适当人选声明（所有负责人）', '续期期间的经审计账目', '营业地点确认', '合规记录审阅', '缴付政府费用', '递交香港海关'];
+const CHECKLIST_EN = ['AML/CFT programme review and update', 'Fit & Proper declarations (all responsible persons)', 'Premises confirmation', 'Compliance record review', 'Government fee payment', 'Submission to Hong Kong Customs'];
+const CHECKLIST_TC = ['AML/CFT計劃審閱及更新', '適當人選聲明（所有負責人）', '營業地點確認', '合規記錄審閱', '繳付政府費用', '遞交香港海關'];
+const CHECKLIST_SC = ['AML/CFT计划审阅及更新', '适当人选声明（所有负责人）', '营业地点确认', '合规记录审阅', '缴付政府费用', '递交香港海关'];
 
 export default async function MsoRenewalPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

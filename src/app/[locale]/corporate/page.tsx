@@ -4,28 +4,26 @@ import { getWhatsappNumber, getPageFaqsBySubTab } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
-import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
-import InquiryForm from '@/components/InquiryForm';
 import { prisma } from '@/lib/prisma';
 import { getSeoMeta } from '@/lib/getSeoMeta';
-
-type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
+import { localisePrice, publicPackages } from '@/lib/content-filter';
+import {
+  ClientTypeBox, EnquirySection, FaqBlock, GroupTitle, Lead, OverviewCard, PageHero, PkgCard, ProcessBar, SectionHead, SvcItem, WaCta,
+  localeHref, tri, waLink, type Locale,
+} from '@/components/ServiceUI';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  const isEn = locale === 'en';
-  const isSc = locale === 'zh-Hans';
-  const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
+  const lk = locale === 'en' ? 'en' : locale === 'zh-Hans' ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('corporate', lk, {
-    title: isEn ? 'Company Incorporation & Secretary, Hong Kong' : isSc ? '香港公司成立及秘书服务' : '香港公司成立及秘書服務',
-    description: isEn
-      ? 'Hong Kong company incorporation, company secretary, accounting and audit, annual returns and deregistration from a TCSP-licensed provider.'
-      : isSc
-      ? '香港公司成立、公司秘书、会计审计、周年申报及公司撤销服务，持牌TCSP企业服务提供商。'
-      : '香港公司成立、公司秘書、會計審計、周年申報及公司撤銷服務，持牌TCSP企業服務提供商。',
-    keywords: ['香港公司成立', '公司秘書', '會計審計', '周年申報', '企業服務', 'TCSP牌照', '撤銷公司', '香港開公司', 'Hong Kong company incorporation', 'company secretary Hong Kong', 'accounting audit Hong Kong', 'TCSP licence', 'company deregistration Hong Kong', 'annual return filing'],
+    title: tri(locale, '香港公司成立及秘書服務', 'Company Incorporation & Secretary, Hong Kong', '香港公司成立及秘书服务'),
+    description: tri(locale,
+      '香港公司成立、公司秘書、簿記及報稅、周年申報、公司撤銷、人才招聘及簽證服務，持牌TCSP企業服務提供商。',
+      'Hong Kong company incorporation, company secretary, bookkeeping and tax filing, annual returns, deregistration, recruitment and visas from a TCSP-licensed provider.',
+      '香港公司成立、公司秘书、记账及报税、周年申报、公司撤销、人才招聘及签证服务，持牌TCSP企业服务提供商。'),
+    keywords: ['香港公司成立', '公司秘書', '簿記', '報稅', '周年申報', '企業服務', 'TCSP牌照', '撤銷公司', '香港開公司', 'Hong Kong company incorporation', 'company secretary Hong Kong', 'bookkeeping Hong Kong', 'TCSP licence', 'company deregistration Hong Kong', 'annual return filing'],
   });
   return {
     title,
@@ -37,643 +35,234 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   };
 }
 
-const WA_ICON = (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-  </svg>
-);
+const TAB_KEYS = ['overview', 'incorporation', 'comsec', 'accounting', 'deregistration', 'hr'];
 
-const docIcon = (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" /><polyline points="14 2 14 8 20 8" />
-  </svg>
-);
-
-function SvcItem({ title, enSub, desc }: { title: string; enSub: string; desc: string }) {
-  return (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '20px 22px', marginBottom: 2 }}>
-      <div style={{ width: 40, height: 40, background: '#0F2557', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        {docIcon}
-      </div>
-      <div>
-        <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, color: '#0F2557', fontSize: '.93rem', marginBottom: 2 }}>{title}</h3>
-        <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', fontWeight: 600, color: '#94A3B8', marginBottom: 6 }}>{enSub}</div>
-        <p style={{ fontSize: '.83rem', color: '#64748B', lineHeight: 1.75 }}>{desc}</p>
-      </div>
-    </div>
-  );
-}
-
-function ProcessBar({ steps, locale }: { steps: string[]; locale: Locale }) {
-  const isEn = locale === 'en';
-  const isSc = locale === 'zh-Hans';
-  return (
-    <div style={{ background: '#091A3E', padding: 24, marginBottom: 16 }}>
-      <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.18em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 16 }}>
-        {isEn ? 'PROCESS' : isSc ? '流程' : '流程'}
-      </div>
-      {steps.map((step, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: i < steps.length - 1 ? 16 : 0 }}>
-          <div style={{ width: 24, height: 24, background: '#EF4444', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontFamily: "'Montserrat',sans-serif", fontSize: '.7rem', fontWeight: 700, color: '#fff' }}>{i + 1}</div>
-          <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.85)', lineHeight: 1.6, paddingTop: 3 }}>{step}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ClientTypeBox({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div style={{ border: '1px solid #E2E8F0', marginBottom: 16 }}>
-      <div style={{ background: '#0F2557', padding: '12px 16px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.85rem', color: '#fff' }}>{title}</div>
-      <div style={{ padding: '12px 16px' }}>
-        {items.map((item, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: i < items.length - 1 ? '1px solid #F1F5F9' : 'none' }}>
-            <span style={{ color: '#EF4444', fontWeight: 700 }}>›</span>
-            <span style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: '#334155' }}>{item}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function WaCta({ href, label }: { href: string; label: string }) {
-  return (
-    <div style={{ background: '#EF4444', padding: 20, marginBottom: 16 }}>
-      <a href={href} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: '#fff', color: '#EF4444', padding: '12px 16px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', textDecoration: 'none' }}>
-        {WA_ICON}
-        {label}
-      </a>
-    </div>
-  );
-}
-
-function OverviewCard({ title, enTitle, desc, tab, locale }: { title: string; enTitle: string; desc: string; tab: string; locale: Locale }) {
-  return (
-    <a href={`?tab=${tab}`} style={{ display: 'block', background: '#F8FAFC', border: '1px solid #E2E8F0', padding: 24, textDecoration: 'none', borderTop: '3px solid #0F2557' }}>
-      <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 8 }}>{enTitle}</div>
-      <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', marginBottom: 8 }}>{title}</h3>
-      <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.82rem', color: '#64748B', lineHeight: 1.7 }}>{desc}</p>
-      <div style={{ marginTop: 12, fontFamily: "'Montserrat',sans-serif", fontSize: '.75rem', fontWeight: 700, color: '#EF4444' }}>
-        {locale === 'en' ? 'Learn More →' : '了解更多 →'}
-      </div>
-    </a>
-  );
-}
-
-function PkgCard({ name, price, features, highlight }: { name: string; price: string; features: string[]; highlight?: boolean }) {
-  return (
-    <div style={{ border: highlight ? '2px solid #0F2557' : '1px solid #E2E8F0', padding: 24, background: highlight ? '#F8FAFC' : '#fff', position: 'relative' }}>
-      {highlight && (
-        <div style={{ position: 'absolute', top: -12, left: 24, background: '#EF4444', color: '#fff', fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.12em', padding: '3px 10px' }}>
-          POPULAR
-        </div>
-      )}
-      <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.75rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 8 }}>{name}</div>
-      <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.4rem', color: '#0F2557', marginBottom: 4 }}>{price}</div>
-      <div style={{ width: 32, height: 2, background: '#EF4444', margin: '12px 0 16px' }} />
-      {features.map((f, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 8 }}>
-          <span style={{ color: '#EF4444', fontWeight: 700, flexShrink: 0, marginTop: 1 }}>✓</span>
-          <span style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.82rem', color: '#334155', lineHeight: 1.5 }}>{f}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default async function CorporatePage({
-  params,
-  searchParams,
-}: {
+export default async function CorporatePage({ params, searchParams }: {
   params: Promise<{ locale: Locale }>;
   searchParams: Promise<{ tab?: string }>;
 }) {
   const { locale } = await params;
   const { tab } = await searchParams;
-  const isEn = locale === 'en';
-  const isSc = locale === 'zh-Hans';
-  const activeTab = tab ?? 'overview';
+  const t = (tc: string, en: string, sc: string) => tri(locale, tc, en, sc);
+  const activeTab = tab && TAB_KEYS.includes(tab) ? tab : 'overview';
+  const lk = locale === 'en' ? 'en' : locale === 'zh-Hans' ? 'sc' : 'tc';
 
-  const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
-  const [waNum, dbFaqs, dbPackages] = await Promise.all([
-    getWhatsappNumber().then((value) => ({ value })),
+  const [waNumber, dbFaqs, dbPackages] = await Promise.all([
+    getWhatsappNumber(),
     getPageFaqsBySubTab('corporate'),
-    prisma.package.findMany({ include: { features: { where: { enabled: true }, orderBy: { order: 'asc' } } }, orderBy: { order: 'asc' } }).catch(() => []),
+    prisma.package.findMany({ where: { group: { in: ['C', 'E'] } }, orderBy: [{ group: 'asc' }, { order: 'asc' }] }).catch(() => []),
   ]);
-  const pkgsByGroup: Record<string, any[]> = {};
-  for (const pkg of dbPackages as any[]) {
-    if (!pkgsByGroup[pkg.group]) pkgsByGroup[pkg.group] = [];
-    pkgsByGroup[pkg.group].push(pkg);
-  }
-  function dbPkgCards(group: string) {
-    const pkgs = pkgsByGroup[group];
-    if (!pkgs || pkgs.length === 0) return null;
-    return pkgs.map((pkg: any) => (
-      <PkgCard
-        key={pkg.id}
-        name={(pkg.name as any)?.[lk] || (pkg.name as any)?.tc || ''}
-        price={pkg.price}
-        features={((pkg.features || []) as any[]).map((f: any) => (f.label as any)?.[lk] || (f.label as any)?.tc || '')}
-        highlight={pkg.featured}
-      />
-    ));
-  }
-  const waNumber = waNum?.value || '+85292318254';
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢企業服務')}`;
+  const wa = (tc: string, en: string, sc: string) => waLink(waNumber, t(tc, en, sc));
+  const waHref = wa('Hi，我想查詢企業服務', 'Hi, I would like to ask about corporate services', 'Hi，我想咨询企业服务');
+
   const faqsBySubTab: Record<string, { question: string; answer: string }[]> = {};
-  for (const f of dbFaqs as any[]) {
-    const st = f.subTab || 'overview';
-    if (!faqsBySubTab[st]) faqsBySubTab[st] = [];
-    faqsBySubTab[st].push({ question: f.question[lk] || f.question.tc, answer: f.answer[lk] || f.answer.tc });
+  for (const f of dbFaqs) {
+    const q = f.question as Record<string, string>;
+    const a = f.answer as Record<string, string>;
+    (faqsBySubTab[f.subTab || 'overview'] ??= []).push({ question: q[lk] || q.tc, answer: a[lk] || a.tc });
   }
+  const accountingPlans = publicPackages(dbPackages);
+  const monthly = (amount: string) => localisePrice(`${amount}/月`, lk);
 
   const tabs = [
-    { key: 'overview', label: isEn ? 'Overview' : isSc ? '概览' : '概覽' },
-    { key: 'incorporation', label: isEn ? 'Incorporation' : isSc ? '公司注册' : '公司成立' },
-    { key: 'comsec', label: isEn ? 'Company Sec.' : isSc ? '公司秘书' : '公司秘書' },
-    { key: 'accounting', label: isEn ? 'Accounting' : isSc ? '会计' : '會計審計' },
-    { key: 'deregistration', label: isEn ? 'Deregistration' : isSc ? '撤销登记' : '撤銷登記' },
-    { key: 'hr', label: isEn ? 'HR & Talent' : isSc ? '人才招聘' : '人才招聘' },
+    { key: 'overview', label: t('概覽', 'Overview', '概览') },
+    { key: 'incorporation', label: t('公司成立', 'Incorporation', '公司注册') },
+    { key: 'comsec', label: t('公司秘書', 'Company Secretary', '公司秘书') },
+    { key: 'accounting', label: t('會計及稅務', 'Accounting & Tax', '会计及税务') },
+    { key: 'deregistration', label: t('撤銷登記', 'Deregistration', '撤销登记') },
+    { key: 'hr', label: t('人才及簽證', 'HR & Visa', '人才及签证') },
   ];
 
   return (
     <>
       <OrgJsonLd />
       <ServiceJsonLd
-        name={isEn ? 'Company Incorporation & Secretary Services Hong Kong' : '香港公司成立及秘書服務'}
-        description={isEn ? 'Company incorporation, secretary, accounting and corporate services in Hong Kong.' : '香港公司成立、秘書、會計及企業服務。'}
+        name={t('香港公司成立及秘書服務', 'Company Incorporation & Secretary Services Hong Kong', '香港公司成立及秘书服务')}
+        description={t('香港公司成立、秘書、會計、報稅及人才服務。', 'Company incorporation, secretary, accounting, tax filing and talent services in Hong Kong.', '香港公司成立、秘书、会计、报税及人才服务。')}
         url="/corporate"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
-        { name: isEn ? 'Corporate Services' : isSc ? '企业服务' : '企業服務', item: localeUrl('/corporate', locale) },
+        { name: t('主頁', 'Home', '主页'), item: localeUrl('/', locale) },
+        { name: t('企業服務', 'Corporate Services', '企业服务'), item: localeUrl('/corporate', locale) },
       ]} />
-      {Object.values(faqsBySubTab).flat().length > 0 && (
-        <FaqPageJsonLd faqs={Object.values(faqsBySubTab).flat()} />
-      )}
+      <FaqPageJsonLd faqs={Object.values(faqsBySubTab).flat()} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>
-        <div className="corp-hero" style={{ background: '#0F2557', padding: '56px 0', position: 'relative', overflow: 'hidden' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 70%', zIndex: 0 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.93) 0%,rgba(9,26,62,.85) 55%,rgba(9,26,62,.55) 100%)', zIndex: 1 }} />
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
-            <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 10 }}>
-              SANDBOX CORPORATE
-            </p>
-            <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(1.8rem,4vw,2.8rem)', color: '#fff', letterSpacing: '.02em', marginBottom: 8 }}>
-              {isEn ? 'Corporate & Business Services' : isSc ? '企业及商业服务' : '企業及商業服務'}
-            </h1>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#C9A84C', fontWeight: 700, marginBottom: 10 }}>
-              {isEn ? 'One-Stop Corporate Solutions' : isSc ? '一站式企业解决方案' : '一站式企業解決方案'}
-            </p>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
-              {isEn
-                ? 'A solid corporate structure is the foundation for compliant operations and sustainable growth. We provide one-stop corporate services for startups, SMEs, and overseas companies, covering incorporation, secretarial, accounting, and talent recruitment.'
-                : isSc
-                ? '稳健的企业架构是合规运营和可持续增长的基础。我们为初创企业、中小企及海外公司提供一站式企业服务，涵盖公司设立、秘书、会计及人才招聘。'
-                : '穩健的企業架構是合規運營和可持續增長的基礎。我們為初創企業、中小企及海外公司提供一站式企業服務，涵蓋公司設立、秘書、會計及人才招聘。'}
-            </p>
-          </div>
-        </div>
-
+        <PageHero
+          locale={locale}
+          eyebrow="Sandbox Corporate · TCSP TC011116"
+          title={t('企業及商業服務', 'Corporate & Business Services', '企业及商业服务')}
+          intro={t(
+            '由成立公司、委任公司秘書、簿記報稅，到招聘及簽證，一個團隊跟進。適合初創企業、中小企及來港發展的海外公司。',
+            'One team for setting up a company, the company secretary, bookkeeping and tax, hiring and visas. For startups, SMEs and overseas companies coming to Hong Kong.',
+            '由成立公司、委任公司秘书、记账报税，到招聘及签证，一个团队跟进。适合初创企业、中小企及来港发展的海外公司。')}
+          image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
+          waHref={waHref}
+        />
         <SubTabNav tabs={tabs} activeTab={activeTab} />
 
         {activeTab === 'overview' && (
-          <div className="corp-overview-wrapper" style={{ maxWidth: 1200, margin: '0 auto', padding: '60px 24px' }}>
-            <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 40 }}>
-              <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
-                {isEn
-                  ? 'A solid corporate structure is the foundation for compliant operations and sustainable growth. We provide one-stop corporate services for startups, SMEs, and overseas companies, covering incorporation, secretarial, accounting, and talent recruitment.'
-                  : isSc
-                  ? '稳健的企业架构是合规运营和可持续增长的基础。我们为初创企业、中小企及海外公司提供一站式企业服务，涵盖公司设立、秘书、会计及人才招聘。'
-                  : '穩健的企業架構是合規運營和可持續增長的基礎。我們為初創企業、中小企及海外公司提供一站式企業服務，涵蓋公司設立、秘書、會計及人才招聘。'}
-              </p>
-            </div>
-            <div className="corp-overview-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 20 }}>
-              <OverviewCard tab="incorporation" locale={locale} enTitle="INCORPORATION" title={isEn ? 'Company Incorporation' : isSc ? '公司注册' : '公司成立'} desc={isEn ? 'HK limited company setup with secretarial services and TCSP licence applications.' : isSc ? '香港有限公司成立、秘书服务及TCSP牌照申请。' : '香港有限公司成立、秘書服務及 TCSP 牌照申請。'} />
-              <OverviewCard tab="comsec" locale={locale} enTitle="COMPANY SECRETARY" title={isEn ? 'Company Secretarial' : isSc ? '公司秘书' : '公司秘書'} desc={isEn ? 'Statutory company secretarial services under the Companies Ordinance (Cap. 622).' : isSc ? '根据《公司条例》(第622章)提供法定公司秘书服务。' : '根據《公司條例》(第 622 章) 提供法定公司秘書服務。'} />
-              <OverviewCard tab="accounting" locale={locale} enTitle="ACCOUNTING & AUDIT" title={isEn ? 'Accounting & Audit' : isSc ? '会计及审计' : '會計及審計'} desc={isEn ? 'Statutory audit, tax return filing, and bookkeeping services for HK companies.' : isSc ? '香港公司法定审计、报税及记账服务。' : '香港公司法定審計、報稅及記賬服務。'} />
-              <OverviewCard tab="deregistration" locale={locale} enTitle="DEREGISTRATION" title={isEn ? 'Company Deregistration' : isSc ? '公司撤销登记' : '公司撤銷登記'} desc={isEn ? 'Proper company dissolution to avoid ongoing statutory obligations.' : isSc ? '妥善公司解散，避免持续法定申报义务。' : '妥善公司解散，避免持續法定申報義務。'} />
-              <OverviewCard tab="hr" locale={locale} enTitle="HR & TALENT" title={isEn ? 'HR & Talent Recruitment' : isSc ? '人才招聘' : '人才招聘'} desc={isEn ? 'Compliance talent search and Hong Kong work visa applications.' : isSc ? '合规人才搜寻及香港工作签证申请。' : '合規人才搜尋及香港工作簽證申請。'} />
-            </div>
-          </div>
+          <>
+            <section className="sg-section">
+              <div className="sg-wrap">
+                <SectionHead title={t('由開業到日常營運', 'From setup to day-to-day running', '由开业到日常营运')}
+                  intro={t('選擇您目前需要的服務，其他項目可日後再加。', 'Pick what you need now and add the rest later.', '选择您目前需要的服务，其他项目可日后再加。')} />
+                <div className="sg-grid">
+                  <OverviewCard href="?tab=incorporation" locale={locale} icon="building" enTitle="Incorporation" title={t('公司成立', 'Company Incorporation', '公司注册')} desc={t('成立香港有限公司，並處理商業登記及法定文件。', 'Set up a Hong Kong limited company, with business registration and statutory documents.', '成立香港有限公司，并处理商业登记及法定文件。')} />
+                  <OverviewCard href="?tab=comsec" locale={locale} icon="doc" enTitle="Company secretary" title={t('公司秘書', 'Company Secretary', '公司秘书')} desc={t('根據《公司條例》（第 622 章）提供法定公司秘書服務。', 'Statutory company secretary services under the Companies Ordinance (Cap. 622).', '根据《公司条例》（第 622 章）提供法定公司秘书服务。')} />
+                  <OverviewCard href="?tab=accounting" locale={locale} icon="chart" enTitle="Accounting & tax" title={t('會計及稅務', 'Accounting & Tax', '会计及税务')} desc={t('簿記、財務報表及報稅表遞交服務。', 'Bookkeeping, financial statements and tax return filing.', '记账、财务报表及报税表递交服务。')} />
+                  <OverviewCard href="?tab=deregistration" locale={locale} icon="refresh" enTitle="Deregistration" title={t('公司撤銷登記', 'Company Deregistration', '公司撤销登记')} desc={t('妥善結束不再營運的公司，避免持續的申報責任。', 'Close a company you no longer need, so filing duties do not keep running.', '妥善结束不再营运的公司，避免持续的申报责任。')} />
+                  <OverviewCard href="?tab=hr" locale={locale} icon="users" enTitle="HR & visa" title={t('人才招聘及簽證', 'Recruitment & Visas', '人才招聘及签证')} desc={t('合規人才搜尋及香港工作簽證申請。', 'Compliance recruitment and Hong Kong work visa applications.', '合规人才搜寻及香港工作签证申请。')} />
+                </div>
+              </div>
+            </section>
+            <section className="sg-section sg-section--navy">
+              <div className="sg-wrap">
+                <SectionHead title={t('先了解價錢？', 'Want to see prices first?', '先了解价钱？')}
+                  intro={t('服務市場列出各項服務的現行價格；如需多項服務，可用報價工具一次過整理。', 'The Marketplace lists current prices. If you need several services, the quotation tool puts them in one list.', '服务市场列出各项服务的现行价格；如需多项服务，可用报价工具一次过整理。')} />
+                <div className="sg-actions">
+                  <a className="sg-btn sg-btn--red" href={localeHref(locale, '/packages')}>{t('瀏覽服務市場', 'Browse the Marketplace', '浏览服务市场')}</a>
+                  <a className="sg-btn sg-btn--ghost" href={localeHref(locale, '/quotation/corporate')}>{t('整理報價', 'Build a quotation', '整理报价')}</a>
+                </div>
+              </div>
+            </section>
+          </>
         )}
 
         {activeTab === 'incorporation' && (
-          <div className="corp-tab-content">
+          <div className="sg-wrap sg-tab">
             <div>
-              <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 32 }}>
-                <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
-                  {isEn
-                    ? 'Hong Kong is renowned for its robust legal system, low tax rates, simple tax regime, and free capital flow, attracting over 100,000 new company registrations annually. The key advantage of a limited company is that shareholder liability is limited to their capital contribution.'
-                    : isSc
-                    ? '香港以健全的法律制度、低税率、简单税制及资本自由流动著称，每年吸引逾10万家新公司成立。有限公司的主要优势是股东责任以其出资额为限。'
-                    : '香港以健全的法律制度、低稅率、簡單稅制及資本自由流動著稱，每年吸引逾 10 萬家新公司成立。有限公司的主要優勢是股東責任以其出資額為限。'}
-                </p>
-              </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 12 }}>
-                {isEn ? 'INCORPORATION SERVICES' : isSc ? '成立服务' : '成立服務'}
-              </div>
-              <SvcItem
-                title={isEn ? 'HK Limited Company Formation' : isSc ? '香港有限公司成立' : '香港有限公司成立'}
-                enSub="Hong Kong Limited Company Incorporation"
-                desc={isEn ? 'Full service Hong Kong private limited company registration with Companies Registry, including articles of association and statutory documents.' : isSc ? '全套香港私人有限公司注册服务，包括公司章程及法定文件。' : '全套香港私人有限公司登記服務，包括公司章程及法定文件。'}
-              />
-              <SvcItem
-                title={isEn ? 'Company Secretarial Services' : isSc ? '公司秘书服务' : '公司秘書服務'}
-                enSub="Company Secretarial"
-                desc={isEn ? 'Statutory company secretary appointment as required under the Companies Ordinance, handling all annual filings and regulatory notices.' : isSc ? '根据《公司条例》要求委任法定公司秘书，处理所有周年申报及监管通知。' : '根據《公司條例》要求委任法定公司秘書，處理所有周年申報及監管通知。'}
-              />
-              <SvcItem
-                title={isEn ? 'TCSP Licence Application' : isSc ? 'TCSP 牌照申请' : 'TCSP 牌照申請'}
-                enSub="Trust or Company Service Provider Licence"
-                desc={isEn ? 'Licence application for trust or company service providers under the AMLO, required for firms providing corporate formation and secretarial services to third parties.' : isSc ? '根据《打击洗钱条例》向信托或公司服务提供商申请牌照，适用于向第三方提供公司成立及秘书服务的公司。' : '根據《打擊洗錢條例》向信託或公司服務提供商申請牌照，適用於向第三方提供公司成立及秘書服務的公司。'}
-              />
-              <SvcItem
-                title={isEn ? 'Share Transfer & Acquisition' : isSc ? '公司股权转让及收购' : '公司股權轉讓及收購'}
-                enSub="Share Transfer & Corporate Acquisition"
-                desc={isEn ? 'Share transfer documentation, stamp duty assessment, and regulatory notifications for company ownership changes.' : isSc ? '股权转让文件、印花税评估及公司股权变更的监管通知。' : '股權轉讓文件、印花稅評估及公司股權變更的監管通知。'}
-              />
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', margin: '28px 0 16px' }}>
-                {isEn ? 'PRICING PACKAGES' : isSc ? '收费套餐' : '收費套餐'}
-              </div>
-              <div className="corp-pricing-grid">
-                {dbPkgCards('incorporation') ?? (<>
-                  <PkgCard
-                    name={isEn ? 'Basic' : isSc ? '基础' : '基礎'}
-                    price="HK$1,800"
-                    features={isEn
-                      ? ['Company Registration', 'Legal Share Capital', 'Articles of Association', 'Electronic Company Documents']
-                      : isSc
-                      ? ['公司成立申请', '法定股本', '公司章程', '电子公司宪章']
-                      : ['公司成立申請', '法定股本', '公司章程', '電子公司憲章']}
-                  />
-                  <PkgCard
-                    name={isEn ? 'Standard' : isSc ? '标准' : '標準'}
-                    price="HK$3,200"
-                    highlight
-                    features={isEn
-                      ? ['All Basic Features', 'First Year Secretarial', 'Business Registration', 'Annual Return (1st Year)']
-                      : isSc
-                      ? ['基础套餐全部内容', '首年公司秘书', '商业登记', '周年申报表（首年）']
-                      : ['基礎套餐全部內容', '首年公司秘書', '商業登記', '周年申報表（首年）']}
-                  />
-                  <PkgCard
-                    name={isEn ? 'Premium' : isSc ? '高级' : '高級'}
-                    price="HK$5,500"
-                    features={isEn
-                      ? ['All Standard Features', 'Bank Account Opening Assistance', 'Virtual Office', 'Initial Compliance Consultation']
-                      : isSc
-                      ? ['标准套餐全部内容', '银行开户协助', '虚拟办公室', '合规初步咨询']
-                      : ['標準套餐全部內容', '銀行開戶協助', '虛擬辦公室', '合規初步諮詢']}
-                  />
-                </>)}
+              <Lead>{t(
+                '有限公司的股東責任以其出資額為限，是在香港營商最常用的公司形式。我們處理由查核名稱到領取證書的整個過程。',
+                'In a limited company, shareholders are liable only up to what they put in, which is why it is the usual choice for doing business in Hong Kong. We handle the process from the name check to the certificates.',
+                '有限公司的股东责任以其出资额为限，是在香港营商最常用的公司形式。我们处理由查核名称到领取证书的整个过程。')}</Lead>
+              <GroupTitle>{t('成立服務', 'Incorporation services', '成立服务')}</GroupTitle>
+              <SvcItem icon="building" title={t('香港有限公司成立', 'Hong Kong Limited Company Formation', '香港有限公司成立')} enSub="Hong Kong Limited Company Incorporation" desc={t('向公司註冊處登記私人有限公司，包括公司章程及法定文件。', 'Registering a private limited company with the Companies Registry, including the articles of association and statutory documents.', '向公司注册处登记私人有限公司，包括公司章程及法定文件。')} />
+              <SvcItem icon="doc" title={t('公司秘書服務', 'Company Secretary', '公司秘书服务')} enSub="Company Secretarial" desc={t('按《公司條例》要求擔任法定公司秘書，處理周年申報及政府通知。', 'Acting as the company secretary required by the Companies Ordinance, and handling annual filings and official notices.', '按《公司条例》要求担任法定公司秘书，处理周年申报及政府通知。')} />
+              <SvcItem icon="shield" title={t('TCSP 牌照申請', 'TCSP Licence Application', 'TCSP 牌照申请')} enSub="Trust or Company Service Provider Licence" desc={t('向他人提供公司成立或秘書服務的公司，須根據《打擊洗錢條例》領取此牌照。', 'The AMLO licence needed by firms that provide company formation or secretarial services to others.', '向他人提供公司成立或秘书服务的公司，须根据《打击洗钱条例》领取此牌照。')} />
+              <SvcItem icon="transfer" title={t('股權轉讓及收購', 'Share Transfer & Acquisition', '股权转让及收购')} enSub="Share Transfer & Acquisition" desc={t('準備股權轉讓文件、處理印花稅及向監管機構作出通知。', 'Transfer documents, stamp duty and the notices that follow a change of ownership.', '准备股权转让文件、处理印花税及向监管机构作出通知。')} />
+              <GroupTitle>{t('收費套餐', 'Packages', '收费套餐')}</GroupTitle>
+              <div className="sg-prices">
+                <PkgCard locale={locale} name={t('基礎', 'Basic', '基础')} price="HK$1,800" features={[t('公司成立申請', 'Company registration', '公司成立申请'), t('股本安排', 'Share capital set-up', '股本安排'), t('公司章程', 'Articles of association', '公司章程'), t('電子公司文件', 'Electronic company documents', '电子公司文件')]} />
+                <PkgCard locale={locale} highlight name={t('標準', 'Standard', '标准')} price="HK$3,200" features={[t('基礎套餐全部內容', 'Everything in Basic', '基础套餐全部内容'), t('首年公司秘書', 'First-year company secretary', '首年公司秘书'), t('商業登記', 'Business registration', '商业登记'), t('首年周年申報表', 'First annual return', '首年周年申报表')]} />
+                <PkgCard locale={locale} name={t('高級', 'Premium', '高级')} price="HK$5,500" features={[t('標準套餐全部內容', 'Everything in Standard', '标准套餐全部内容'), t('銀行開戶協助', 'Help with opening a bank account', '银行开户协助'), t('虛擬辦公室', 'Virtual office', '虚拟办公室'), t('合規初步諮詢', 'First compliance consultation', '合规初步咨询')]} />
               </div>
             </div>
-            <div>
-              <ClientTypeBox
-                title={isEn ? 'Who Should Incorporate' : isSc ? '谁应该注册公司' : '誰應該成立公司'}
-                items={isEn
-                  ? ['Startups & Entrepreneurs', 'Overseas Companies Entering HK', 'Fintech & Payment Firms', 'Asset Management Firms', 'Trading Companies']
-                  : isSc
-                  ? ['初创企业及创业者', '海外公司进入香港市场', '金融科技及支付公司', '资产管理公司', '贸易公司']
-                  : ['初創企業及創業者', '海外公司進入香港市場', '金融科技及支付公司', '資產管理公司', '貿易公司']}
-              />
-              <ProcessBar
-                locale={locale}
-                steps={isEn
-                  ? ['Name Reservation', 'Document Preparation', 'Registry Submission', 'CR Issued', 'BR & Bank Account']
-                  : isSc
-                  ? ['公司名称预留', '文件准备', '递交公司注册处', '公司注册证发出', '商业登记及银行开户']
-                  : ['公司名稱預留', '文件準備', '遞交公司註冊處', '公司註冊證發出', '商業登記及銀行開戶']}
-              />
-              <WaCta href={waHref} label={isEn ? 'WhatsApp Us – Incorporation' : isSc ? '立即 WhatsApp 查询公司成立' : '立即 WhatsApp 查詢公司成立'} />
-              {(faqsBySubTab['incorporation'] ?? []).length > 0 && (
-                <div style={{ border: '1px solid #E2E8F0', marginTop: 24 }}>
-                  <div style={{ background: '#0F2557', padding: '12px 16px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.85rem', color: '#fff' }}>
-                    {isEn ? 'Frequently Asked Questions' : isSc ? '常见问题' : '常見問題'}
-                  </div>
-                  <FaqAccordion faqs={faqsBySubTab['incorporation']} />
-                </div>
-              )}
+            <div className="sg-side">
+              <WaCta locale={locale} href={wa('Hi，我想查詢公司成立服務', 'Hi, I would like to ask about company incorporation', 'Hi，我想咨询公司成立服务')} label={t('WhatsApp 查詢公司成立', 'WhatsApp us to set up a company', 'WhatsApp 咨询公司成立')} />
+              <ClientTypeBox title={t('適合對象', 'Who this suits', '适合对象')} items={[t('初創企業及創業者', 'Startups and entrepreneurs', '初创企业及创业者'), t('進入香港市場的海外公司', 'Overseas companies entering Hong Kong', '进入香港市场的海外公司'), t('金融科技及支付公司', 'Fintech and payment firms', '金融科技及支付公司'), t('資產管理公司', 'Asset managers', '资产管理公司'), t('貿易公司', 'Trading companies', '贸易公司')]} />
+              <ProcessBar locale={locale} steps={[t('查核公司名稱', 'Company name check', '查核公司名称'), t('準備文件', 'Prepare documents', '准备文件'), t('遞交公司註冊處', 'Submit to the Companies Registry', '递交公司注册处'), t('領取公司註冊證書', 'Certificate of Incorporation issued', '领取公司注册证书'), t('商業登記及銀行開戶', 'Business registration and bank account', '商业登记及银行开户')]} />
+              <FaqBlock locale={locale} faqs={faqsBySubTab['incorporation']} />
             </div>
           </div>
         )}
 
         {activeTab === 'comsec' && (
-          <div className="corp-tab-content">
+          <div className="sg-wrap sg-tab">
             <div>
-              <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 32 }}>
-                <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
-                  {isEn
-                    ? "A company secretary is not the boss's personal assistant. Under the Companies Ordinance (Cap. 622), every Hong Kong limited company must appoint a company secretary to fulfil statutory obligations."
-                    : isSc
-                    ? '公司秘书并非老板的私人助理。根据《公司条例》(第622章)，每间香港有限公司必须委任公司秘书以履行法定义务。'
-                    : '公司秘書並非老闆的私人助理。根據《公司條例》(第622章)，每間香港有限公司必須委任公司秘書以履行法定義務。'}
-                </p>
-              </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 12 }}>
-                {isEn ? 'SECRETARIAL SERVICES' : isSc ? '秘书服务' : '秘書服務'}
-              </div>
-              <SvcItem
-                title={isEn ? 'Annual Return Filing' : isSc ? '周年申报表递交' : '周年申報表遞交'}
-                enSub="Annual Return (Form NAR1)"
-                desc={isEn ? 'Timely filing of the annual return (Form NAR1) with the Companies Registry to maintain good standing.' : isSc ? '及时向公司注册处递交周年申报表(NAR1表)，维持良好状态。' : '及時向公司註冊處遞交周年申報表 (NAR1表)，維持良好狀態。'}
-              />
-              <SvcItem
-                title={isEn ? 'Business Registration Renewal' : isSc ? '商业登记证年期更新' : '商業登記證年期更新'}
-                enSub="Business Registration Renewal"
-                desc={isEn ? 'Annual or three-year Business Registration Certificate renewal with the Inland Revenue Department.' : isSc ? '向税务局续期周年或三年商业登记证。' : '向稅務局續期周年或三年商業登記證。'}
-              />
-              <SvcItem
-                title={isEn ? 'Significant Controllers Register' : isSc ? '重要控制人登记册' : '重要控制人登記冊'}
-                enSub="Significant Controllers Register (SCR)"
-                desc={isEn ? 'Maintenance and updating of the Significant Controllers Register as required under the Companies Ordinance.' : isSc ? '根据《公司条例》要求维护及更新重要控制人登记册。' : '根據《公司條例》要求維護及更新重要控制人登記冊。'}
-              />
-              <SvcItem
-                title={isEn ? 'Director & Secretary Changes' : isSc ? '董事/秘书任免文件' : '董事/秘書任免文件'}
-                enSub="Director & Secretary Appointment / Resignation"
-                desc={isEn ? 'Preparation and filing of statutory forms for director and secretary appointments, resignations, and changes.' : isSc ? '准备及递交董事及秘书任命、辞任及变更的法定表格。' : '準備及遞交董事及秘書任命、辭任及變更的法定表格。'}
-              />
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', margin: '28px 0 16px' }}>
-                {isEn ? 'MONTHLY PLANS' : isSc ? '月费计划' : '月費計劃'}
-              </div>
-              <div className="corp-pricing-grid">
-                {dbPkgCards('comsec') ?? (<>
-                  <PkgCard
-                    name="Basic"
-                    price="HK$350/月"
-                    features={isEn
-                      ? ['Annual Return Filing', 'BR Renewal', 'SCR Maintenance']
-                      : isSc
-                      ? ['周年申报表递交', '商业登记证续期', '重要控制人登记册']
-                      : ['周年申報表遞交', '商業登記證續期', '重要控制人登記冊']}
-                  />
-                  <PkgCard
-                    name="Elite"
-                    price="HK$680/月"
-                    highlight
-                    features={isEn
-                      ? ['All Basic Features', 'Director/Secretary Changes', 'Board Resolutions', 'Registered Address']
-                      : isSc
-                      ? ['基础全部内容', '董事/秘书变更', '董事会决议', '注册地址']
-                      : ['基礎全部內容', '董事/秘書變更', '董事會決議', '註冊地址']}
-                  />
-                  <PkgCard
-                    name="Premium"
-                    price="HK$1,200/月"
-                    features={isEn
-                      ? ['All Elite Features', 'Unlimited Resolutions', 'Share Transfer Docs', 'Priority Response']
-                      : isSc
-                      ? ['精英全部内容', '无限董事会决议', '股份转让文件', '优先回复']
-                      : ['精英全部內容', '無限董事會決議', '股份轉讓文件', '優先回覆']}
-                  />
-                </>)}
+              <Lead>{t(
+                '根據《公司條例》（第 622 章），每間香港有限公司都必須委任公司秘書，負責法定記錄及申報，並非老闆的私人助理。',
+                'Under the Companies Ordinance (Cap. 622), every Hong Kong limited company must have a company secretary. The role looks after statutory records and filings. It is not a personal assistant.',
+                '根据《公司条例》（第 622 章），每间香港有限公司都必须委任公司秘书，负责法定记录及申报，并非老板的私人助理。')}</Lead>
+              <GroupTitle>{t('秘書服務', 'Secretarial services', '秘书服务')}</GroupTitle>
+              <SvcItem icon="calendar" title={t('周年申報表遞交', 'Annual Return Filing', '周年申报表递交')} enSub="Annual Return (Form NAR1)" desc={t('準時向公司註冊處遞交周年申報表（NAR1）。', 'Filing the annual return (Form NAR1) with the Companies Registry on time.', '准时向公司注册处递交周年申报表（NAR1）。')} />
+              <SvcItem icon="refresh" title={t('商業登記證續期', 'Business Registration Renewal', '商业登记证续期')} enSub="Business Registration Renewal" desc={t('向稅務局辦理一年或三年期商業登記證續期。', 'One-year or three-year certificate renewal with the Inland Revenue Department.', '向税务局办理一年或三年期商业登记证续期。')} />
+              <SvcItem icon="user" title={t('重要控制人登記冊', 'Significant Controllers Register', '重要控制人登记册')} enSub="Significant Controllers Register (SCR)" desc={t('按《公司條例》要求備存及更新登記冊。', 'Keeping and updating the register required by the Companies Ordinance.', '按《公司条例》要求备存及更新登记册。')} />
+              <SvcItem icon="users" title={t('董事及秘書變更', 'Director & Secretary Changes', '董事及秘书变更')} enSub="Director & Secretary Changes" desc={t('準備及遞交委任、辭任及資料變更的法定表格。', 'Preparing and filing the forms for appointments, resignations and changes of details.', '准备及递交委任、辞任及资料变更的法定表格。')} />
+              <GroupTitle>{t('月費計劃', 'Monthly plans', '月费计划')}</GroupTitle>
+              <div className="sg-prices">
+                <PkgCard locale={locale} name={t('基礎', 'Basic', '基础')} price={monthly('HK$350')} features={[t('周年申報表遞交', 'Annual return filing', '周年申报表递交'), t('商業登記證續期', 'Business registration renewal', '商业登记证续期'), t('重要控制人登記冊', 'Significant Controllers Register', '重要控制人登记册')]} />
+                <PkgCard locale={locale} highlight name={t('精英', 'Elite', '精英')} price={monthly('HK$680')} features={[t('基礎計劃全部內容', 'Everything in Basic', '基础计划全部内容'), t('董事／秘書變更', 'Director and secretary changes', '董事／秘书变更'), t('董事會決議', 'Board resolutions', '董事会决议'), t('註冊地址', 'Registered address', '注册地址')]} />
+                <PkgCard locale={locale} name={t('高級', 'Premium', '高级')} price={monthly('HK$1,200')} features={[t('精英計劃全部內容', 'Everything in Elite', '精英计划全部内容'), t('無限次董事會決議', 'Unlimited board resolutions', '无限次董事会决议'), t('股份轉讓文件', 'Share transfer documents', '股份转让文件'), t('優先處理', 'Priority handling', '优先处理')]} />
               </div>
             </div>
-            <div>
-              <ClientTypeBox
-                title={isEn ? 'Statutory Requirements' : isSc ? '法定要求' : '法定要求'}
-                items={isEn
-                  ? ['Annual Return – within 42 days of anniversary', 'BR Renewal – before expiry', 'SCR – updated within 7 days of change', 'Registered Address in HK required']
-                  : isSc
-                  ? ['周年申报 – 周年日起42日内', '商业登记 – 到期前续期', '重要控制人 – 变更后7日内更新', '须有香港注册地址']
-                  : ['周年申報 – 周年日起42日內', '商業登記 – 到期前續期', '重要控制人 – 變更後7日內更新', '須有香港註冊地址']}
-              />
-              <WaCta href={waHref} label={isEn ? 'WhatsApp Us – Company Sec.' : isSc ? '立即 WhatsApp 查询公司秘书' : '立即 WhatsApp 查詢公司秘書'} />
-              {(faqsBySubTab['comsec'] ?? []).length > 0 && (
-                <div style={{ border: '1px solid #E2E8F0', marginTop: 24 }}>
-                  <div style={{ background: '#0F2557', padding: '12px 16px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.85rem', color: '#fff' }}>
-                    {isEn ? 'Frequently Asked Questions' : isSc ? '常见问题' : '常見問題'}
-                  </div>
-                  <FaqAccordion faqs={faqsBySubTab['comsec']} />
-                </div>
-              )}
+            <div className="sg-side">
+              <WaCta locale={locale} href={wa('Hi，我想查詢公司秘書服務', 'Hi, I would like to ask about company secretary services', 'Hi，我想咨询公司秘书服务')} label={t('WhatsApp 查詢公司秘書', 'WhatsApp us about a secretary', 'WhatsApp 咨询公司秘书')} />
+              <ClientTypeBox title={t('法定要求', 'What the law requires', '法定要求')} items={[t('周年申報表：公司成立周年日起 42 日內', 'Annual return: within 42 days of the incorporation anniversary', '周年申报表：公司成立周年日起 42 日内'), t('商業登記證：到期前續期', 'Business registration: renew before expiry', '商业登记证：到期前续期'), t('重要控制人登記冊：資料變更後更新', 'Significant Controllers Register: update after any change', '重要控制人登记册：资料变更后更新'), t('須有香港註冊地址', 'A registered address in Hong Kong', '须有香港注册地址')]} />
+              <FaqBlock locale={locale} faqs={faqsBySubTab['comsec']} />
             </div>
           </div>
         )}
 
         {activeTab === 'accounting' && (
-          <div className="corp-tab-content">
+          <div className="sg-wrap sg-tab">
             <div>
-              <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 32 }}>
-                <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
-                  {isEn
-                    ? 'Under Section 51C of the Inland Revenue Ordinance, all businesses operating in Hong Kong must maintain proper financial records for at least 7 years. HK limited companies must also appoint a HKICPA practising accountant for annual audit — this is a statutory requirement.'
-                    : isSc
-                    ? '根据《税务条例》第51C条，所有在港营业的企业须保存妥善的财务记录至少7年。香港有限公司亦须委任香港会计师公会执业会计师进行年度审计——这是法定要求。'
-                    : '根據《稅務條例》第51C條，所有在港營業的企業須保存妥善的財務記錄至少7年。香港有限公司亦須委任香港會計師公會執業會計師進行年度審計——這是法定要求。'}
-                </p>
-              </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', margin: '0 0 16px' }}>
-                {isEn ? 'SERVICE PLANS' : isSc ? '服务计划' : '服務計劃'}
-              </div>
-              <div className="corp-pricing-grid" style={{ marginBottom: 24 }}>
-                {dbPkgCards('accounting') ?? (<>
-                  <PkgCard
-                    name={isEn ? 'Audit + Tax' : isSc ? '审计+报税' : '審計+報稅'}
-                    price={isEn ? 'From HK$3,800' : '由HK$3,800起'}
-                    features={isEn
-                      ? ['Statutory Audit', 'Profits Tax Return (BIR51)', 'Tax Computation', 'Employer Return (BIR56A)']
-                      : isSc
-                      ? ['法定审计', '利得税报税表 (BIR51)', '税务计算', '雇主报税表 (BIR56A)']
-                      : ['法定審計', '利得稅報稅表 (BIR51)', '稅務計算', '僱主報稅表 (BIR56A)']}
-                  />
-                  <PkgCard
-                    name={isEn ? 'Accounting + Audit + Tax' : isSc ? '会计+审计+报税' : '會計+審計+報稅'}
-                    price={isEn ? 'From HK$6,800' : '由HK$6,800起'}
-                    highlight
-                    features={isEn
-                      ? ['All Audit+Tax Features', 'Annual Bookkeeping', 'Bank Reconciliation', 'Management Accounts']
-                      : isSc
-                      ? ['审计+报税全部内容', '年度记账', '银行对账', '管理账目']
-                      : ['審計+報稅全部內容', '年度記賬', '銀行對賬', '管理賬目']}
-                  />
-                  <PkgCard
-                    name={isEn ? 'Monthly Bookkeeping' : isSc ? '月结服务' : '月結服務'}
-                    price={isEn ? 'From HK$1,200/mo' : '由HK$1,200/月起'}
-                    features={isEn
-                      ? ['Monthly Bookkeeping', 'Bank Reconciliation', 'Monthly Reports', 'Annual Audit & Tax']
-                      : isSc
-                      ? ['月度记账', '银行对账', '月度财务报告', '年度审计及报税']
-                      : ['月度記賬', '銀行對賬', '月度財務報告', '年度審計及報稅']}
-                  />
-                </>)}
-              </div>
-              <SvcItem
-                title={isEn ? 'Statutory Audit' : isSc ? '法定审计' : '法定審計'}
-                enSub="Statutory Audit (HKICPA)"
-                desc={isEn ? 'Annual statutory audit by our HKICPA-registered auditors, producing audited financial statements required for tax filing and regulatory compliance.' : isSc ? '由我们注册会计师进行年度法定审计，出具税务申报及监管合规所需的审计财务报表。' : '由我們註冊會計師進行年度法定審計，出具稅務申報及監管合規所需的審計財務報表。'}
-              />
-            </div>
-            <div>
-              <ClientTypeBox
-                title={isEn ? 'Key Deadlines' : isSc ? '重要截止日期' : '重要截止日期'}
-                items={isEn
-                  ? ['Profits Tax Return – within 1 month of issue', 'Employer Return – April each year', 'Financial Records – kept 7 years', 'Audit – before tax filing']
-                  : isSc
-                  ? ['利得税报税表 – 发出后1个月内', '雇主报税表 – 每年4月', '财务记录 – 保存7年', '审计 – 报税前完成']
-                  : ['利得稅報稅表 – 發出後1個月內', '僱主報稅表 – 每年4月', '財務記錄 – 保存7年', '審計 – 報稅前完成']}
-              />
-              <WaCta href={waHref} label={isEn ? 'WhatsApp Us – Accounting' : isSc ? '立即 WhatsApp 查询会计服务' : '立即 WhatsApp 查詢會計服務'} />
-              {(faqsBySubTab['accounting'] ?? []).length > 0 && (
-                <div style={{ border: '1px solid #E2E8F0', marginTop: 24 }}>
-                  <div style={{ background: '#0F2557', padding: '12px 16px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.85rem', color: '#fff' }}>
-                    {isEn ? 'Frequently Asked Questions' : isSc ? '常见问题' : '常見問題'}
+              <Lead>{t(
+                '根據《稅務條例》第 51C 條，在香港營業的企業須保存足夠的業務記錄最少 7 年。我們協助您整理日常賬目、編製財務報表及準時報稅。',
+                'Under section 51C of the Inland Revenue Ordinance, businesses in Hong Kong must keep sufficient records for at least 7 years. We help you keep the books in order, prepare financial statements and file tax returns on time.',
+                '根据《税务条例》第 51C 条，在香港营业的企业须保存足够的业务记录最少 7 年。我们协助您整理日常账目、编制财务报表及准时报税。')}</Lead>
+              <GroupTitle>{t('服務內容', 'What we do', '服务内容')}</GroupTitle>
+              <SvcItem icon="book" title={t('簿記', 'Bookkeeping', '记账')} enSub="Bookkeeping" desc={t('整理收支單據、記錄交易及核對銀行賬目。費用按每月交易量報價。', 'Sorting receipts, recording transactions and reconciling bank accounts. Quoted on your monthly volume.', '整理收支单据、记录交易及核对银行账目。费用按每月交易量报价。')} />
+              <SvcItem icon="chart" title={t('管理賬目及財務報表', 'Management Accounts & Financial Statements', '管理账目及财务报表')} enSub="Management Accounts & Financial Statements" desc={t('編製管理賬目及年度財務報表，讓您清楚掌握業務狀況。', 'Management accounts and annual financial statements, so you can see how the business is doing.', '编制管理账目及年度财务报表，让您清楚掌握业务状况。')} />
+              <SvcItem icon="doc" title={t('報稅及稅務代理', 'Tax Filing & Representation', '报税及税务代理')} enSub="Tax Filing & Representation" desc={t('準備利得稅報稅表、稅務計算及僱主報稅表，並回覆稅務局查詢。', 'Profits tax returns, tax computations and employer\'s returns, plus replies to Inland Revenue Department queries.', '准备利得税报税表、税务计算及雇主报税表，并回复税务局查询。')} />
+              {accountingPlans.length > 0 && (
+                <>
+                  <GroupTitle>{t('收費', 'Fees', '收费')}</GroupTitle>
+                  <div className="sg-prices">
+                    {accountingPlans.map(p => {
+                      const name = p.name as Record<string, string>;
+                      return <PkgCard key={p.id} locale={locale} name={name[lk] || name.tc} price={localisePrice(p.price, lk)} features={[]} />;
+                    })}
                   </div>
-                  <FaqAccordion faqs={faqsBySubTab['accounting']} />
-                </div>
+                </>
               )}
+            </div>
+            <div className="sg-side">
+              <WaCta locale={locale} href={wa('Hi，我想查詢會計及稅務服務', 'Hi, I would like to ask about accounting and tax services', 'Hi，我想咨询会计及税务服务')} label={t('WhatsApp 查詢會計服務', 'WhatsApp us about accounting', 'WhatsApp 咨询会计服务')} />
+              <ClientTypeBox title={t('重要日期', 'Key dates', '重要日期')} items={[t('利得稅報稅表：一般為發出後 1 個月內', 'Profits tax return: usually within 1 month of issue', '利得税报税表：一般为发出后 1 个月内'), t('僱主報稅表：每年 4 月發出', 'Employer\'s return: issued each April', '雇主报税表：每年 4 月发出'), t('業務記錄：保存最少 7 年', 'Business records: keep for at least 7 years', '业务记录：保存最少 7 年')]} />
+              <ProcessBar locale={locale} steps={[t('了解業務及交易量', 'Understand your business and volume', '了解业务及交易量'), t('確認服務及報價', 'Agree the service and fee', '确认服务及报价'), t('收集單據', 'Collect the documents', '收集单据'), t('處理賬目', 'Prepare the accounts', '处理账目'), t('準時遞交', 'File on time', '准时递交')]} />
+              <FaqBlock locale={locale} faqs={faqsBySubTab['accounting']} />
             </div>
           </div>
         )}
 
         {activeTab === 'deregistration' && (
-          <div className="corp-tab-content">
+          <div className="sg-wrap sg-tab">
             <div>
-              <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 32 }}>
-                <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
-                  {isEn
-                    ? 'Companies that no longer intend to operate should proactively apply to the Companies Registry for deregistration. Dormant companies that are simply ignored still have statutory filing and tax obligations.'
-                    : isSc
-                    ? '公司若不再打算继续营运，应主动向公司注册处申请撤销登记。闲置公司若只是置之不理，仍有法定申报及缴税义务。'
-                    : '公司若不再打算繼續營運，應主動向公司註冊處申請撤銷登記。閒置公司若只是置之不理，仍有法定申報及繳稅義務。'}
-                </p>
-              </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 12 }}>
-                {isEn ? 'DEREGISTRATION SERVICES' : isSc ? '撤销登记服务' : '撤銷登記服務'}
-              </div>
-              <SvcItem
-                title={isEn ? 'Company Deregistration Application' : isSc ? '公司撤销登记申请' : '公司撤銷登記申請'}
-                enSub="Company Deregistration (Companies Registry)"
-                desc={isEn ? 'Full handling of the company deregistration application with the Companies Registry, including preparation of required statutory documents and government liaison.' : isSc ? '全程处理向公司注册处的撤销登记申请，包括准备所需法定文件及政府联络。' : '全程處理向公司註冊處的撤銷登記申請，包括準備所需法定文件及政府聯絡。'}
-              />
-              <SvcItem
-                title={isEn ? "Shareholders' Special Resolution" : isSc ? '股东特别决议' : '股東特別決議'}
-                enSub="Special Resolution"
-                desc={isEn ? "Drafting and execution of shareholders' special resolution approving the deregistration, meeting all statutory requirements." : isSc ? '起草及执行股东批准撤销登记的特别决议，符合所有法定要求。' : '起草及執行股東批准撤銷登記的特別決議，符合所有法定要求。'}
-              />
-              <SvcItem
-                title={isEn ? 'Tax Clearance' : isSc ? '公司税务结算' : '公司稅務結算'}
-                enSub="Tax Clearance (IRD)"
-                desc={isEn ? 'Final profits tax return filing and tax clearance certificate obtained from the Inland Revenue Department prior to deregistration.' : isSc ? '向税务局递交最终利得税报税表并取得税务结算证书，在撤销登记前完成。' : '向稅務局遞交最終利得稅報稅表並取得稅務結算證書，在撤銷登記前完成。'}
-              />
-              <SvcItem
-                title={isEn ? 'IRAS Tax Clearance (Singapore)' : isSc ? 'IRAS 清税表（新加坡）' : 'IRAS 清稅表（新加坡）'}
-                enSub="IRAS Tax Clearance Form"
-                desc={isEn ? 'IRAS tax clearance for Singapore-incorporated entities winding up, including final GST deregistration.' : isSc ? '新加坡注册实体清盘的IRAS税务结算，包括最终GST注销登记。' : '新加坡註冊實體清盤的 IRAS 稅務結算，包括最終 GST 註銷登記。'}
-              />
+              <Lead>{t(
+                '不再營運的公司應主動申請撤銷註冊。單單停止營業而不處理，公司仍有申報及稅務責任。',
+                'If a company is no longer needed, it should apply to be deregistered. Simply stopping business leaves its filing and tax duties running.',
+                '不再营运的公司应主动申请撤销注册。单单停止营业而不处理，公司仍有申报及税务责任。')}</Lead>
+              <GroupTitle>{t('撤銷登記服務', 'Deregistration services', '撤销登记服务')}</GroupTitle>
+              <SvcItem icon="doc" title={t('撤銷註冊申請', 'Deregistration Application', '撤销注册申请')} enSub="Deregistration (Companies Registry)" desc={t('準備法定文件，向公司註冊處遞交申請並跟進。', 'Preparing the statutory documents, applying to the Companies Registry and following up.', '准备法定文件，向公司注册处递交申请并跟进。')} />
+              <SvcItem icon="users" title={t('成員同意文件', 'Members\' Approval', '成员同意文件')} enSub="Members' Approval" desc={t('草擬全體成員同意撤銷註冊的文件。', 'Drafting the documents recording that all members agree to deregister.', '草拟全体成员同意撤销注册的文件。')} />
+              <SvcItem icon="chart" title={t('稅務局不反對通知書', 'Inland Revenue Notice of No Objection', '税务局不反对通知书')} enSub="Notice of No Objection (IRD)" desc={t('處理未完成的報稅事宜，並向稅務局申請所需的不反對通知書。', 'Clearing outstanding returns and applying to the Inland Revenue Department for the notice you need before deregistering.', '处理未完成的报税事宜，并向税务局申请所需的不反对通知书。')} />
+              <SvcItem icon="globe" title={t('新加坡公司稅務結算', 'Singapore Tax Clearance', '新加坡公司税务结算')} enSub="IRAS Tax Clearance (Singapore)" desc={t('協助結束營運的新加坡公司處理 IRAS 稅務結算及取消 GST 登記。', 'Help with IRAS tax clearance and GST cancellation for Singapore companies that are closing.', '协助结束营运的新加坡公司处理 IRAS 税务结算及取消 GST 登记。')} />
             </div>
-            <div>
-              <ClientTypeBox
-                title={isEn ? 'Deregistration Requirements' : isSc ? '撤销登记条件' : '撤銷登記條件'}
-                items={isEn
-                  ? ['Company has ceased operations', 'No outstanding liabilities', 'No pending legal proceedings', 'All taxes settled', "Shareholders' approval"]
-                  : isSc
-                  ? ['公司已停止营运', '无未清偿负债', '无待决法律诉讼', '所有税款已结清', '股东批准']
-                  : ['公司已停止運營', '無未清償負債', '無待決法律訴訟', '所有稅款已結清', '股東批准']}
-              />
-              <ProcessBar
-                locale={locale}
-                steps={isEn
-                  ? ['Asset Clearance', "Shareholders' Resolution", 'Deregistration Application', 'Government Review', 'Deregistration Complete (3–4 months)']
-                  : isSc
-                  ? ['清理资产', '股东决议', '申请撤销', '政府审核', '完成撤销（3-4个月）']
-                  : ['清理資產', '股東決議', '申請撤銷', '政府審核', '完成撤銷（3-4個月）']}
-              />
-              <WaCta href={waHref} label={isEn ? 'WhatsApp Us – Deregistration' : isSc ? '立即 WhatsApp 查询撤销登记' : '立即 WhatsApp 查詢撤銷登記'} />
-              {(faqsBySubTab['deregistration'] ?? []).length > 0 && (
-                <div style={{ border: '1px solid #E2E8F0', marginTop: 24 }}>
-                  <div style={{ background: '#0F2557', padding: '12px 16px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.85rem', color: '#fff' }}>
-                    {isEn ? 'Frequently Asked Questions' : isSc ? '常见问题' : '常見問題'}
-                  </div>
-                  <FaqAccordion faqs={faqsBySubTab['deregistration']} />
-                </div>
-              )}
+            <div className="sg-side">
+              <WaCta locale={locale} href={wa('Hi，我想查詢公司撤銷登記', 'Hi, I would like to ask about company deregistration', 'Hi，我想咨询公司撤销登记')} label={t('WhatsApp 查詢撤銷登記', 'WhatsApp us about closing', 'WhatsApp 咨询撤销登记')} />
+              <ClientTypeBox title={t('申請條件', 'Before you can apply', '申请条件')} items={[t('公司已停止營運', 'The company has stopped operating', '公司已停止营运'), t('沒有未清償債項', 'No outstanding debts', '没有未清偿债项'), t('沒有進行中的法律程序', 'No ongoing legal proceedings', '没有进行中的法律程序'), t('稅款已結清', 'All taxes settled', '税款已结清'), t('全體成員同意', 'All members agree', '全体成员同意')]} />
+              <ProcessBar locale={locale} steps={[t('清理資產及債項', 'Clear assets and debts', '清理资产及债项'), t('取得成員同意', 'Obtain members\' approval', '取得成员同意'), t('申請稅務局不反對通知書', 'Apply for the IRD notice', '申请税务局不反对通知书'), t('遞交公司註冊處', 'Apply to the Companies Registry', '递交公司注册处'), t('刊憲及撤銷註冊', 'Gazette notice and deregistration', '刊宪及撤销注册')]} />
+              <FaqBlock locale={locale} faqs={faqsBySubTab['deregistration']} />
             </div>
           </div>
         )}
 
         {activeTab === 'hr' && (
-          <div className="corp-tab-content">
+          <div className="sg-wrap sg-tab">
             <div>
-              <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 32 }}>
-                <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
-                  {isEn
-                    ? "In Hong Kong's regulated financial environment, talent quality and compliance credentials directly impact licence applications and ongoing regulatory performance."
-                    : isSc
-                    ? '在香港受规管的金融环境中，人才的质素及合规资历直接影响牌照申请及持续监管表现。'
-                    : '在香港受規管的金融環境中，人才的質素及合規資歷直接影響牌照申請及持續監管表現。'}
-                </p>
-              </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.88rem', color: '#C9A84C', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 12 }}>
-                {isEn ? 'HR & TALENT SERVICES' : isSc ? '人才服务' : '人才服務'}
-              </div>
-              <SvcItem
-                title={isEn ? 'Compliance Talent Recruitment & Executive Search' : isSc ? '合规人才招聘及高管搜寻' : '合規人才招聘及高管搜尋'}
-                enSub="Compliance Recruitment & Executive Search"
-                desc={isEn ? 'Specialist recruitment for CCO, MLRO, KYC analysts, compliance officers, and AML auditors across SFC-licensed corporations and MSOs.' : isSc ? '为SFC持牌法团及MSO专业招募CCO、MLRO、KYC分析师、合规主任及AML审计师。' : '為 SFC 持牌法團及 MSO 專業招募 CCO、MLRO、KYC 分析師、合規主任及 AML 審計師。'}
-              />
-              <SvcItem
-                title={isEn ? 'Hong Kong Work Visa Application (GEP)' : isSc ? '香港工作签证申请 (GEP)' : '香港工作簽證申請 (GEP)'}
-                enSub="General Employment Policy (GEP) Visa"
-                desc={isEn ? 'Work visa application under the General Employment Policy for overseas professionals relocating to Hong Kong, including document preparation and Immigration Department liaison.' : isSc ? '根据一般就业政策为海外专业人士申请香港工作签证，包括文件准备及入境事务处联络。' : '根據一般就業政策為海外專業人士申請香港工作簽證，包括文件準備及入境事務處聯絡。'}
-              />
-              <SvcItem
-                title={isEn ? 'Greater Bay Area Talent Scheme (IMAS)' : isSc ? '大湾区人才计划 (IMAS)' : '大灣區人才計劃 (IMAS)'}
-                enSub="Investment Migration Advisory Service (IMAS)"
-                desc={isEn ? 'Advisory on talent and immigration schemes for the Greater Bay Area, facilitating movement of financial and compliance professionals across the GBA.' : isSc ? '大湾区人才及移民计划顾问服务，促进金融及合规专业人才在大湾区内流动。' : '大灣區人才及移民計劃顧問服務，促進金融及合規專業人才在大灣區內流動。'}
-              />
+              <Lead>{t(
+                '受監管行業的關鍵人員，其資歷直接影響牌照申請及日後的監管表現。我們協助您招聘合規人才，並處理來港工作的簽證。',
+                'In regulated industries, the people in key roles directly affect licence applications and later supervision. We help you hire compliance staff and handle visas for those coming to work in Hong Kong.',
+                '受监管行业的关键人员，其资历直接影响牌照申请及日后的监管表现。我们协助您招聘合规人才，并处理来港工作的签证。')}</Lead>
+              <GroupTitle>{t('人才及簽證服務', 'Recruitment and visa services', '人才及签证服务')}</GroupTitle>
+              <SvcItem icon="users" title={t('合規人才招聘', 'Compliance Recruitment', '合规人才招聘')} enSub="Compliance Recruitment & Executive Search" desc={t('為持牌機構及 MSO 物色合規主管、洗錢報告主任、KYC 分析員及合規主任。', 'Finding heads of compliance, MLROs, KYC analysts and compliance officers for licensed firms and MSOs.', '为持牌机构及 MSO 物色合规主管、洗钱报告主任、KYC 分析员及合规主任。')} />
+              <SvcItem icon="briefcase" title={t('一般就業政策（GEP）簽證', 'General Employment Policy (GEP) Visa', '一般就业政策（GEP）签证')} enSub="General Employment Policy (GEP)" desc={t('協助海外專業人士申請來港工作，包括準備文件及與入境事務處聯絡。', 'For overseas professionals coming to work in Hong Kong, including documents and contact with the Immigration Department.', '协助海外专业人士申请来港工作，包括准备文件及与入境事务处联络。')} />
+              <SvcItem icon="globe" title={t('輸入內地人才計劃（ASMTP）', 'Admission Scheme for Mainland Talents (ASMTP)', '输入内地人才计划（ASMTP）')} enSub="Admission Scheme for Mainland Talents and Professionals" desc={t('協助僱主為內地專業人士申請來港工作。', 'For employers bringing Mainland professionals to work in Hong Kong.', '协助雇主为内地专业人士申请来港工作。')} />
+              <SvcItem icon="user" title={t('高才通及優才計劃', 'Top Talent Pass & Quality Migrant Schemes', '高才通及优才计划')} enSub="TTPS & QMAS" desc={t('評估申請資格、整理證明文件及遞交申請。是否批准由入境事務處決定。', 'Checking eligibility, organising evidence and submitting the application. The Immigration Department decides the outcome.', '评估申请资格、整理证明文件及递交申请。是否批准由入境事务处决定。')} />
             </div>
-            <div>
-              <ClientTypeBox
-                title={isEn ? 'Roles We Place' : isSc ? '招募职位' : '招募職位'}
-                items={isEn
-                  ? ['CCO / MLRO', 'KYC Analysts', 'Compliance Officers', 'AML Auditors', 'Responsible Officers (SFC)']
-                  : isSc
-                  ? ['CCO / MLRO 招聘', 'KYC 分析师', '合规主任', 'AML 审计师', 'SFC 负责人员']
-                  : ['CCO / MLRO 招聘', 'KYC 分析師', '合規主任', 'AML 審計師', 'SFC 負責人員']}
-              />
-              <ProcessBar
-                locale={locale}
-                steps={isEn
-                  ? ['Requirements Briefing', 'Candidate Sourcing', 'Screening & Shortlisting', 'Interview Coordination', 'Offer & Onboarding']
-                  : isSc
-                  ? ['需求简报', '候选人搜寻', '筛选及入围', '面试协调', '录用及入职']
-                  : ['需求簡報', '候選人搜尋', '篩選及入圍', '面試協調', '錄用及入職']}
-              />
-              <WaCta href={waHref} label={isEn ? 'WhatsApp Us – HR & Talent' : isSc ? '立即 WhatsApp 查询人才服务' : '立即 WhatsApp 查詢人才服務'} />
+            <div className="sg-side">
+              <WaCta locale={locale} href={wa('Hi，我想查詢人才及簽證服務', 'Hi, I would like to ask about recruitment and visas', 'Hi，我想咨询人才及签证服务')} label={t('WhatsApp 查詢人才及簽證', 'WhatsApp us about HR & visas', 'WhatsApp 咨询人才及签证')} />
+              <ClientTypeBox title={t('招聘職位', 'Roles we recruit for', '招聘职位')} items={[t('合規主管／洗錢報告主任', 'Head of Compliance / MLRO', '合规主管／洗钱报告主任'), t('KYC 分析員', 'KYC analysts', 'KYC 分析员'), t('合規主任', 'Compliance officers', '合规主任'), t('SFC 負責人員', 'Responsible Officers (SFC)', 'SFC 负责人员')]} />
+              <ProcessBar locale={locale} steps={[t('了解職位需要', 'Understand the role', '了解职位需要'), t('物色人選', 'Find candidates', '物色人选'), t('篩選及推薦', 'Screen and shortlist', '筛选及推荐'), t('安排面試', 'Arrange interviews', '安排面试'), t('錄用及入職', 'Offer and onboarding', '录用及入职')]} />
+              <FaqBlock locale={locale} faqs={faqsBySubTab['hr']} />
             </div>
           </div>
         )}
 
-        <section className="corp-enquiry-section" style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '80px 0' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-            <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1.3rem', color: '#0F2557', marginBottom: 6 }}>
-              {isEn ? 'Submit an Enquiry' : isSc ? '提交查询' : '提交查詢'}
-            </h2>
-            <div style={{ width: 44, height: 3, background: '#C9A84C', margin: '12px 0 32px' }} />
-            <InquiryForm locale={locale} sourcePage="corporate" waNumber={waNumber} />
-          </div>
-        </section>
+        <EnquirySection locale={locale} sourcePage="corporate" waNumber={waNumber} />
       </main>
       <SiteFooter locale={locale} waNumber={waNumber} />
-      <style>{`
-        .corp-tab-content { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 60px 24px; max-width: 1200px; margin: 0 auto; }
-        .corp-pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        @media (max-width: 768px) {
-          .corp-tab-content { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px; }
-          .corp-tab-content > div:last-child { order: -1; }
-          .corp-pricing-grid { grid-template-columns: 1fr; }
-          .corp-overview-grid { grid-template-columns: 1fr !important; }
-          .corp-enquiry-section { padding: 40px 0 !important; }
-          .corp-hero { padding: 40px 0 !important; }
-          .corp-overview-wrapper { padding: 32px 16px !important; }
-        }
-      `}</style>
     </>
   );
 }

@@ -32,18 +32,20 @@ export default function SubTabNav({ tabs, activeTab }: Props) {
         boxShadow: '0 2px 8px rgba(0,0,0,.04)',
         overflow: 'hidden',
       }}>
-        <div className="tab-scroll" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', display: 'flex', overflowX: 'auto', gap: 0 }}>
+        <nav className="tab-scroll" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', display: 'flex', overflowX: 'auto', gap: 0 }}>
           {tabs.map(tab => {
             const active = tab.key === activeTab;
             return (
               <button
                 key={tab.key}
+                type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setTab(tab.key)}
                 style={{
                   padding: '14px 16px', background: 'none', border: 'none',
                   borderBottom: active ? '3px solid #EF4444' : '3px solid transparent',
-                  fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.85rem',
-                  fontWeight: active ? 700 : 500, color: active ? '#0F2557' : '#64748B',
+                  fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.95rem',
+                  fontWeight: active ? 700 : 500, color: active ? '#0F2557' : '#52607A',
                   cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all .15s',
                   letterSpacing: '.01em', flexShrink: 0,
                 }}
@@ -52,7 +54,7 @@ export default function SubTabNav({ tabs, activeTab }: Props) {
               </button>
             );
           })}
-        </div>
+        </nav>
       </div>
       <style>{`
         .tab-scroll{-webkit-overflow-scrolling:touch;scrollbar-width:none}

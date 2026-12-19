@@ -8,7 +8,9 @@ interface Props {
 export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+85292318254' }: Props) {
   const isEn = locale === 'en';
   const isSc = locale === 'zh-Hans';
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢合規及牌照服務')}`;
+  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about compliance and licensing' : isSc ? 'Hi，我想咨询合规及牌照服务' : 'Hi，我想查詢合規及牌照服務')}`;
+
+  const lp = (path: string) => (isEn || isSc ? `/${locale}${path}` : path);
 
   return (
     <footer style={{ background: '#091A3E', color: '#fff', paddingTop: 60, overflowX: 'hidden' }}>
@@ -33,13 +35,13 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
             <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.2rem', color: '#fff', letterSpacing: '.05em', marginBottom: 4 }}>
               SANDBOX <span style={{ color: '#EF4444' }}>GROUP</span>
             </div>
-            <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: 'rgba(255,255,255,.45)', marginBottom: 4 }}>
-              沙盒企業服務
+            <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: 'rgba(255,255,255,.72)', marginBottom: 4 }}>
+              {isEn ? 'Sandbox Corporate Services' : isSc ? '沙盒企业服务' : '沙盒企業服務'}
             </div>
             <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.7rem', color: '#C9A84C', letterSpacing: '.04em', marginBottom: 16, lineHeight: 1.8 }}>
               Tech Boss Limited<br />TCSP Licence: TC011116
             </div>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem', color: 'rgba(255,255,255,.55)', lineHeight: 1.85, marginBottom: 20 }}>
+            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem', color: 'rgba(255,255,255,.78)', lineHeight: 1.85, marginBottom: 20 }}>
               {isEn ? 'Making compliance & growth simpler.' : isSc ? '让合规与增长更简单。' : '讓合規與增長更簡單。'}
             </p>
             <a
@@ -48,7 +50,7 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
               rel="noopener noreferrer"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 8,
-                background: '#EF4444', color: '#fff', padding: '10px 18px',
+                background: '#DC2626', color: '#fff', padding: '10px 18px',
                 fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem',
                 fontWeight: 700, textDecoration: 'none', transition: 'background .2s',
               }}
@@ -62,19 +64,20 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
 
           {/* Services */}
           <div>
-            <h4 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.72rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 20 }}>
+            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.72rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 20 }}>
               {isEn ? 'Core Services' : isSc ? '核心服务' : '核心服務'}
-            </h4>
+            </h2>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
                 { href: '/mso', label: isEn ? 'MSO Licensing' : 'MSO 牌照' },
-                { href: '/licensing', label: isEn ? 'SFC Licensing' : 'SFC 牌照' },
-                { href: '/compliance', label: isEn ? 'AML Compliance' : isSc ? 'AML 合规' : 'AML 合規' },
+                { href: '/licensing', label: isEn ? 'SFC & Other Licences' : 'SFC 及其他牌照' },
+                { href: '/compliance', label: isEn ? 'Ongoing Compliance' : isSc ? '持续合规' : '持續合規' },
                 { href: '/corporate', label: isEn ? 'Corporate Services' : isSc ? '企业服务' : '企業服務' },
+                { href: '/corporate/hr', label: isEn ? 'HR & Visas' : isSc ? '人才及签证' : '人才及簽證' },
                 { href: '/tech', label: isEn ? 'RegTech' : isSc ? '合规科技' : '合規科技' },
               ].map(item => (
                 <li key={item.href}>
-                  <Link href={item.href} style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.55)', textDecoration: 'none', transition: 'color .2s' }}>
+                  <Link href={lp(item.href)} style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.78)', textDecoration: 'none', transition: 'color .2s' }}>
                     {item.label}
                   </Link>
                 </li>
@@ -84,19 +87,20 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
 
           {/* Quick Links */}
           <div>
-            <h4 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.72rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 20 }}>
+            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.72rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 20 }}>
               {isEn ? 'Quick Links' : isSc ? '快速链接' : '快速連結'}
-            </h4>
+            </h2>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
                 { href: '/about', label: isEn ? 'About Us' : isSc ? '关于我们' : '關於我們' },
+                { href: '/packages', label: isEn ? 'Service Marketplace' : isSc ? '服务市场' : '服務市場' },
                 { href: '/insights', label: isEn ? 'Insights' : isSc ? '专业见解' : '專業見解' },
                 { href: '/contact', label: isEn ? 'Contact Us' : isSc ? '联络我们' : '聯絡我們' },
                 { href: '/terms', label: isEn ? 'Terms of Service' : isSc ? '服务条款' : '服務條款' },
                 { href: '/privacy', label: isEn ? 'Privacy Policy' : isSc ? '隐私政策' : '私隱政策' },
               ].map(item => (
                 <li key={item.href}>
-                  <Link href={item.href} style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.55)', textDecoration: 'none' }}>
+                  <Link href={lp(item.href)} style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.78)', textDecoration: 'none' }}>
                     {item.label}
                   </Link>
                 </li>
@@ -106,11 +110,11 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
 
           {/* Contact */}
           <div>
-            <h4 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.72rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 20 }}>
+            <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.72rem', letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 20 }}>
               {isEn ? 'Contact' : isSc ? '联络' : '聯絡'}
-            </h4>
+            </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.55)', lineHeight: 1.6, whiteSpace: 'pre-line' }}>
+              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.78)', lineHeight: 1.6, whiteSpace: 'pre-line' }}>
                 <div style={{ color: 'rgba(255,255,255,.8)', fontWeight: 500, marginBottom: 2, whiteSpace: 'normal' }}>
                   {isEn ? 'Hong Kong Office' : isSc ? '香港办公室' : '香港辦公室'}
                 </div>
@@ -120,13 +124,17 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
                   ? '香港九龙湾临兴街21号\n美罗中心二期10楼1002B室'
                   : '香港九龍灣臨興街21號\n美羅中心二期10樓1002B室'}
               </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.55)' }}>
+              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.78)' }}>
                 <div style={{ color: 'rgba(255,255,255,.8)', fontWeight: 500, marginBottom: 2 }}>WhatsApp</div>
                 <a href={waHref} target="_blank" rel="noopener noreferrer" style={{ color: '#C9A84C', textDecoration: 'none' }}>
                   {waNumber}
                 </a>
               </div>
-              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.55)' }}>
+              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.78)' }}>
+                <div style={{ color: 'rgba(255,255,255,.9)', fontWeight: 500, marginBottom: 2 }}>{isEn ? 'Email' : isSc ? '电邮' : '電郵'}</div>
+                <a href="mailto:hello@sandbox.ceo" style={{ color: '#E8D28A', textDecoration: 'none' }}>hello@sandbox.ceo</a>
+              </div>
+              <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.83rem', color: 'rgba(255,255,255,.78)' }}>
                 <div style={{ color: 'rgba(255,255,255,.8)', fontWeight: 500, marginBottom: 2 }}>
                   {isEn ? 'Office Hours' : isSc ? '办公时间' : '辦公時間'}
                 </div>
@@ -138,10 +146,10 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
 
         {/* Bottom bar */}
         <div style={{ padding: '20px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: 'rgba(255,255,255,.35)' }}>
+          <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: 'rgba(255,255,255,.7)' }}>
             © {new Date().getFullYear()} Sandbox Group / Tech Boss Limited. {isEn ? 'All rights reserved.' : isSc ? '版权所有。' : '版權所有。'}
           </p>
-          <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', color: 'rgba(255,255,255,.25)', letterSpacing: '.05em' }}>
+          <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', color: 'rgba(255,255,255,.7)', letterSpacing: '.05em' }}>
             SANDBOX GROUP
           </p>
         </div>

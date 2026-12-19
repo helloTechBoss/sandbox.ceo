@@ -8,23 +8,23 @@ const locales = ['zh-Hant', 'en', 'zh-Hans'] as const;
 // lastModified = date the page's own content last changed. Update the date when
 // you change a page; null = content comes from the database, so no date is given.
 const pages: Record<string, string | null> = {
-  '': '2026-12-04',
-  '/about': '2026-12-04',
-  '/mso': '2026-12-04',
-  '/mso/new-application': '2026-12-04',
-  '/mso/renewal': '2026-12-04',
+  '': '2026-12-19',
+  '/about': '2026-12-19',
+  '/mso': '2026-12-19',
+  '/mso/new-application': '2026-12-19',
+  '/mso/renewal': '2026-12-19',
   '/mso/transfer': '2026-12-04',
-  '/licensing': '2026-12-04',
-  '/compliance': '2026-12-04',
-  '/corporate': '2026-12-04',
-  '/tech': '2026-12-04',
+  '/licensing': '2026-12-19',
+  '/compliance': '2026-12-19',
+  '/corporate': '2026-12-19',
+  '/tech': '2026-12-19',
   '/insights': '2026-12-04',
-  '/contact': '2026-12-04',
-  '/quotation/corporate': '2026-12-04',
+  '/contact': '2026-12-19',
+  '/quotation/corporate': '2026-12-19',
   '/packages': null,
   '/compliance/cpt-marketplace': null,
-  '/privacy': '2026-06-29',
-  '/terms': '2026-06-29',
+  '/privacy': '2026-12-19',
+  '/terms': '2026-12-19',
 };
 
 function altLanguages(path: string) {

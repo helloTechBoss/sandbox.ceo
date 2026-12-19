@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { prisma } from '@/lib/prisma';
+import { publicFaqs } from '@/lib/content-filter';
 
 const FALLBACK_WHATSAPP = '+85292318254';
 
@@ -12,7 +13,7 @@ export const getWhatsappNumber = unstable_cache(
   { revalidate: 300 },
 );
 
-export const getPageFaqs = unstable_cache(
+const cachedPageFaqs = unstable_cache(
   async (pageSlug: string) =>
     prisma.faq.findMany({ where: { pageSlug }, orderBy: { order: 'asc' } }).catch(() => []),
   ['page-faqs'],
@@ -25,9 +26,13 @@ export const getSeoMetaRow = unstable_cache(
   { revalidate: 300 },
 );
 
-export const getPageFaqsBySubTab = unstable_cache(
+const cachedPageFaqsBySubTab = unstable_cache(
   async (pageSlug: string) =>
     prisma.faq.findMany({ where: { pageSlug }, orderBy: [{ subTab: 'asc' }, { order: 'asc' }] }).catch(() => []),
   ['page-faqs-by-subtab'],
   { revalidate: 300 },
 );
+
+export const getPageFaqs = async (pageSlug: string) => publicFaqs(await cachedPageFaqs(pageSlug));
+
+export const getPageFaqsBySubTab = async (pageSlug: string) => publicFaqs(await cachedPageFaqsBySubTab(pageSlug));

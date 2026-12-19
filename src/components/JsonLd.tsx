@@ -63,7 +63,7 @@ export function OrgJsonLd() {
       'Hong Kong MSO Licence Application & Renewal',
       'Money Service Operator (MSO) Acquisition & Form 4 Approval',
       'SFC Licensing Hong Kong (Type 1–9)',
-      'AML/CFT Compliance & Independent AML Audits',
+      'AML/CFT Compliance & Inspection Readiness',
       'Hong Kong TCSP & Company Secretarial Services',
       'DPMS Registration Hong Kong',
       'Regulatory Technology (RegTech)',

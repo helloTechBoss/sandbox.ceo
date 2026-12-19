@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { prisma } from '@/lib/prisma';
+import { CPT_PURCHASE_ENABLED } from '@/lib/content-filter';
 
 export async function POST(req: NextRequest) {
+  if (!CPT_PURCHASE_ENABLED) {
+    return NextResponse.json({ error: 'Online course purchase is currently unavailable' }, { status: 410 });
+  }
+
   try {
     const { courseId, locale } = await req.json();
 

@@ -3,12 +3,11 @@ import type { Metadata } from 'next';
 import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import InquiryForm from '@/components/InquiryForm';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
-type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
+import { EnquirySection, Icon, Lead, PageHero, SectionHead, localeHref, tri, waLink, type IconName, type Locale } from '@/components/ServiceUI';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -36,279 +35,106 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 export default async function TechPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
-  const isEn = locale === 'en';
-  const isSc = locale === 'zh-Hans';
+  const t = (tc: string, en: string, sc: string) => tri(locale, tc, en, sc);
+  const waNumber = await getWhatsappNumber();
+  const waHref = waLink(waNumber, t('Hi，我想查詢RegTech合規系統', 'Hi, I would like to ask about RegTech systems', 'Hi，我想咨询RegTech合规系统'));
 
-  const waSetting = await getWhatsappNumber().then((value) => ({ value }));
-  const waNumber = waSetting?.value || '+85292318254';
-  const waBase = `https://wa.me/${waNumber.replace(/\D/g, '')}`;
-  const waCta = `${waBase}?text=${encodeURIComponent('Hi，我想查詢RegTech合規系統')}`;
-
-  const t = (tc: string, en: string, sc?: string) => isEn ? en : isSc ? (sc ?? tc) : tc;
-
-  const solutions = [
+  const solutions: { icon: IconName; title: string; desc: string; points: string[] }[] = [
     {
-      icon: <AmlIcon />,
-      tc: 'AML 合規系統',
-      en: 'AML Compliance System',
-      descTc: '符合 FATF 及香港海關要求的端對端 AML 系統，涵蓋客戶篩查、交易監控及可疑活動申報',
-      descEn: 'End-to-end AML system compliant with FATF and Hong Kong Customs requirements, covering customer screening, transaction monitoring and suspicious activity reporting',
-      descSc: '符合 FATF 及香港海关要求的端对端 AML 系统，涵盖客户筛查、交易监控及可疑活动申报',
+      icon: 'shield', title: t('AML 合規系統', 'AML Compliance System', 'AML 合规系统'),
+      desc: t('把客戶審查、交易監控及可疑交易記錄放在同一系統，切合香港海關對 MSO 的要求。', 'Customer checks, transaction monitoring and suspicious transaction records in one system, set up around Hong Kong Customs’ requirements for MSOs.', '把客户审查、交易监控及可疑交易记录放在同一系统，切合香港海关对 MSO 的要求。'),
+      points: [t('風險評級', 'Customer risk rating', '风险评级'), t('交易警示', 'Transaction alerts', '交易警示'), t('處理記錄', 'Case records', '处理记录')],
     },
     {
-      icon: <KycIcon />,
-      tc: 'eKYC 客戶核實平台',
-      en: 'eKYC Platform',
-      descTc: '數碼化客戶身份核實，支援護照、身份證及公司文件自動核實，縮短客戶入職時間',
-      descEn: 'Digital customer identity verification supporting automatic verification of passports, identity cards and corporate documents, reducing customer onboarding time',
-      descSc: '数码化客户身份核实，支持护照、身份证及公司文件自动核实，缩短客户入职时间',
+      icon: 'user', title: t('eKYC 客戶核實平台', 'eKYC Platform', 'eKYC 客户核实平台'),
+      desc: t('以數碼方式核實客戶身份，支援護照、身份證及公司文件。', 'Checks customer identity digitally, with support for passports, identity cards and company documents.', '以数码方式核实客户身份，支持护照、身份证及公司文件。'),
+      points: [t('個人及公司客戶', 'Individuals and companies', '个人及公司客户'), t('文件收集', 'Document collection', '文件收集'), t('定期覆核提示', 'Periodic review reminders', '定期复核提示')],
     },
     {
-      icon: <SanctionsIcon />,
-      tc: '制裁名單篩查',
-      en: 'Sanctions Screening',
-      descTc: '整合 OFAC、UN、HMT 等全球制裁名單的自動篩查引擎，實時攔截高風險客戶',
-      descEn: 'Automated screening engine integrating global sanctions lists including OFAC, UN and HMT, blocking high-risk customers in real time',
-      descSc: '整合 OFAC、UN、HMT 等全球制裁名单的自动筛查引擎，实时拦截高风险客户',
+      icon: 'search', title: t('制裁名單篩查', 'Sanctions Screening', '制裁名单筛查'),
+      desc: t('按聯合國、OFAC、HMT 等名單篩查客戶及交易對手，標示需要跟進的配對。', 'Screens customers and counterparties against UN, OFAC, HMT and other lists, and flags matches for follow-up.', '按联合国、OFAC、HMT 等名单筛查客户及交易对手，标示需要跟进的配对。'),
+      points: [t('開戶時篩查', 'Screening at onboarding', '开户时筛查'), t('名單更新後重新篩查', 'Rescreening when lists change', '名单更新后重新筛查'), t('配對處理記錄', 'Match decisions on record', '配对处理记录')],
     },
     {
-      icon: <ReportIcon />,
-      tc: '監管報告自動化',
-      en: 'Regulatory Reporting',
-      descTc: '自動生成符合格式的監管報告，減少人工整理數據的時間及錯誤風險',
-      descEn: 'Automatically generate properly formatted regulatory reports, reducing time spent manually compiling data and the risk of errors',
-      descSc: '自动生成符合格式的监管报告，减少人工整理数据的时间及错误风险',
+      icon: 'chart', title: t('監管報告', 'Regulatory Reporting', '监管报告'),
+      desc: t('由系統資料整理報告，減少人手抄寫及格式錯誤。遞交前由您的合規主任審核。', 'Builds reports from system data, which cuts down on retyping and formatting errors. Your compliance officer reviews them before submission.', '由系统资料整理报告，减少人手抄写及格式错误。递交前由您的合规主任审核。'),
+      points: [t('可疑交易報告草擬', 'Draft suspicious transaction reports', '可疑交易报告草拟'), t('交易統計', 'Transaction summaries', '交易统计'), t('記錄匯出', 'Record exports', '记录导出')],
     },
   ];
 
-  const statBoxes = [
-    {
-      num: '30%',
-      tc: '監管罰款風險',
-      en: 'Regulatory Fine Risk',
-      descTc: '人工合規流程錯誤率高達 30%',
-      descEn: 'Manual compliance processes have error rates up to 30%',
-      descSc: '人工合规流程错误率高达 30%',
-    },
-    {
-      num: '50%',
-      tc: '效率提升',
-      en: 'Efficiency Gain',
-      descTc: 'RegTech 系統可將合規成本降低達 50%',
-      descEn: 'RegTech systems can reduce compliance costs by up to 50%',
-      descSc: 'RegTech 系统可将合规成本降低达 50%',
-    },
-    {
-      num: '24/7',
-      tc: '審計準備',
-      en: 'Audit Ready',
-      descTc: '數碼化記錄隨時準備接受監管巡查',
-      descEn: 'Digital records ready for regulatory inspection at any time',
-      descSc: '数码化记录随时准备接受监管巡查',
-    },
+  const benefits = [
+    { title: t('減少人手錯誤', 'Fewer manual errors', '减少人手错误'), desc: t('資料輸入一次，用於審查、監控及報告。', 'Data is entered once, then used for checks, monitoring and reports.', '资料输入一次，用于审查、监控及报告。') },
+    { title: t('節省重複工作', 'Less repeated work', '节省重复工作'), desc: t('系統處理例行篩查，團隊專注需要判斷的個案。', 'Routine screening runs in the system, so your team can focus on cases that need judgement.', '系统处理例行筛查，团队专注需要判断的个案。') },
+    { title: t('記錄齊備', 'Records in one place', '记录齐备'), desc: t('客戶檔案及決定有跡可尋，監管機構查閱時更易提供。', 'Customer files and decisions can be traced, so they are easier to produce when a regulator asks.', '客户档案及决定有迹可循，监管机构查阅时更易提供。') },
+  ];
+
+  const steps = [
+    { title: t('了解現況', 'Review your current process', '了解现况'), desc: t('檢視現有流程、客戶類型及交易量。', 'We look at your workflow, customer types and transaction volume.', '检视现有流程、客户类型及交易量。') },
+    { title: t('建議方案', 'Recommend a set-up', '建议方案'), desc: t('按業務風險選擇功能，並提供報價。', 'We choose functions to fit your risks and give you a quotation.', '按业务风险选择功能，并提供报价。') },
+    { title: t('設定及測試', 'Configure and test', '设定及测试'), desc: t('設定規則，以您的業務情境測試。', 'We set the rules and test them against your own scenarios.', '设定规则，以您的业务情境测试。') },
+    { title: t('培訓及支援', 'Train and support', '培训及支援'), desc: t('培訓員工，並按法規變更調整設定。', 'We train your staff and adjust the settings when the rules change.', '培训员工，并按法规变更调整设定。') },
   ];
 
   return (
     <>
       <OrgJsonLd />
       <ServiceJsonLd
-        name={isEn ? 'AML System & RegTech Solutions Hong Kong' : 'AML系統及合規科技方案香港'}
-        description={isEn ? 'AML systems, KYC platforms and compliance technology for Hong Kong licensed institutions.' : 'AML系統、KYC平台及合規科技方案。'}
+        name={t('AML系統及合規科技方案香港', 'AML System & RegTech Solutions Hong Kong', 'AML系统及合规科技方案香港')}
+        description={t('AML系統、KYC平台及合規科技方案。', 'AML systems, KYC platforms and compliance technology for Hong Kong licensed institutions.', 'AML系统、KYC平台及合规科技方案。')}
         url="/tech"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
-        { name: isEn ? 'RegTech Solutions' : isSc ? '合规科技' : '合規科技', item: localeUrl('/tech', locale) },
+        { name: t('主頁', 'Home', '主页'), item: localeUrl('/', locale) },
+        { name: t('合規科技', 'RegTech Solutions', '合规科技'), item: localeUrl('/tech', locale) },
       ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>
-        {/* ── HERO ── */}
-        <section className="tech-hero" style={{ background: '#0F2557', padding: '100px 0 80px', position: 'relative', overflow: 'hidden' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%', zIndex: 0 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg,rgba(9,26,62,.96) 0%,rgba(9,26,62,.88) 50%,rgba(9,26,62,.6) 100%)', zIndex: 1 }} />
-          <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 80% 50%,rgba(239,68,68,.12) 0%,transparent 55%)', pointerEvents: 'none', zIndex: 2 }} />
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3, textAlign: 'center' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-              <div style={{ width: 28, height: 2, background: '#C9A84C' }} />
-              <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase' }}>
-                SANDBOX REGTECH
-              </span>
-              <div style={{ width: 28, height: 2, background: '#C9A84C' }} />
-            </div>
-            <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(2rem,5vw,3.2rem)', color: '#fff', letterSpacing: '.04em', marginBottom: 16 }}>
-              RegTech {t('解決方案', 'Solutions', '解决方案')}
-            </h1>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: 'clamp(.95rem,2vw,1.15rem)', color: '#C9A84C', fontWeight: 600 }}>
-              {t('科技驅動合規效率', 'Technology-Driven Compliance Efficiency', '科技驱动合规效率')}
-            </p>
-          </div>
-        </section>
-
-        {/* ── INTRO ── */}
-        <section className="tech-section" style={{ padding: '80px 0' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-            <div style={{ maxWidth: 800, margin: '0 auto', borderLeft: '4px solid #EF4444', paddingLeft: 32 }}>
-              <span style={sectionLabel}>{t('關於 RegTech', 'About RegTech', '关于 RegTech')}</span>
-              <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#334155', lineHeight: 2 }}>
-                {t(
-                  '在監管科技（RegTech）時代，合規不再只是人力密集的工作。我們為持牌機構提供符合香港監管要求的 AML 系統、KYC 平台及交易監控解決方案，大幅提升合規效率並降低人為錯誤風險。',
-                  "In the RegTech era, compliance is no longer purely labour-intensive. We provide AML systems, KYC platforms, and transaction monitoring solutions compliant with Hong Kong regulatory requirements, significantly improving compliance efficiency.",
-                  '在监管科技（RegTech）时代，合规不再只是人力密集的工作。我们为持牌机构提供符合香港监管要求的 AML 系统、KYC 平台及交易监控解决方案，大幅提升合规效率并降低人为错误风险。',
-                )}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SOLUTIONS ── */}
-        <section className="tech-section" style={{ background: '#F8FAFC', padding: '80px 0' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-            <div style={{ textAlign: 'center', marginBottom: 48 }}>
-              <span style={sectionLabel}>{t('我們的解決方案', 'Our Solutions', '我们的解决方案')}</span>
-              <h2 style={sectionTitle}>{t('四大核心 RegTech 產品', 'Four Core RegTech Products', '四大核心 RegTech 产品')}</h2>
-              <div style={{ ...goldBar, margin: '12px auto 36px' }} />
-            </div>
-            <div className="tech-solutions-grid">
-              {solutions.map((svc, i) => (
-                <div key={i} style={{ background: '#fff', padding: '36px 32px' }}>
-                  <div style={{ width: 52, height: 52, color: '#EF4444', marginBottom: 20 }}>{svc.icon}</div>
-                  <h3 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1rem', color: '#0F2557', marginBottom: 4, letterSpacing: '.02em' }}>{svc.en}</h3>
-                  <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.82rem', color: '#C9A84C', fontWeight: 600, marginBottom: 14 }}>{svc.tc}</div>
-                  <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#64748B', lineHeight: 1.85 }}>
-                    {isEn ? svc.descEn : isSc ? svc.descSc : svc.descTc}
-                  </p>
+        <PageHero
+          locale={locale}
+          eyebrow="Sandbox RegTech"
+          title={t('合規科技方案', 'Compliance Technology', '合规科技方案')}
+          intro={t('為 MSO 及持牌機構設置 AML、KYC、制裁篩查及報告系統，並培訓團隊使用。', 'We set up AML, KYC, sanctions screening and reporting systems for MSOs and licensed firms, and train the team to use them.', '为 MSO 及持牌机构设置 AML、KYC、制裁筛查及报告系统，并培训团队使用。')}
+          image="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80"
+          waHref={waHref}
+        />
+        <section className="sg-section">
+          <div className="sg-wrap">
+            <SectionHead title={t('四項核心方案', 'Four core solutions', '四项核心方案')} intro={t('可以單獨採用，也可以一併設置。', 'Use one on its own, or set them up together.', '可以单独采用，也可以一并设置。')} />
+            <div className="sg-grid sg-grid--2">
+              {solutions.map(s => (
+                <div key={s.title} className="sg-card">
+                  <span className="sg-card__icon"><Icon name={s.icon} size={22} /></span>
+                  <h3 className="sg-card__title">{s.title}</h3>
+                  <p className="sg-card__desc">{s.desc}</p>
+                  <ul className="sg-card__list">{s.points.map(x => <li key={x}>{x}</li>)}</ul>
                 </div>
               ))}
             </div>
           </div>
         </section>
-
-        {/* ── WHY REGTECH MATTERS ── */}
-        <section className="tech-section" style={{ background: '#091A3E', padding: '80px 0' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-            <div style={{ textAlign: 'center', marginBottom: 48 }}>
-              <span style={{ ...sectionLabel, color: '#C9A84C' }}>{t('為何重要', 'Why It Matters', '为何重要')}</span>
-              <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: 'clamp(1.5rem,3vw,2rem)', color: '#fff', marginBottom: 6 }}>
-                {t('RegTech 的商業價值', 'The Business Value of RegTech', 'RegTech 的商业价值')}
-              </h2>
-              <div style={{ width: 44, height: 3, background: '#C9A84C', margin: '12px auto 36px' }} />
-            </div>
-            <div className="tech-stat-grid">
-              {statBoxes.map((box, i) => (
-                <div key={i} style={{ background: '#0F2557', padding: '36px 28px', border: '1px solid rgba(255,255,255,.08)' }}>
-                  <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '2.8rem', color: '#EF4444', lineHeight: 1, marginBottom: 14 }}>{box.num}</div>
-                  <h3 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.95rem', color: '#fff', marginBottom: 4 }}>{box.en}</h3>
-                  <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.8rem', color: '#C9A84C', marginBottom: 12 }}>{box.tc}</div>
-                  <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem', color: 'rgba(255,255,255,.55)', lineHeight: 1.8 }}>
-                    {isEn ? box.descEn : isSc ? (box.descSc ?? box.descTc) : box.descTc}
-                  </p>
-                </div>
-              ))}
+        <section className="sg-section sg-section--navy">
+          <div className="sg-wrap">
+            <SectionHead title={t('對日常工作的幫助', 'How it helps day to day', '对日常工作的帮助')} />
+            <div className="sg-grid sg-grid--3">
+              {benefits.map(b => <div key={b.title} className="sg-point"><h3>{b.title}</h3><p>{b.desc}</p></div>)}
             </div>
           </div>
         </section>
-
-        {/* ── CTA ── */}
-        <section className="tech-cta-section" style={{ background: '#EF4444', padding: '60px 0' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap' }}>
-            <div>
-              <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: 'clamp(1.2rem,2.5vw,1.7rem)', color: '#fff' }}>
-                {t('立即了解 RegTech 解決方案', 'Explore Our RegTech Solutions Today', '立即了解 RegTech 解决方案')}
-              </h2>
-              <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.9rem', color: 'rgba(255,255,255,.8)', marginTop: 6 }}>
-                {t('免費諮詢，了解最適合您業務的合規科技方案', 'Free consultation to find the right compliance technology for your business', '免费咨询，了解最适合您业务的合规科技方案')}
-              </p>
-            </div>
-            <a href={waCta} target="_blank" rel="noopener noreferrer" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 10,
-              background: '#fff', color: '#EF4444', padding: '14px 28px',
-              fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.95rem',
-              textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
-            }}>
-              <WaIcon /> {t('WhatsApp 查詢', 'WhatsApp Enquiry', 'WhatsApp 查询')}
-            </a>
+        <section className="sg-section">
+          <div className="sg-wrap">
+            <SectionHead title={t('設置流程', 'How set-up works', '设置流程')} />
+            <ol className="sg-steps sg-steps--4">
+              {steps.map((s, i) => <li key={s.title}><span className="sg-steps__num">{i + 1}</span><h3>{s.title}</h3><p>{s.desc}</p></li>)}
+            </ol>
+            <Lead>
+              {t('系統須配合書面政策及人員安排。如需一併處理，請參考', 'A system works alongside written policies and trained people. For help with those, see ', '系统须配合书面政策及人员安排。如需一并处理，请参考')}
+              <a href={localeHref(locale, '/compliance')} className="sg-link">{t('持續合規服務', 'our compliance services', '持续合规服务')}</a>{t('。', '.', '。')}
+            </Lead>
           </div>
         </section>
-
-        {/* ── INQUIRY FORM ── */}
-        <section className="tech-section" style={{ padding: '80px 0', background: '#F8FAFC' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-            <div style={{ textAlign: 'center', marginBottom: 48 }}>
-              <span style={sectionLabel}>{t('發送查詢', 'Get in Touch', '发送查询')}</span>
-              <h2 style={sectionTitle}>{t('查詢 RegTech 方案', 'Enquire About RegTech', '查询 RegTech 方案')}</h2>
-              <div style={{ ...goldBar, margin: '12px auto 36px' }} />
-            </div>
-            <div style={{ maxWidth: 680, margin: '0 auto' }}>
-              <InquiryForm locale={locale} sourcePage="tech" waNumber={waNumber} />
-            </div>
-          </div>
-        </section>
+        <EnquirySection locale={locale} sourcePage="tech" waNumber={waNumber} />
       </main>
       <SiteFooter locale={locale} waNumber={waNumber} />
-      <style>{`
-        .tech-solutions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #E2E8F0; }
-        .tech-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        @media (max-width: 768px) {
-          .tech-solutions-grid { grid-template-columns: 1fr; }
-          .tech-stat-grid { grid-template-columns: 1fr; gap: 16px; }
-          .tech-hero { padding: 60px 0 40px !important; }
-          .tech-section { padding: 48px 0 !important; }
-          .tech-cta-section { padding: 40px 0 !important; }
-        }
-      `}</style>
     </>
-  );
-}
-
-/* ── Shared styles ── */
-const sectionLabel: React.CSSProperties = {
-  fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700,
-  letterSpacing: '.18em', color: '#C9A84C', textTransform: 'uppercase',
-  marginBottom: 8, display: 'block',
-};
-const sectionTitle: React.CSSProperties = {
-  fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700,
-  fontSize: 'clamp(1.5rem,3vw,2rem)', color: '#0F2557', marginBottom: 6,
-};
-const goldBar: React.CSSProperties = { width: 44, height: 3, background: '#C9A84C', margin: '12px 0 36px' };
-
-function WaIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-    </svg>
-  );
-}
-
-function AmlIcon() {
-  return (
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-    </svg>
-  );
-}
-
-function KycIcon() {
-  return (
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
-    </svg>
-  );
-}
-
-function SanctionsIcon() {
-  return (
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
-    </svg>
-  );
-}
-
-function ReportIcon() {
-  return (
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-    </svg>
   );
 }

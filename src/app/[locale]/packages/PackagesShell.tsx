@@ -1,6 +1,8 @@
 'use client';
 import { useState, useCallback, useEffect } from 'react';
 import MemberModal, { MemberInfo } from './MemberModal';
+import { Icon, type IconName } from '@/components/ServiceUI';
+import { localisePrice } from '@/lib/content-filter';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 type LK = 'tc' | 'en' | 'sc';
@@ -23,23 +25,21 @@ export interface CptItem {
 
 interface CartEntry { type: 'package' | 'cpt'; id: string; name: string; amount: number }
 
-const GROUP_LABELS: Record<string, { tc: string; en: string; sc: string; icon: string }> = {
-  A: { tc: '公司成立', en: 'Company Formation',      sc: '公司成立',   icon: '🏢' },
-  B: { tc: '公司秘書', en: 'Company Secretary',       sc: '公司秘书',   icon: '📋' },
-  C: { tc: '會計',     en: 'Accounting',              sc: '会计',       icon: '📊' },
-  D: { tc: '審計',     en: 'Audit',                   sc: '审计',       icon: '🔍' },
-  E: { tc: '稅務',     en: 'Tax Advisory',            sc: '税务',       icon: '💰' },
-  F: { tc: '商務中心', en: 'Business Centre',         sc: '商务中心',   icon: '🏙️' },
-  G: { tc: '企業服務', en: 'Other Corp Services',     sc: '企业服务',   icon: '⚙️' },
-  H: { tc: '簽證及移民', en: 'Visa & Immigration',   sc: '签证及移民', icon: '✈️' },
-  mso:           { tc: 'MSO 牌照服務',    en: 'MSO Licensing',          sc: 'MSO 牌照服务',   icon: '🪪' },
-  incorporation: { tc: '公司成立套餐',   en: 'Incorporation Packages',  sc: '公司成立套餐',  icon: '🏢' },
-  comsec:        { tc: '公司秘書套餐',   en: 'Company Secretary',       sc: '公司秘书套餐',  icon: '📋' },
-  accounting:    { tc: '會計及稅務',     en: 'Accounting & Tax',        sc: '会计及税务',    icon: '📊' },
-  audit:         { tc: '審計',           en: 'Audit',                   sc: '审计',          icon: '🔍' },
-  compliance:    { tc: '持續合規',       en: 'Compliance',              sc: '持续合规',      icon: '✅' },
-  licensing:     { tc: '牌照服務',       en: 'Licensing',               sc: '牌照服务',      icon: '🪪' },
-  tech:          { tc: '合規科技',       en: 'RegTech',                 sc: '合规科技',      icon: '💻' },
+const GROUP_LABELS: Record<string, { tc: string; en: string; sc: string; icon: IconName }> = {
+  A: { tc: '公司成立', en: 'Company Formation',      sc: '公司成立',   icon: 'building' },
+  B: { tc: '公司秘書', en: 'Company Secretary',       sc: '公司秘书',   icon: 'doc' },
+  C: { tc: '會計',     en: 'Accounting',              sc: '会计',       icon: 'chart' },
+  E: { tc: '稅務',     en: 'Tax Advisory',            sc: '税务',       icon: 'chart' },
+  F: { tc: '商務中心', en: 'Business Centre',         sc: '商务中心',   icon: 'building' },
+  G: { tc: '企業服務', en: 'Other Corp Services',     sc: '企业服务',   icon: 'briefcase' },
+  H: { tc: '簽證及移民', en: 'Visa & Immigration',   sc: '签证及移民', icon: 'globe' },
+  mso:           { tc: 'MSO 牌照服務',    en: 'MSO Licensing',          sc: 'MSO 牌照服务',   icon: 'shield' },
+  incorporation: { tc: '公司成立套餐',   en: 'Incorporation Packages',  sc: '公司成立套餐',  icon: 'building' },
+  comsec:        { tc: '公司秘書套餐',   en: 'Company Secretary',       sc: '公司秘书套餐',  icon: 'doc' },
+  accounting:    { tc: '會計及稅務',     en: 'Accounting & Tax',        sc: '会计及税务',    icon: 'chart' },
+  compliance:    { tc: '持續合規',       en: 'Compliance',              sc: '持续合规',      icon: 'shield' },
+  licensing:     { tc: '牌照服務',       en: 'Licensing',               sc: '牌照服务',      icon: 'shield' },
+  tech:          { tc: '合規科技',       en: 'RegTech',                 sc: '合规科技',      icon: 'cpu' },
 };
 
 const TABS_DEF = [
@@ -103,7 +103,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
 
       {/* ── STICKY TAB + MEMBER BAR ── */}
       <div style={{ position: 'sticky', top: 68, zIndex: 100, background: '#fff', borderBottom: '1px solid #E2E8F0', boxShadow: '0 2px 8px rgba(0,0,0,.04)' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 16px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0 12px' }}>
           {/* Tabs */}
           <div style={{ display: 'flex', flexShrink: 0 }}>
             {TABS_DEF.map(tb => {
@@ -124,22 +124,22 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
           </div>
 
           {/* Member + Cart */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, padding: '8px 0' }}>
             {member ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px', background: '#F0FDF4', border: '1px solid #86EFAC' }}>
                 <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22C55E', flexShrink: 0 }} />
                 <span style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: '#166534', fontWeight: 600 }}>{member.name}</span>
                 <button onClick={() => { setMember(null); localStorage.removeItem('sbx_member'); }}
-                  style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer', fontSize: '.7rem', padding: 0 }}>
-                  {t(locale, '登出', 'Sign out', '登出')}
+                  style={{ background: 'none', border: 'none', color: '#52607A', cursor: 'pointer', fontSize: '.78rem', padding: 0 }}>
+                  {t(locale, '登出', 'Sign out', '退出')}
                 </button>
               </div>
             ) : (
               <button onClick={() => setShowMemberModal(true)} style={{
                 padding: '7px 16px', background: 'none', border: '1.5px solid #0F2557',
-                color: '#0F2557', fontFamily: "'Montserrat',sans-serif", fontSize: '.75rem', fontWeight: 700, cursor: 'pointer',
+                color: '#0F2557', fontFamily: "'Montserrat',sans-serif", fontSize: '.82rem', fontWeight: 700, cursor: 'pointer',
               }}>
-                {t(locale, '登記 / 登入', 'Register / Sign In', '登记 / 登入')}
+                {t(locale, '登記 / 登入', 'Register / Sign In', '注册 / 登录')}
               </button>
             )}
             {cart.length > 0 && (
@@ -162,10 +162,10 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
 
       {/* ── CART PANEL ── */}
       {cartOpen && (
-        <div style={{ position: 'fixed', bottom: 80, right: 24, zIndex: 9991, width: 360, background: '#fff', border: '1px solid #E2E8F0', boxShadow: '0 20px 60px rgba(0,0,0,.18)' }}>
+        <div style={{ position: 'fixed', bottom: 160, right: 16, zIndex: 10000, width: 'min(360px, calc(100vw - 32px))', background: '#fff', border: '1px solid #E2E8F0', boxShadow: '0 20px 60px rgba(0,0,0,.18)' }}>
           <div style={{ background: '#0F2557', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.62rem', letterSpacing: '.12em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 2 }}>SANDBOX MARKETPLACE</div>
+              <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.82rem', letterSpacing: '.12em', color: '#E8D28A', textTransform: 'uppercase', marginBottom: 2 }}>SANDBOX MARKETPLACE</div>
               <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.85rem', color: '#fff' }}>
                 {t(locale, '已選服務', 'Selected Services', '已选服务')} ({cart.length})
               </span>
@@ -174,7 +174,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
           </div>
           <div style={{ maxHeight: 300, overflowY: 'auto' }}>
             {cart.length === 0 ? (
-              <div style={{ padding: '32px 18px', textAlign: 'center', fontSize: '.83rem', color: '#94A3B8', fontFamily: "'Noto Sans TC',sans-serif" }}>
+              <div style={{ padding: '32px 18px', textAlign: 'center', fontSize: '.83rem', color: '#52607A', fontFamily: "'Noto Sans TC',sans-serif" }}>
                 {t(locale, '尚未選擇任何服務', 'No services selected', '尚未选择任何服务')}
               </div>
             ) : cart.map(c => (
@@ -195,18 +195,18 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
               </div>
               {!member && (
                 <div style={{ background: '#FFF7ED', border: '1px solid #FED7AA', padding: '10px 12px', marginBottom: 12, fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: '#9A3412' }}>
-                  {t(locale, '請先登記 / 登入會員才可付款', 'Please register or sign in to proceed', '请先登记 / 登入会员才可付款')}
+                  {t(locale, '請先登記 / 登入會員才可付款', 'Please register or sign in to proceed', '请先注册 / 登录会员才可付款')}
                 </div>
               )}
-              {err && <p style={{ fontSize: '.75rem', color: '#EF4444', marginBottom: 8 }}>{err}</p>}
+              {err && <p style={{ fontSize: '.82rem', color: '#EF4444', marginBottom: 8 }}>{err}</p>}
               <button onClick={handleCheckout} disabled={loading} style={{
-                width: '100%', background: loading ? '#94A3B8' : '#EF4444', color: '#fff', padding: '13px',
+                width: '100%', background: loading ? '#52607A' : '#EF4444', color: '#fff', padding: '13px',
                 fontFamily: "'Montserrat',sans-serif", fontWeight: 700, fontSize: '.88rem',
                 border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
               }}>
                 {loading ? t(locale, '處理中…', 'Processing…', '处理中…') : t(locale, '前往付款 →', 'Proceed to Payment →', '前往付款 →')}
               </button>
-              <p style={{ fontSize: '.7rem', color: '#94A3B8', textAlign: 'center', marginTop: 8, fontFamily: "'Montserrat',sans-serif" }}>
+              <p style={{ fontSize: '.78rem', color: '#52607A', textAlign: 'center', marginTop: 8, fontFamily: "'Montserrat',sans-serif" }}>
                 {t(locale, '由 Stripe 安全加密處理', 'Secured by Stripe', '由 Stripe 安全加密处理')}
               </p>
             </div>
@@ -217,7 +217,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
       {/* Floating cart FAB */}
       {cart.length > 0 && (
         <button onClick={() => setCartOpen(o => !o)} style={{
-          position: 'fixed', bottom: 24, right: 24, zIndex: 9990,
+          position: 'fixed', bottom: 92, right: 24, zIndex: 9990,
           background: '#EF4444', color: '#fff', border: 'none', borderRadius: '50%',
           width: 56, height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center',
           cursor: 'pointer', boxShadow: '0 4px 20px rgba(239,68,68,.4)',
@@ -226,7 +226,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
             <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
           </svg>
-          <span style={{ position: 'absolute', top: 6, right: 6, background: '#0F2557', color: '#fff', borderRadius: '50%', width: 18, height: 18, fontSize: '.62rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ position: 'absolute', top: 6, right: 6, background: '#0F2557', color: '#fff', borderRadius: '50%', width: 18, height: 18, fontSize: '.82rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {cart.length}
           </span>
         </button>
@@ -242,7 +242,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
               {packageGroups.map(({ group, items }) => {
                 const meta = GROUP_LABELS[group];
                 const label = meta ? (k === 'en' ? meta.en : k === 'sc' ? meta.sc : meta.tc) : group;
-                const icon = meta?.icon ?? '📦';
+                const icon = meta?.icon ?? 'briefcase';
                 const purchasable = items.filter(i => i.stripeAmount !== null).length;
 
                 return (
@@ -250,10 +250,10 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                     {/* Section header — homepage style */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 24 }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, background: '#0F2557', flexShrink: 0 }}>
-                        <span style={{ fontSize: '1.3rem' }}>{icon}</span>
+                        <span style={{ color: '#fff', display: 'flex' }}><Icon name={icon} size={22} /></span>
                       </div>
                       <div>
-                        <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.62rem', fontWeight: 700, letterSpacing: '.15em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 2 }}>
+                        <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.82rem', fontWeight: 700, letterSpacing: '.15em', color: '#7A5F1A', textTransform: 'uppercase', marginBottom: 2 }}>
                           SANDBOX CORPORATE
                         </div>
                         <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.1rem', color: '#0F2557', margin: 0 }}>
@@ -262,8 +262,8 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                       </div>
                       <div style={{ flex: 1, height: 1, background: '#E2E8F0', marginLeft: 8 }} />
                       {purchasable > 0 && (
-                        <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.68rem', fontWeight: 700, color: '#64748B', whiteSpace: 'nowrap' }}>
-                          {purchasable} {t(locale, '項可直接購買', 'purchasable', '项可直接购买')}
+                        <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.8rem', fontWeight: 700, color: '#64748B', whiteSpace: 'nowrap' }}>
+                          {purchasable} {t(locale, '項可網上付款', 'payable online', '项可网上付款')}
                         </span>
                       )}
                     </div>
@@ -274,7 +274,8 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                         const name = pkg.name[k] || pkg.name.tc;
                         const canBuy = pkg.stripeAmount !== null;
                         const selected = inCart(pkg.id);
-                        const waMsg = encodeURIComponent(t(locale, `Hi Sandbox Corporate，我想查詢：${name}（${pkg.price}）`, `Hi Sandbox, I'd like to enquire about: ${name} (${pkg.price})`, `Hi Sandbox，我想查询：${name}（${pkg.price}）`));
+                        const price = localisePrice(pkg.price, k);
+                        const waMsg = encodeURIComponent(t(locale, `Hi Sandbox Corporate，我想查詢：${name}（${price}）`, `Hi Sandbox, I'd like to enquire about: ${name} (${price})`, `Hi Sandbox，我想查询：${name}（${price}）`));
 
                         return (
                           <div key={pkg.id} style={{
@@ -289,13 +290,10 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                             )}
                             <div style={{ padding: '20px 22px' }}>
                               {pkg.featured && (
-                                <span style={{ display: 'inline-block', fontFamily: "'Montserrat',sans-serif", fontSize: '.6rem', fontWeight: 700, letterSpacing: '.1em', color: '#92400E', background: '#FEF3C7', padding: '2px 8px', textTransform: 'uppercase', marginBottom: 8 }}>
+                                <span style={{ display: 'inline-block', fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', fontWeight: 700, letterSpacing: '.1em', color: '#92400E', background: '#FEF3C7', padding: '2px 8px', textTransform: 'uppercase', marginBottom: 8 }}>
                                   {t(locale, '熱門推介', 'POPULAR', '热门推介')}
                                 </span>
                               )}
-                              <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.62rem', fontWeight: 700, letterSpacing: '.1em', color: '#94A3B8', textTransform: 'uppercase', marginBottom: 6 }}>
-                                {pkg.tierLabel}
-                              </div>
                               <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.93rem', color: '#0F2557', lineHeight: 1.5, marginBottom: 14, minHeight: 44 }}>
                                 {name}
                               </h3>
@@ -303,7 +301,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                               {pkg.features.length > 0 && (
                                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 5 }}>
                                   {pkg.features.filter(f => f.enabled).slice(0, 3).map((f, i) => (
-                                    <li key={i} style={{ display: 'flex', gap: 8, fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.76rem', color: '#64748B', lineHeight: 1.45 }}>
+                                    <li key={i} style={{ display: 'flex', gap: 8, fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.85rem', color: '#64748B', lineHeight: 1.45 }}>
                                       <span style={{ color: '#C9A84C', fontWeight: 700, flexShrink: 0 }}>✓</span>
                                       {f.label[k] || f.label.tc}
                                     </li>
@@ -313,11 +311,11 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
 
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 14, borderTop: '1px solid #F1F5F9', marginTop: 'auto' }}>
                                 <div>
-                                  <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.05rem', color: canBuy ? '#EF4444' : '#C9A84C' }}>
-                                    {pkg.price}
+                                  <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.05rem', color: canBuy ? '#C81E1E' : '#7A5F1A' }}>
+                                    {price}
                                   </div>
                                   {canBuy && (
-                                    <div style={{ fontSize: '.67rem', color: '#94A3B8', fontFamily: "'Montserrat',sans-serif" }}>
+                                    <div style={{ fontSize: '.78rem', color: '#52607A', fontFamily: "'Montserrat',sans-serif" }}>
                                       {t(locale, '線上支付', 'Pay online', '线上支付')} HK${pkg.stripeAmount?.toLocaleString()}
                                     </div>
                                   )}
@@ -328,7 +326,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                                     style={{
                                       background: selected ? '#EF4444' : '#0F2557', color: '#fff',
                                       padding: '9px 16px', fontFamily: "'Montserrat',sans-serif",
-                                      fontSize: '.75rem', fontWeight: 700, border: 'none', cursor: 'pointer',
+                                      fontSize: '.82rem', fontWeight: 700, border: 'none', cursor: 'pointer',
                                       transition: 'background .15s', whiteSpace: 'nowrap',
                                     }}
                                   >
@@ -336,7 +334,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                                   </button>
                                 ) : (
                                   <a href={`${waBase}?text=${waMsg}`} target="_blank" rel="noopener noreferrer"
-                                    style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#25D366', color: '#fff', padding: '9px 14px', fontFamily: "'Montserrat',sans-serif", fontSize: '.75rem', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                                    style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#0F2557', color: '#fff', padding: '9px 14px', fontFamily: "'Montserrat',sans-serif", fontSize: '.82rem', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M11.999 2C6.477 2 2 6.484 2 12.017c0 1.99.518 3.86 1.428 5.492L2 22l4.641-1.395C8.26 21.468 10.093 22 12 22c5.523 0 10-4.483 10-10.003C22 6.484 17.523 2 12 2z"/></svg>
                                     {t(locale, '查詢', 'Enquire', '查询')}
                                   </a>
@@ -358,7 +356,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}>
                 <div style={{ width: 32, height: 2, background: '#C9A84C' }} />
-                <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.7rem', fontWeight: 700, letterSpacing: '.15em', color: '#64748B', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.78rem', fontWeight: 700, letterSpacing: '.15em', color: '#64748B', textTransform: 'uppercase' }}>
                   {t(locale, '持續專業培訓', 'Continuing Professional Training', '持续专业培训')}
                 </span>
               </div>
@@ -366,7 +364,7 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
               {cptCourses.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '80px 24px', background: '#fff', border: '1px solid #E2E8F0' }}>
                   <div style={{ fontSize: '3rem', marginBottom: 16 }}>🎓</div>
-                  <p style={{ fontFamily: "'Noto Sans TC',sans-serif", color: '#94A3B8', margin: 0 }}>
+                  <p style={{ fontFamily: "'Noto Sans TC',sans-serif", color: '#52607A', margin: 0 }}>
                     {t(locale, '課程即將推出', 'Courses coming soon', '课程即将推出')}
                   </p>
                 </div>
@@ -375,12 +373,9 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                   {cptCourses.map(c => {
                     const name = c.name[k] || c.name.tc;
                     const desc = c.description[k] || '';
-                    const selected = inCart(c.id);
                     return (
                       <div key={c.id} style={{
-                        background: '#fff', border: `2px solid ${selected ? '#EF4444' : '#E2E8F0'}`,
-                        boxShadow: selected ? '0 0 0 3px rgba(239,68,68,.1)' : '0 2px 12px rgba(0,0,0,.04)',
-                        transition: 'all .15s', overflow: 'hidden',
+                        background: '#fff', border: '1px solid #E2E8F0', overflow: 'hidden',
                       }}>
                         {/* Thumbnail */}
                         <div style={{ background: '#0F2557', aspectRatio: '16/9', position: 'relative', overflow: 'hidden' }}>
@@ -393,13 +388,13 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                             )
                           }
                           {c.featured && (
-                            <span style={{ position: 'absolute', top: 12, left: 12, background: '#C9A84C', color: '#fff', fontFamily: "'Montserrat',sans-serif", fontSize: '.6rem', fontWeight: 700, padding: '4px 10px', letterSpacing: '.08em' }}>
+                            <span style={{ position: 'absolute', top: 12, left: 12, background: '#C9A84C', color: '#fff', fontFamily: "'Montserrat',sans-serif", fontSize: '.72rem', fontWeight: 700, padding: '4px 10px', letterSpacing: '.08em' }}>
                               {t(locale, '精選', 'FEATURED', '精选')}
                             </span>
                           )}
                         </div>
                         <div style={{ padding: '22px 24px' }}>
-                          <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.62rem', fontWeight: 700, letterSpacing: '.12em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 8 }}>
+                          <div style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.82rem', fontWeight: 700, letterSpacing: '.12em', color: '#7A5F1A', textTransform: 'uppercase', marginBottom: 8 }}>
                             CPT · SANDBOX COMPLIANCE
                           </div>
                           <h3 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1rem', color: '#0F2557', lineHeight: 1.4, marginBottom: 10 }}>{name}</h3>
@@ -412,17 +407,13 @@ export default function PackagesShell({ locale, waNumber, packageGroups, cptCour
                             <span style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.15rem', color: '#EF4444' }}>
                               HK${c.price.toLocaleString()}
                             </span>
-                            <button
-                              onClick={() => toggle({ type: 'cpt', id: c.id, name, amount: c.price })}
-                              style={{
-                                background: selected ? '#EF4444' : '#0F2557', color: '#fff',
-                                padding: '9px 18px', fontFamily: "'Montserrat',sans-serif",
-                                fontSize: '.78rem', fontWeight: 700, border: 'none', cursor: 'pointer',
-                                transition: 'background .15s',
-                              }}
+                            <a
+                              href={`${waBase}?text=${encodeURIComponent(t(locale, `Hi，我想查詢 CPT 課程：${name}`, `Hi, I would like to ask about the CPT course: ${name}`, `Hi，我想咨询 CPT 课程：${name}`))}`}
+                              target="_blank" rel="noopener noreferrer"
+                              style={{ background: '#0F2557', color: '#fff', padding: '11px 18px', fontSize: '.85rem', fontWeight: 700, textDecoration: 'none' }}
                             >
-                              {selected ? t(locale, '✓ 已選', '✓ Added', '✓ 已选') : t(locale, '加入購物車', 'Add to Cart', '加入购物车')}
-                            </button>
+                              {t(locale, '查詢課程', 'Enquire', '咨询课程')}
+                            </a>
                           </div>
                         </div>
                       </div>
