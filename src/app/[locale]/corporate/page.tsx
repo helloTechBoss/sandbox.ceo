@@ -119,10 +119,10 @@ export default async function CorporatePage({ params, searchParams }: {
             <section className="sg-section sg-section--navy">
               <div className="sg-wrap">
                 <SectionHead title={t('先了解價錢？', 'Want to see prices first?', '先了解价钱？')}
-                  intro={t('服務市場列出各項服務的現行價格；如需多項服務，可用報價工具一次過整理。', 'The Marketplace lists current prices. If you need several services, the quotation tool puts them in one list.', '服务市场列出各项服务的现行价格；如需多项服务，可用报价工具一次过整理。')} />
+                  intro={t('報價頁列出各項服務的收費，並可索取會計報價；可網上付款的項目在服務市場。', 'The quotation page lists our fees and lets you request an accounting quote. Services you can pay for online are in the Marketplace.', '报价页列出各项服务的收费，并可索取会计报价；可网上付款的项目在服务市场。')} />
                 <div className="sg-actions">
                   <a className="sg-btn sg-btn--red" href={localeHref(locale, '/packages')}>{t('瀏覽服務市場', 'Browse the Marketplace', '浏览服务市场')}</a>
-                  <a className="sg-btn sg-btn--ghost" href={localeHref(locale, '/quotation/corporate')}>{t('整理報價', 'Build a quotation', '整理报价')}</a>
+                  <a className="sg-btn sg-btn--ghost" href={localeHref(locale, '/quotation/corporate')}>{t('收費及報價', 'Fees and quotation', '收费及报价')}</a>
                 </div>
               </div>
             </section>

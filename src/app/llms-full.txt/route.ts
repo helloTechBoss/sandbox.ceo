@@ -47,7 +47,7 @@ export async function GET() {
 - Outsourced compliance officer support, inspection readiness, policy updates, sanctions screening workflows, and CPT training courses (${BASE}/en/compliance/cpt-marketplace).
 
 ### 4. Corporate Services (${BASE}/en/corporate)
-- Hong Kong company incorporation, company secretarial services under TCSP licence TC011116, bookkeeping and tax filing, plus an online corporate services quotation tool (${BASE}/en/quotation/corporate).
+- Hong Kong company incorporation, company secretarial services under TCSP licence TC011116, bookkeeping and tax filing, plus a corporate services fees and quotation page (${BASE}/en/quotation/corporate).
 
 ### 5. Compliance Technology / RegTech (${BASE}/en/tech)
 - KYC/CDD onboarding, sanctions/PEP screening and transaction monitoring solutions tailored to Hong Kong regulated entities.

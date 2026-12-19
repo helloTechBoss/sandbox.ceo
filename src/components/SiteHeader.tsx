@@ -198,7 +198,7 @@ export default function SiteHeader({ locale, waNumber = WA_NUMBER }: Props) {
               )}
             </div>
 
-            {/* Quotation CTA — links to corporate calculator page */}
+            {/* Quotation CTA — links to the corporate quotation page */}
             <a
               href={localePath(locale, '/quotation/corporate')}
               className="wa-cta-desktop"
