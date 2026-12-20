@@ -58,8 +58,8 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
       {/* Hero */}
       <section style={{ background: '#0F2557', padding: '52px 0 44px', position: 'relative', overflow: 'hidden' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', zIndex: 0 }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg,rgba(9,26,62,.95) 0%,rgba(9,26,62,.88) 55%,rgba(9,26,62,.55) 100%)', zIndex: 1 }} />
+        <img src="/hk/wanchai-dusk.webp" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', zIndex: 0 }} />
+        <div className="sg-photo-shade" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg,rgba(9,26,62,.95) 0%,rgba(9,26,62,.88) 55%,rgba(9,26,62,.28) 100%)', zIndex: 1 }} />
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
           <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 14 }}>
             Sandbox Compliance

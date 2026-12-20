@@ -95,7 +95,7 @@ export default async function LicensingPage({ params, searchParams }: {
             '先確認您的業務需要哪一種牌照，再準備公司架構、人員及文件。涵蓋香港證監會、其他香港監管機構，以及北美的登記及牌照。',
             'We first confirm which licence your business needs, then prepare the structure, people and documents. We cover the SFC, other Hong Kong regulators, and registrations in North America.',
             '先确认您的业务需要哪一种牌照，再准备公司架构、人员及文件。涵盖香港证监会、其他香港监管机构，以及北美的登记及牌照。')}
-          image="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80"
+          image="central-towers"
           waHref={waHref}
         />
         <SubTabNav tabs={tabs} activeTab={activeTab} />

@@ -94,7 +94,7 @@ export default async function CompliancePage({ params, searchParams }: {
             '取得牌照只是開始。我們協助持牌機構維持政策、監控、培訓及記錄，並為監管機構的巡查做好準備，讓您專注業務。',
             'Getting licensed is only the start. We help licensed firms keep their policies, monitoring, training and records in order, and prepare for regulatory inspections, so you can run the business.',
             '取得牌照只是开始。我们协助持牌机构维持政策、监控、培训及记录，并为监管机构的巡查做好准备，让您专注业务。')}
-          image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
+          image="wanchai-dusk"
           waHref={waHref}
         />
         <SubTabNav tabs={tabs} activeTab={activeTab} />

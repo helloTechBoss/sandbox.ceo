@@ -94,7 +94,7 @@ export default async function TechPage({ params }: { params: Promise<{ locale: L
           eyebrow="Sandbox RegTech"
           title={t('合規科技方案', 'Compliance Technology', '合规科技方案')}
           intro={t('為 MSO 及持牌機構設置 AML、KYC、制裁篩查及報告系統，並培訓團隊使用。', 'We set up AML, KYC, sanctions screening and reporting systems for MSOs and licensed firms, and train the team to use them.', '为 MSO 及持牌机构设置 AML、KYC、制裁筛查及报告系统，并培训团队使用。')}
-          image="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80"
+          image="peak-night"
           waHref={waHref}
         />
         <section className="sg-section">

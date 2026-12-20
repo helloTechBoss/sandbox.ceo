@@ -91,8 +91,8 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
         {/* Hero */}
         <div style={{ background: '#0F2557', padding: '56px 0', position: 'relative', overflow: 'hidden' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', zIndex: 0 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.94) 0%,rgba(9,26,62,.87) 55%,rgba(9,26,62,.5) 100%)', zIndex: 1 }} />
+          <img src="/hk/star-ferry.webp" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', zIndex: 0 }} />
+          <div className="sg-photo-shade" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.94) 0%,rgba(9,26,62,.87) 55%,rgba(9,26,62,.25) 100%)', zIndex: 1 }} />
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
             <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 10 }}>
               SANDBOX MSO
@@ -103,7 +103,7 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#C9A84C', fontWeight: 700, marginBottom: 10 }}>
               {isEn ? 'Avoid Lapse — Renew Before Expiry' : isSc ? '避免失效 — 到期前完成续期' : '避免失效 — 到期前完成續期'}
             </p>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
+            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.88)', maxWidth: 560, lineHeight: 1.85 }}>
               {isEn
                 ? 'Operating with an expired MSO licence is an offence. Let our team manage the full renewal process — updated AML programme, compliance review, and Customs submission — so you can focus on your business.'
                 : isSc

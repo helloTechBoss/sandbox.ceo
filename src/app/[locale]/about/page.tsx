@@ -76,7 +76,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           title="Sandbox Group"
           subtitle={t('香港合規、牌照及企業服務', 'Compliance, licensing and corporate services in Hong Kong', '香港合规、牌照及企业服务')}
           intro={t('由前銀行合規主任及洗錢報告主任創立，協助企業取得牌照，並維持日常合規。', 'Founded by former bank compliance officers and MLROs. We help businesses get licensed and stay compliant.', '由前银行合规主任及洗钱报告主任创立，协助企业取得牌照，并维持日常合规。')}
-          image="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80"
+          image="star-ferry"
           waHref={waHref}
         />
         <section className="sg-section">

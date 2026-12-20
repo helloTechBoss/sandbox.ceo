@@ -91,8 +91,8 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
         {/* Hero */}
         <div style={{ background: '#0F2557', padding: '56px 0', position: 'relative', overflow: 'hidden' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 48%', zIndex: 0 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(110deg,rgba(9,26,62,.94) 0%,rgba(9,26,62,.86) 55%,rgba(9,26,62,.5) 100%)', zIndex: 1 }} />
+          <img src="/hk/central-dusk.webp" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 48%', zIndex: 0 }} />
+          <div className="sg-photo-shade" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(110deg,rgba(9,26,62,.94) 0%,rgba(9,26,62,.86) 55%,rgba(9,26,62,.25) 100%)', zIndex: 1 }} />
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
             <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 10 }}>
               SANDBOX MSO
@@ -103,7 +103,7 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1rem', color: '#C9A84C', fontWeight: 700, marginBottom: 10 }}>
               {isEn ? 'Money Service Operator — Hong Kong Customs' : isSc ? '金钱服务经营者牌照 — 香港海关' : '金錢服務經營者牌照 — 香港海關'}
             </p>
-            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
+            <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.88)', maxWidth: 560, lineHeight: 1.85 }}>
               {isEn
                 ? 'Full-service MSO new licence application — from AML programme drafting to Customs submission and liaison. Approval and processing times are determined by Hong Kong Customs.'
                 : isSc
