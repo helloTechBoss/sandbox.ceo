@@ -78,7 +78,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
       <SiteHeader locale={locale} waNumber={waNumber} />
 
       {/* ── HERO ── */}
-      <section style={{ position: 'relative', minHeight: 0, display: 'flex', alignItems: 'center', overflow: 'hidden', backgroundColor: '#0F2557' }}>
+      <section style={{ position: 'relative', minHeight: 500, display: 'flex', alignItems: 'center', overflow: 'hidden', backgroundColor: '#0F2557' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
@@ -87,7 +87,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.93) 0%,rgba(9,26,62,.8) 55%,rgba(9,26,62,.5) 100%)', zIndex: 1 }} />
 
-        <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: 1200, margin: '0 auto', padding: '64px 24px' }}>
+        <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: 1200, margin: '0 auto', padding: '80px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
             <div style={{ width: 32, height: 2, background: '#C9A84C' }} />
             <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.7rem', fontWeight: 700, letterSpacing: '.2em', color: '#E8D28A', textTransform: 'uppercase' }}>
@@ -96,11 +96,11 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
           </div>
 
           <h1 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: 'clamp(2rem,5vw,3.2rem)', color: '#fff', lineHeight: 1.1, marginBottom: 16, maxWidth: 640 }}>
-            {t(locale, '企業服務及培訓', 'Corporate Services and Training', '企业服务及培训')}<br />
-            <span style={{ color: '#E8D28A' }}>{t(locale, '服務市場', 'Marketplace', '服务市场')}</span>
+            {t(locale, '企業服務及培訓', 'Corporate Services\n& Training', '企业服务及培训')}<br />
+            <span style={{ color: '#EF4444' }}>Marketplace</span>
           </h1>
 
-          <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.97rem', color: 'rgba(255,255,255,.86)', maxWidth: 520, lineHeight: 1.9, marginBottom: 36 }}>
+          <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.97rem', color: 'rgba(255,255,255,.72)', maxWidth: 520, lineHeight: 1.9, marginBottom: 36 }}>
             {t(locale,
               '查看各項服務的收費。標明可網上付款的項目，登記後可一次選擇多項並付款；其他項目請先查詢。',
               'See the fee for each service. Where online payment is available, register, choose as many as you need and pay once. For the rest, ask us for a quotation.',
@@ -116,7 +116,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
             ].map(s => (
               <div key={s.num} style={{ background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.15)', padding: '14px 22px', backdropFilter: 'blur(8px)' }}>
                 <div style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 800, fontSize: '1.5rem', color: '#fff', lineHeight: 1 }}>{s.num}</div>
-                <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.85rem', color: 'rgba(255,255,255,.82)', marginTop: 4 }}>{s.label}</div>
+                <div style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.72rem', color: '#94A3B8', marginTop: 4 }}>{s.label}</div>
               </div>
             ))}
           </div>

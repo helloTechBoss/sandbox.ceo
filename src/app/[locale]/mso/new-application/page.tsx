@@ -204,7 +204,7 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
                 <div style={{ padding: 16 }}>
                   {[
                     { href: '/mso', label: isEn ? 'MSO Overview' : 'MSO牌照概覽' },
-                    { href: '/mso/renewal', label: isEn ? 'MSO Licence Renewal' : 'MSO牌照續期' },
+                    { href: '/mso/renewal', label: isEn ? 'MSO Licence Renewal' : locale === 'zh-Hans' ? 'MSO牌照续期' : 'MSO牌照續期' },
                     { href: '/mso/transfer', label: isEn ? 'Buy a Ready-Made MSO' : isSc ? '收购现成MSO公司' : '收購現成MSO公司' },
                     { href: '/compliance', label: isEn ? 'AML Compliance' : 'AML合規' },
                     { href: '/tech', label: isEn ? 'AML System Setup' : 'AML系統設置' },
