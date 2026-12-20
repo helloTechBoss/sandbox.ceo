@@ -8,6 +8,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -471,6 +472,8 @@ export default async function LicensingPage({
             </div>
           </div>
         )}
+
+        {activeTab === 'overview' && <KeyFacts topic="licensing" path="/licensing" locale={locale} />}
 
         <section style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '80px 0' }}>
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -68,7 +69,7 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
   const isSc = locale === 'zh-Hans';
   const waNum = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waNum?.value || '+85292318254';
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢MSO新牌照申請服務')}`;
+  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about a new MSO licence application' : isSc ? 'Hi，我想咨询MSO新牌照申请服务' : 'Hi，我想查詢MSO新牌照申請服務')}`;
   const faqs = isEn ? FAQ_EN : isSc ? FAQ_SC : FAQ_TC;
   const steps = isEn ? STEPS_EN : isSc ? STEPS_SC : STEPS_TC;
 
@@ -76,14 +77,14 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
     <>
       <OrgJsonLd />
       <ServiceJsonLd
-        name={isEn ? 'MSO New Licence Application Hong Kong' : 'MSO新牌照申請香港'}
-        description={isEn ? 'Expert MSO new licence application service in Hong Kong — full document preparation, AML programme and Customs liaison.' : 'MSO新牌照申請服務，包括全套文件準備、AML計劃及海關聯絡。'}
+        name={isEn ? 'MSO New Licence Application Hong Kong' : isSc ? 'MSO新牌照申请香港' : 'MSO新牌照申請香港'}
+        description={isEn ? 'Expert MSO new licence application service in Hong Kong — full document preparation, AML programme and Customs liaison.' : isSc ? 'MSO新牌照申请服务，包括全套文件准备、AML计划及海关联络。' : 'MSO新牌照申請服務，包括全套文件準備、AML計劃及海關聯絡。'}
         url="/mso/new-application"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'Home' : isSc ? '主页' : '主頁', item: localeUrl('/', locale) },
         { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: localeUrl('/mso', locale) },
-        { name: isEn ? 'New Application' : isEn ? 'New Application' : '新牌申請', item: localeUrl('/mso/new-application', locale) },
+        { name: isEn ? 'New Application' : isSc ? '新牌申请' : '新牌申請', item: localeUrl('/mso/new-application', locale) },
       ]} />
       <FaqPageJsonLd faqs={faqs} />
       <SiteHeader locale={locale} waNumber={waNumber} />
@@ -163,6 +164,8 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
                   </div>
                 ))}
               </div>
+
+              <KeyFacts inset topic="newApp" path="/mso/new-application" locale={locale} />
 
               {/* FAQ */}
               <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#0F2557', marginBottom: 16 }}>

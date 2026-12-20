@@ -354,7 +354,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 { href: '/compliance', icon: <ComplianceIcon />, en: 'Regulatory Compliance', zh: isSc ? '监管合规' : '監管合規', desc: isEn ? 'Ongoing compliance, inspection readiness, CPT training and ESG advisory.' : isSc ? '持续合规、监管巡查准备、CPT 培训及 ESG 顾问。' : '持續合規、監管巡查準備、CPT 培訓及 ESG 顧問。' },
                 { href: '/corporate', icon: <CorporateIcon />, en: 'One-stop Corporate', zh: isSc ? '一站式企业服务' : '一站式企業服務', desc: isEn ? 'Company incorporation, company secretary, accounting, TCSP licence and fund setup.' : isSc ? '公司注册、公司秘书、会计、TCSP 牌照及基金设立。' : '公司註冊、公司秘書、會計、TCSP 牌照及基金設立。' },
                 { href: '/tech', icon: <TechIcon />, en: 'Compliance Technology', zh: isSc ? '合规科技' : '合規科技', desc: isEn ? 'AML transaction monitoring, KYC/CDD client management and automated STR reports.' : isSc ? 'AML 交易监察、KYC/CDD 客户管理及 STR 自动报告。' : 'AML 交易監察、KYC/CDD 客戶管理及 STR 自動報告。' },
-                { href: '/corporate/hr', icon: <HrIcon />, en: 'HR & Visa', zh: isSc ? '人才及签证' : '人才及簽證', desc: isEn ? 'Compliance talent recruitment, executive search and HK work visa applications.' : isSc ? '合规人才招聘、高管搜寻及香港工作签证申请。' : '合規人才招聘、高管搜尋及香港工作簽證申請。' },
+                { href: '/corporate?tab=hr', icon: <HrIcon />, en: 'HR & Visa', zh: isSc ? '人才及签证' : '人才及簽證', desc: isEn ? 'Compliance talent recruitment, executive search and HK work visa applications.' : isSc ? '合规人才招聘、高管搜寻及香港工作签证申请。' : '合規人才招聘、高管搜尋及香港工作簽證申請。' },
               ].map((svc, i) => (
                 <a key={svc.href} href={`${lp}${svc.href}`} className="svc-card reveal" style={{
                   background: '#091A3E', padding: '32px 28px', transition: 'all .3s ease',

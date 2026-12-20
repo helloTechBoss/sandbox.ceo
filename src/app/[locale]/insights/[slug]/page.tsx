@@ -73,7 +73,7 @@ export default async function ArticlePage({
   const waSetting = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null);
   const waNumber = waSetting?.value || '+85292318254';
   const waBase = `https://wa.me/${waNumber.replace(/\D/g, '')}`;
-  const waContact = `${waBase}?text=${encodeURIComponent('Hi，我想查詢合規及牌照服務')}`;
+  const waContact = `${waBase}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about your compliance and licensing services' : isSc ? 'Hi，我想咨询合规及牌照服务' : 'Hi，我想查詢合規及牌照服務')}`;
 
   const article = await getArticleBySlug(slug);
   if (!article) notFound();

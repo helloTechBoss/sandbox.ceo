@@ -99,8 +99,8 @@ function WelcomeSection() {
 }
 
 const SERVICES = [
-  { zh: '會計及稅務', en: 'Accounting & Tax', icon: '📊', href: '/corporate/accounting' },
-  { zh: '公司秘書', en: 'Com Sec', icon: '💼', href: '/corporate/secretarial' },
+  { zh: '會計及稅務', en: 'Accounting & Tax', icon: '📊', href: '/corporate?tab=accounting' },
+  { zh: '公司秘書', en: 'Com Sec', icon: '💼', href: '/corporate?tab=comsec' },
   { zh: '沙盒商務中心', en: 'Business Centre', icon: '🏢', href: '/packages' },
   { zh: '波士學堂', en: 'Tech Boss Course', icon: '🎓', href: 'https://www.techboss.app' },
 ];

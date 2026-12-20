@@ -34,11 +34,11 @@ export async function GET() {
 - New MSO Licence Application (${BASE}/en/mso/new-application):
   - Covers business plan, AML/CFT policy & procedures manual, Compliance Officer (CO) and MLRO readiness, fit-and-proper documentation, premises assessment and Customs interview preparation.
   - Hong Kong Government fees effective 15 May 2026: HK$3,810 new application fee + HK$945 per person subject to the fit-and-proper test + HK$2,440 per additional business premises (source: HKSAR Government press release, 13 March 2026). Professional service fees are separate.
-  - Typical approval timeline: approximately 3–6 months depending on application completeness and Customs review. Final approval rests solely with Hong Kong Customs (C&ED).
+  - Processing time varies by case. Customs says it depends on document collection, on-site inspection, records from other authorities and the competence assessment (source: C&ED Licensing Guide, paragraph 5.6). Final approval rests solely with Hong Kong Customs (C&ED).
 - MSO Licence Renewal (${BASE}/en/mso/renewal):
-  - MSO licences are valid for 2 years; renewal applications must be submitted at least 45 days before expiry.
+  - MSO licences are valid for 2 years; renewal applications must be submitted at least 45 days before expiry. Government fees effective 15 May 2026: HK$910 + HK$945 per person subject to the fit-and-proper test + HK$410 per additional business premises.
 - Buying a Ready-Made MSO Company / Acquisition & Transfer (${BASE}/en/mso/transfer):
-  - Due diligence on existing licensed entity, transaction coordination, and prior approval from Hong Kong Customs (Form 4) before adding new directors, partners or ultimate owners.
+  - Due diligence on existing licensed entity, transaction coordination, and prior approval from Hong Kong Customs (Form 4) before adding new directors, partners or ultimate owners. Government fee: HK$945 for each new director, partner or ultimate owner (effective 15 May 2026). Other changes in particulars are notified with Form 6 within one month.
 
 ### 2. SFC & Cross-Border Licensing (${BASE}/en/licensing)
 - Advisory for SFC Type 1–9 regulated activities, TCSP, DPMS registration, money lenders, insurance intermediaries and cross-border licences (e.g. US MSB / MTL). FINTRAC has temporarily stopped adding new Canadian MSB registrations since 7 December 2026 (source: FINTRAC).

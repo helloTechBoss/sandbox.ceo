@@ -7,6 +7,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 import { getWhatsappNumber, getPageFaqs } from '@/lib/cached';
 
@@ -324,6 +325,8 @@ export default async function MsoPage({
             )}
           </div>
         </div>
+
+        {activeTab === 'overview' && <KeyFacts topic="mso" path="/mso" locale={locale} />}
 
         {/* Inquiry Form */}
         <section style={{ background: '#F8FAFC', padding: '72px 24px' }}>

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -66,7 +67,7 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
   const isEn = locale === 'en';
   const isSc = locale === 'zh-Hans';
   const waNumber = await getWhatsappNumber();
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢MSO牌照轉讓／收購服務')}`;
+  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about buying or selling an MSO company' : isSc ? 'Hi，我想咨询MSO牌照转让／收购服务' : 'Hi，我想查詢MSO牌照轉讓／收購服務')}`;
   const faqs = isEn ? FAQ_EN : isSc ? FAQ_SC : FAQ_TC;
   const checklist = isEn ? CHECKLIST_EN : isSc ? CHECKLIST_SC : CHECKLIST_TC;
 
@@ -79,7 +80,7 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
         url="/mso/transfer"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'Home' : isSc ? '主页' : '主頁', item: localeUrl('/', locale) },
         { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: localeUrl('/mso', locale) },
         { name: isEn ? 'Acquisition & Transfer' : isSc ? '收购及转让' : '收購及轉讓', item: localeUrl('/mso/transfer', locale) },
       ]} />
@@ -112,7 +113,7 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
         </div>
 
         <section style={{ maxWidth: 1200, margin: '0 auto', padding: '60px 24px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 48, alignItems: 'start' }} className="mso-transfer-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 360px', gap: 48, alignItems: 'start' }} className="mso-transfer-grid">
 
             {/* Main content */}
             <div>
@@ -145,6 +146,8 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
                   </div>
                 ))}
               </div>
+
+              <KeyFacts inset topic="transfer" path="/mso/transfer" locale={locale} />
 
               {/* FAQ */}
               <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#0F2557', marginBottom: 16 }}>
@@ -205,7 +208,7 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
       <SiteFooter locale={locale} waNumber={waNumber} />
       <style>{`
         @media (max-width: 768px) {
-          .mso-transfer-grid { grid-template-columns: 1fr !important; }
+          .mso-transfer-grid { grid-template-columns: minmax(0,1fr) !important; }
         }
       `}</style>
     </>

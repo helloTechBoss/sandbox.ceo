@@ -4,6 +4,7 @@ import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -68,7 +69,7 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
   const isSc = locale === 'zh-Hans';
   const waNum = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waNum?.value || '+85292318254';
-  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi，我想查詢MSO牌照續期服務')}`;
+  const waHref = `https://wa.me/${waNumber.replace(/\D/g, '')}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about MSO licence renewal' : isSc ? 'Hi，我想咨询MSO牌照续期服务' : 'Hi，我想查詢MSO牌照續期服務')}`;
   const faqs = isEn ? FAQ_EN : isSc ? FAQ_SC : FAQ_TC;
   const checklist = isEn ? CHECKLIST_EN : isSc ? CHECKLIST_SC : CHECKLIST_TC;
 
@@ -76,14 +77,14 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
     <>
       <OrgJsonLd />
       <ServiceJsonLd
-        name={isEn ? 'MSO Licence Renewal Hong Kong' : 'MSO牌照續期香港'}
-        description={isEn ? 'Timely MSO licence renewal — full document preparation, AML programme update and Customs liaison.' : 'MSO牌照續期，全套文件準備、AML計劃更新及海關聯絡。'}
+        name={isEn ? 'MSO Licence Renewal Hong Kong' : isSc ? 'MSO牌照续期香港' : 'MSO牌照續期香港'}
+        description={isEn ? 'Timely MSO licence renewal — full document preparation, AML programme update and Customs liaison.' : isSc ? 'MSO牌照续期，全套文件准备、AML计划更新及海关联络。' : 'MSO牌照續期，全套文件準備、AML計劃更新及海關聯絡。'}
         url="/mso/renewal"
       />
       <BreadcrumbJsonLd items={[
-        { name: isEn ? 'Home' : '主頁', item: localeUrl('/', locale) },
+        { name: isEn ? 'Home' : isSc ? '主页' : '主頁', item: localeUrl('/', locale) },
         { name: isEn ? 'MSO Licensing' : 'MSO牌照', item: localeUrl('/mso', locale) },
-        { name: isEn ? 'Licence Renewal' : '牌照續期', item: localeUrl('/mso/renewal', locale) },
+        { name: isEn ? 'Licence Renewal' : isSc ? '牌照续期' : '牌照續期', item: localeUrl('/mso/renewal', locale) },
       ]} />
       <FaqPageJsonLd faqs={faqs} />
       <SiteHeader locale={locale} waNumber={waNumber} />
@@ -114,7 +115,7 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
         </div>
 
         <section style={{ maxWidth: 1200, margin: '0 auto', padding: '60px 24px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 48, alignItems: 'start' }} className="mso-renewal-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 360px', gap: 48, alignItems: 'start' }} className="mso-renewal-grid">
 
             {/* Main content */}
             <div>
@@ -144,6 +145,8 @@ export default async function MsoRenewalPage({ params }: { params: Promise<{ loc
                   </div>
                 ))}
               </div>
+
+              <KeyFacts inset topic="renewal" path="/mso/renewal" locale={locale} />
 
               {/* FAQ */}
               <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#0F2557', marginBottom: 16 }}>

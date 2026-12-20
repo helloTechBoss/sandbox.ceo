@@ -14,10 +14,10 @@ const navServices = [
 
 const navCorporate = [
   { href: '/corporate', tc: 'Sandbox Corporate', sc: 'Sandbox Corporate', en: 'Sandbox Corporate' },
-  { href: '/corporate/incorporation', tc: '公司註冊', sc: '公司注册', en: 'Incorporation' },
-  { href: '/corporate/secretarial', tc: '公司秘書', sc: '公司秘书', en: 'Company Secretary' },
-  { href: '/corporate/accounting', tc: '會計及稅務', sc: '会计及税务', en: 'Accounting & Tax' },
-  { href: '/corporate/hr', tc: '人才及簽證', sc: '人才及签证', en: 'HR & Visas' },
+  { href: '/corporate?tab=incorporation', tc: '公司註冊', sc: '公司注册', en: 'Incorporation' },
+  { href: '/corporate?tab=comsec', tc: '公司秘書', sc: '公司秘书', en: 'Company Secretary' },
+  { href: '/corporate?tab=accounting', tc: '會計及稅務', sc: '会计及税务', en: 'Accounting & Tax' },
+  { href: '/corporate?tab=hr', tc: '人才及簽證', sc: '人才及签证', en: 'HR & Visas' },
 ];
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';

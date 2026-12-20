@@ -17,6 +17,20 @@ const nextConfig: NextConfig = {
       { source: '/compliance', has: [{ type: 'query', key: 'tab', value: 'audit' }], destination: '/compliance?tab=readiness', permanent: true },
       { source: '/:locale(en|zh-Hans)/compliance', has: [{ type: 'query', key: 'tab', value: 'audit' }], destination: '/:locale/compliance?tab=readiness', permanent: true },
 
+      // Old corporate sub-pages are now tabs
+      { source: '/corporate/incorporation', destination: '/corporate?tab=incorporation', permanent: true },
+      { source: '/en/corporate/incorporation', destination: '/en/corporate?tab=incorporation', permanent: true },
+      { source: '/zh-Hans/corporate/incorporation', destination: '/zh-Hans/corporate?tab=incorporation', permanent: true },
+      { source: '/corporate/secretarial', destination: '/corporate?tab=comsec', permanent: true },
+      { source: '/en/corporate/secretarial', destination: '/en/corporate?tab=comsec', permanent: true },
+      { source: '/zh-Hans/corporate/secretarial', destination: '/zh-Hans/corporate?tab=comsec', permanent: true },
+      { source: '/corporate/accounting', destination: '/corporate?tab=accounting', permanent: true },
+      { source: '/en/corporate/accounting', destination: '/en/corporate?tab=accounting', permanent: true },
+      { source: '/zh-Hans/corporate/accounting', destination: '/zh-Hans/corporate?tab=accounting', permanent: true },
+      { source: '/corporate/hr', destination: '/corporate?tab=hr', permanent: true },
+      { source: '/en/corporate/hr', destination: '/en/corporate?tab=hr', permanent: true },
+      { source: '/zh-Hans/corporate/hr', destination: '/zh-Hans/corporate?tab=hr', permanent: true },
+
       // Legacy TCSP URLs
       { source: '/tcsp', destination: '/corporate', permanent: true },
       { source: '/en/tcsp', destination: '/en/corporate', permanent: true },

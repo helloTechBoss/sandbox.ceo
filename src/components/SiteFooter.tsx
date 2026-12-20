@@ -73,7 +73,7 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
                 { href: '/licensing', label: isEn ? 'SFC & Other Licences' : 'SFC 及其他牌照' },
                 { href: '/compliance', label: isEn ? 'Ongoing Compliance' : isSc ? '持续合规' : '持續合規' },
                 { href: '/corporate', label: isEn ? 'Corporate Services' : isSc ? '企业服务' : '企業服務' },
-                { href: '/corporate/hr', label: isEn ? 'HR & Visas' : isSc ? '人才及签证' : '人才及簽證' },
+                { href: '/corporate?tab=hr', label: isEn ? 'HR & Visas' : isSc ? '人才及签证' : '人才及簽證' },
                 { href: '/tech', label: isEn ? 'RegTech' : isSc ? '合规科技' : '合規科技' },
               ].map(item => (
                 <li key={item.href}>

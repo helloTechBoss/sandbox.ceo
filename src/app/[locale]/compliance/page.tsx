@@ -8,6 +8,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('compliance', lk, {
-    title: isEn ? 'Outsourced Compliance Officer & AML Support HK' : isSc ? '外判合规主任及AML合规支援香港' : '外判合規主任及AML合規支援香港',
+    title: isEn ? 'Outsourced Compliance Officer Hong Kong' : isSc ? '外判合规主任及AML合规支援香港' : '外判合規主任及AML合規支援香港',
     description: isEn
       ? 'Outsourced MLRO and compliance officer, inspection readiness, CPT staff training and ESG advisory for MSOs and SFC-licensed firms in Hong Kong.'
       : isSc
@@ -434,6 +435,8 @@ export default async function CompliancePage({
             </div>
           </div>
         )}
+
+        {activeTab === 'overview' && <KeyFacts topic="compliance" path="/compliance" locale={locale} />}
 
         <section className="comp-enquiry-section" style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '80px 0' }}>
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>

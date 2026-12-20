@@ -4,6 +4,7 @@ import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -42,9 +43,9 @@ export default async function TechPage({ params }: { params: Promise<{ locale: L
   const waSetting = await getWhatsappNumber().then((value) => ({ value }));
   const waNumber = waSetting?.value || '+85292318254';
   const waBase = `https://wa.me/${waNumber.replace(/\D/g, '')}`;
-  const waCta = `${waBase}?text=${encodeURIComponent('Hi，我想查詢RegTech合規系統')}`;
 
   const t = (tc: string, en: string, sc?: string) => isEn ? en : isSc ? (sc ?? tc) : tc;
+  const waCta = `${waBase}?text=${encodeURIComponent(t('Hi，我想查詢RegTech合規系統', 'Hi, I would like to ask about RegTech systems', 'Hi，我想咨询RegTech合规系统'))}`;
 
   const solutions = [
     {
@@ -208,6 +209,8 @@ export default async function TechPage({ params }: { params: Promise<{ locale: L
             </div>
           </div>
         </section>
+
+        <KeyFacts topic="tech" path="/tech" locale={locale} />
 
         {/* ── CTA ── */}
         <section className="tech-cta-section" style={{ background: '#EF4444', padding: '60px 0' }}>

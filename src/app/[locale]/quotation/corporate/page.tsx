@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const lk = lkOf(locale);
   const seo = await getSeoMeta('quotation-corporate', lk, {
     title: lk === 'en'
-      ? 'Corporate Services Fees and Quotation Hong Kong'
+      ? 'Corporate Services Fees Hong Kong'
       : lk === 'sc'
       ? '企业服务收费及报价 — Sandbox Corporate 香港'
       : '企業服務收費及報價 — Sandbox Corporate 香港',

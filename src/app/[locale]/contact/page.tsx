@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description: isEn
       ? 'Free initial compliance and licensing consultation via WhatsApp. MSO, SFC, AML and corporate questions answered by former compliance officers.'
       : isSc
-      ? '透过WhatsApp获取免费初步合规及牌照咨询，MSO、SFC、AML及企业问题由前合规主任解答。'
-      : '透過WhatsApp獲取免費初步合規及牌照諮詢，MSO、SFC、AML及企業問題由前合規主任解答。',
+      ? '透过WhatsApp获取免费初步合规及牌照咨询，MSO、SFC、AML及企业问题由前合规主任解答。办公室位于九龙湾美罗中心二期。'
+      : '透過WhatsApp獲取免費初步合規及牌照諮詢，MSO、SFC、AML及企業問題由前合規主任解答。辦公室位於九龍灣美羅中心二期。',
     keywords: ['香港合規諮詢', '牌照申請查詢', 'WhatsApp合規顧問', 'compliance consultation Hong Kong', 'MSO licensing enquiry', 'SFC licence advice', 'free compliance consultation'],
   });
   return {

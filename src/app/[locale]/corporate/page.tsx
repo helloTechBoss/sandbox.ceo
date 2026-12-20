@@ -8,6 +8,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
+import KeyFacts from '@/components/KeyFacts';
 import { prisma } from '@/lib/prisma';
 import { localisePrice, publicPackages } from '@/lib/content-filter';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     description: isEn
       ? 'Hong Kong company incorporation, company secretary, bookkeeping and tax filing, annual returns and deregistration from a TCSP-licensed provider.'
       : isSc
-      ? '香港公司成立、公司秘书、记账及报税、周年申报及公司撤销服务，持牌TCSP企业服务提供商。'
-      : '香港公司成立、公司秘書、簿記及報稅、周年申報及公司撤銷服務，持牌TCSP企業服務提供商。',
+      ? '香港公司成立、公司秘书、记账及报税、周年申报及公司撤销服务，由持牌TCSP企业服务提供商（牌照TC011116）处理。'
+      : '香港公司成立、公司秘書、簿記及報稅、周年申報及公司撤銷服務，由持牌TCSP企業服務提供商（牌照TC011116）處理。',
     keywords: ['香港公司成立', '公司秘書', '簿記', '報稅', '周年申報', '企業服務', 'TCSP牌照', '撤銷公司', '香港開公司', 'Hong Kong company incorporation', 'company secretary Hong Kong', 'bookkeeping Hong Kong', 'TCSP licence', 'company deregistration Hong Kong', 'annual return filing'],
   });
   return {
@@ -632,6 +633,8 @@ export default async function CorporatePage({
             </div>
           </div>
         )}
+
+        {activeTab === 'overview' && <KeyFacts topic="corporate" path="/corporate" locale={locale} />}
 
         <section className="corp-enquiry-section" style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '80px 0' }}>
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
