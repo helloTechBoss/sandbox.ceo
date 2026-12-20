@@ -198,7 +198,7 @@ export default async function MsoPage({ params, searchParams }: {
             '在香港經營貨幣兌換或匯款服務，須持有香港海關簽發的 MSO 牌照。我們協助新牌申請、續期、收購持牌公司及設置 AML 系統。',
             'You need an MSO licence from Hong Kong Customs (C&ED) to run a money changing or remittance service in Hong Kong. We help with new applications, renewals, buying a licensed company, and AML systems.',
             '在香港经营货币兑换或汇款服务，须持有香港海关签发的 MSO 牌照。我们协助新牌申请、续期、收购持牌公司及设置 AML 系统。')}
-          image="harbour-sunset"
+          image="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80"
           waHref={waHref}
         />
         <SubTabNav tabs={TABS.map(item => ({ key: item.key, label: tx(item.label) }))} activeTab={activeTab} />

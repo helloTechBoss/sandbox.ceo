@@ -96,7 +96,7 @@ export default async function CorporatePage({ params, searchParams }: {
             '由成立公司、委任公司秘書、簿記報稅，到招聘及簽證，一個團隊跟進。適合初創企業、中小企及來港發展的海外公司。',
             'One team for setting up a company, the company secretary, bookkeeping and tax, hiring and visas. For startups, SMEs and overseas companies coming to Hong Kong.',
             '由成立公司、委任公司秘书、记账报税，到招聘及签证，一个团队跟进。适合初创企业、中小企及来港发展的海外公司。')}
-          image="harbour-aerial"
+          image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
           waHref={waHref}
         />
         <SubTabNav tabs={tabs} activeTab={activeTab} />

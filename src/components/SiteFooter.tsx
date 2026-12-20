@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Skyline from '@/components/Skyline';
 
 interface Props {
   locale?: string;
@@ -14,8 +13,7 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
   const lp = (path: string) => (isEn || isSc ? `/${locale}${path}` : path);
 
   return (
-    <footer style={{ background: '#091A3E', color: '#fff', overflowX: 'hidden' }}>
-      <Skyline />
+    <footer style={{ background: '#091A3E', color: '#fff', paddingTop: 60, overflowX: 'hidden' }}>
       <style>{`
         @media(max-width:768px){
           .footer-grid{
@@ -30,7 +28,7 @@ export default function SiteFooter({ locale = 'zh-Hant', waNumber = '+8529231825
           }
         }
       `}</style>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '48px 24px 0' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
         <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 48, paddingBottom: 48, borderBottom: '1px solid rgba(255,255,255,.1)' }}>
           {/* Brand */}
           <div>

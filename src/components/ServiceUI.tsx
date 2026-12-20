@@ -1,6 +1,5 @@
 import InquiryForm from '@/components/InquiryForm';
 import FaqAccordion from '@/components/FaqAccordion';
-import HkPhoto, { type HkPhotoName } from '@/components/HkPhoto';
 
 export type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 
@@ -62,11 +61,14 @@ export function HeroActions({ locale, waHref, formHref = '#enquiry' }: { locale:
 }
 
 export function PageHero({ locale, eyebrow, title, subtitle, intro, image, waHref, children }: {
-  locale: Locale; eyebrow: string; title: string; subtitle?: string; intro: string; image?: HkPhotoName; waHref: string; children?: React.ReactNode;
+  locale: Locale; eyebrow: string; title: string; subtitle?: string; intro: string; image?: string; waHref: string; children?: React.ReactNode;
 }) {
   return (
-    <section className="sg-hero sg-hero--page">
-      {image && <HkPhoto name={image} className="sg-hero__img" priority />}
+    <section className="sg-hero">
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt="" aria-hidden="true" className="sg-hero__img" />
+      )}
       <div className="sg-hero__shade" />
       <div className="sg-wrap sg-hero__body">
         <p className="sg-eyebrow sg-eyebrow--light">{eyebrow}</p>
