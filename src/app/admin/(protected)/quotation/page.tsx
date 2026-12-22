@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -19,6 +20,7 @@ async function deleteService(formData: FormData) {
   const id = formData.get('id') as string;
   await prisma.packageFeature.deleteMany({ where: { packageId: id } });
   await prisma.package.delete({ where: { id } });
+  revalidatePublicContent();
   redirect('/admin/quotation');
 }
 
@@ -30,6 +32,7 @@ async function saveDefaultWaMsg(formData: FormData) {
     create: { key: 'corporate_default_wa_message', value },
     update: { value },
   });
+  revalidatePublicContent();
   redirect('/admin/quotation?saved=1');
 }
 

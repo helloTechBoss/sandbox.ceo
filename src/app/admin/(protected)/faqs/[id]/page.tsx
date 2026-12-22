@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -22,12 +23,14 @@ export default async function EditFaqPage({ params }: { params: Promise<{ id: st
         order: parseInt(data.get('order') as string) || 0,
       },
     });
+    revalidatePublicContent();
     redirect('/admin/faqs');
   }
 
   async function deleteFaq() {
     'use server';
     await prisma.faq.delete({ where: { id } });
+    revalidatePublicContent();
     redirect('/admin/faqs');
   }
 

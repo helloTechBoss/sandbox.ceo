@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import DeleteButton from '@/app/admin/components/DeleteButton';
@@ -27,12 +28,14 @@ export default async function EditArticlePage({ params }: { params: Promise<{ id
         publishedAt: data.get('publishedAt') ? new Date(data.get('publishedAt') as string) : null,
       },
     });
+    revalidatePublicContent();
     redirect('/admin/articles');
   }
 
   async function deleteArticle() {
     'use server';
     await prisma.article.delete({ where: { id } });
+    revalidatePublicContent();
     redirect('/admin/articles');
   }
 

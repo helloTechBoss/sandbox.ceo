@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { getPublishedDbArticles, getDbArticleBySlug } from '@/lib/cached';
 import codeArticles from '@/content/insights-articles.json';
 
 type Tri = Record<string, string>;
@@ -64,7 +65,14 @@ function correctTri(t: unknown): Tri {
 
 type DbArticle = Awaited<ReturnType<typeof prisma.article.findMany>>[number];
 
+function toDate(v: Date | string | null | undefined): Date | null {
+  if (!v) return null;
+  return v instanceof Date ? v : new Date(v);
+}
+
 function fromDb(a: DbArticle): SiteArticle {
+  const pub = toDate(a.publishedAt as Date | string | null);
+  const rawUpd = toDate(a.updatedAt as Date | string | null) ?? pub ?? new Date();
   return {
     id: a.id,
     slug: a.slug,
@@ -75,8 +83,8 @@ function fromDb(a: DbArticle): SiteArticle {
     body: a.body ? correctTri(a.body) : null,
     ctaLabel: correctTri(a.ctaLabel),
     ctaWhatsappMessage: a.ctaWhatsappMessage,
-    publishedAt: a.publishedAt,
-    updatedAt: a.publishedAt && a.updatedAt < a.publishedAt ? a.publishedAt : a.updatedAt,
+    publishedAt: pub,
+    updatedAt: pub && rawUpd < pub ? pub : rawUpd,
     order: a.order,
   };
 }
@@ -87,14 +95,14 @@ function byOrderThenDate(a: SiteArticle, b: SiteArticle) {
 }
 
 export async function getPublishedArticles(take?: number): Promise<SiteArticle[]> {
-  const db = await prisma.article.findMany({ where: { published: true } }).catch(() => []);
+  const db = await getPublishedDbArticles();
   const dbSlugs = new Set(db.map(a => a.slug));
   const all = [...db.map(fromDb), ...CODE_ARTICLES.filter(a => !dbSlugs.has(a.slug))].sort(byOrderThenDate);
   return take ? all.slice(0, take) : all;
 }
 
 export async function getArticleBySlug(slug: string): Promise<SiteArticle | null> {
-  const db = await prisma.article.findUnique({ where: { slug } }).catch(() => null);
+  const db = await getDbArticleBySlug(slug);
   if (db) return db.published ? fromDb(db) : null;
   return CODE_ARTICLES.find(a => a.slug === slug) ?? null;
 }

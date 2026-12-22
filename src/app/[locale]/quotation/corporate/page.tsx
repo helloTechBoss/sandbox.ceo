@@ -1,6 +1,5 @@
-import { prisma } from '@/lib/prisma';
-import { unstable_cache } from 'next/cache';
 import { getSeoMeta } from '@/lib/getSeoMeta';
+import { getSettingValue, getQuotationPackages } from '@/lib/cached';
 import CorporateCalculator from '@/components/CorporateCalculator';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
@@ -17,18 +16,7 @@ function lkOf(locale: Locale): LK {
   return locale === 'en' ? 'en' : locale === 'zh-Hans' ? 'sc' : 'tc';
 }
 
-const getSetting = unstable_cache(
-  async (key: string): Promise<string> => {
-    try {
-      const row = await prisma.setting.findUnique({ where: { key } });
-      return (row?.value as string) || '';
-    } catch {
-      return '';
-    }
-  },
-  ['quotation-setting'],
-  { revalidate: 300 },
-);
+const getSetting = getSettingValue;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -58,19 +46,7 @@ export default async function CorporateQuotationPage({ params }: { params: Promi
 
   const [waNumber, dbServices] = await Promise.all([
     getSetting('whatsapp_number').then(v => v || '+85292318254'),
-    prisma.package.findMany({
-      where: { group: { in: ['A', 'B', 'C', 'E', 'F', 'G', 'H'] } },
-      orderBy: [{ group: 'asc' }, { order: 'asc' }],
-      select: {
-        id: true,
-        group: true,
-        name: true,
-        price: true,
-        featured: true,
-        stripeAmount: true,
-        order: true,
-      },
-    }).catch(() => []),
+    getQuotationPackages(),
   ]);
 
   const lk = lkOf(locale);

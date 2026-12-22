@@ -1,6 +1,5 @@
 export const dynamic = 'force-dynamic';
-import { prisma } from '@/lib/prisma';
-import { getWhatsappNumber } from '@/lib/cached';
+import { getWhatsappNumber, getPublishedCptCourses } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
@@ -35,10 +34,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
   const { locale } = await params;
   const k = lk(locale);
 
-  const courses = await prisma.cptCourse.findMany({
-    where: { published: true },
-    orderBy: [{ featured: 'desc' }, { order: 'asc' }, { createdAt: 'desc' }],
-  });
+  const courses = await getPublishedCptCourses();
 
   const waNumber = await getWhatsappNumber();
 

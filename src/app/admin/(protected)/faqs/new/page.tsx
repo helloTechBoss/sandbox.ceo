@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -18,6 +19,7 @@ export default function NewFaqPage() {
         order: parseInt(data.get('order') as string) || 0,
       },
     });
+    revalidatePublicContent();
     redirect('/admin/faqs');
   }
 

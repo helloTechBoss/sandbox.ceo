@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -17,6 +18,7 @@ export default function NewTeamMemberPage() {
         active: data.get('active') === 'on',
       },
     });
+    revalidatePublicContent();
     redirect('/admin/team');
   }
 

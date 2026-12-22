@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -8,6 +9,7 @@ async function deleteCourse(formData: FormData) {
   const id = formData.get('id') as string;
   await prisma.cptPurchase.deleteMany({ where: { courseId: id } });
   await prisma.cptCourse.delete({ where: { id } });
+  revalidatePublicContent();
   redirect('/admin/cpt');
 }
 
@@ -16,6 +18,7 @@ async function togglePublish(formData: FormData) {
   const id = formData.get('id') as string;
   const current = formData.get('published') === 'true';
   await prisma.cptCourse.update({ where: { id }, data: { published: !current } });
+  revalidatePublicContent();
   redirect('/admin/cpt');
 }
 

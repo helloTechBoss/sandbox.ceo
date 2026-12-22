@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -54,12 +55,14 @@ export default async function EditPackagePage({ params }: { params: Promise<{ id
     if (featureData.length > 0) {
       await prisma.packageFeature.createMany({ data: featureData });
     }
+    revalidatePublicContent();
     redirect('/admin/packages');
   }
 
   async function deletePackage() {
     'use server';
     await prisma.package.delete({ where: { id } });
+    revalidatePublicContent();
     redirect('/admin/packages');
   }
 

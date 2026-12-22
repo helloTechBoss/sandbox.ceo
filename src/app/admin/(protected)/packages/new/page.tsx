@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 
@@ -34,6 +35,7 @@ async function createPackage(formData: FormData) {
       },
     },
   });
+  revalidatePublicContent();
   redirect('/admin/packages');
 }
 

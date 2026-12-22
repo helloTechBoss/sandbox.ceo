@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 
 const SETTING_FIELDS: { key: string; label: string; placeholder: string; hint?: string; multiline?: boolean }[] = [
@@ -36,6 +37,7 @@ export default async function SettingsPage() {
         update: { value: u.value },
       });
     }
+    revalidatePublicContent();
     redirect('/admin/settings?saved=1');
   }
 

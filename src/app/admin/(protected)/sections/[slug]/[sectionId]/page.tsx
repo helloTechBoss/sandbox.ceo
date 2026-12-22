@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -30,6 +31,7 @@ export default async function EditSectionPage({ params }: { params: Promise<{ sl
         },
       },
     });
+    revalidatePublicContent();
     redirect(`/admin/sections/${slug}`);
   }
 

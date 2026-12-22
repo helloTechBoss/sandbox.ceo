@@ -1,8 +1,8 @@
-export const revalidate = 300;
+export const revalidate = 21600;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { prisma } from '@/lib/prisma';
+import { getWhatsappNumber } from '@/lib/cached';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
@@ -42,8 +42,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
   const isSc = locale === 'zh-Hans';
   const lk = locale === 'zh-Hant' ? 'tc' : locale === 'en' ? 'en' : 'sc';
 
-  const waSetting = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null);
-  const waNumber = waSetting?.value || '+85292318254';
+  const waNumber = await getWhatsappNumber();
 
   const articles = await getPublishedArticles();
   const lp = locale === 'zh-Hant' ? '' : `/${locale}`;

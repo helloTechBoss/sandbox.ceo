@@ -1,6 +1,5 @@
 export const dynamic = 'force-dynamic';
-import { prisma } from '@/lib/prisma';
-import { getWhatsappNumber } from '@/lib/cached';
+import { getWhatsappNumber, getAllPackagesWithFeatures, getPublishedCptCourses } from '@/lib/cached';
 import { publicPackages } from '@/lib/content-filter';
 import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
@@ -27,11 +26,8 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
   const { locale } = await params;
 
   const [dbPkgs, cptRaw, waRow] = await Promise.all([
-    prisma.package.findMany({
-      orderBy: [{ group: 'asc' }, { order: 'asc' }],
-      include: { features: { where: { enabled: true }, orderBy: { order: 'asc' } } },
-    }),
-    prisma.cptCourse.findMany({ where: { published: true }, orderBy: [{ featured: 'desc' }, { order: 'asc' }] }),
+    getAllPackagesWithFeatures(),
+    getPublishedCptCourses(),
     getWhatsappNumber().then((value) => ({ value })),
   ]);
 

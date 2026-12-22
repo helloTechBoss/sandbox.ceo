@@ -2,8 +2,8 @@ export const dynamic = 'force-dynamic';
 import { redirect } from 'next/navigation';
 import { stripe } from '@/lib/stripe';
 import SiteHeader from '@/components/SiteHeader';
+import { getWhatsappNumber } from '@/lib/cached';
 import SiteFooter from '@/components/SiteFooter';
-import { prisma } from '@/lib/prisma';
 import OnboardingForm from './OnboardingForm';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -23,8 +23,7 @@ export default async function OnboardingPage({
 
   if (!session_id) redirect(lp(locale, '/packages'));
 
-  const waRow = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } });
-  const waNumber = waRow?.value || '+85292318254';
+  const waNumber = await getWhatsappNumber();
 
   let session;
   try {

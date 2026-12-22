@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { stripe } from '@/lib/stripe';
 import { prisma } from '@/lib/prisma';
 import SiteHeader from '@/components/SiteHeader';
+import { getWhatsappNumber } from '@/lib/cached';
 import SiteFooter from '@/components/SiteFooter';
 import Link from 'next/link';
 
@@ -38,8 +39,7 @@ export default async function CptSuccessPage({
 
   if (!session_id) redirect(lp(locale, '/compliance/cpt-marketplace'));
 
-  const waRow = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } });
-  const waNumber = waRow?.value || '+85292318254';
+  const waNumber = await getWhatsappNumber();
 
   // Verify payment with Stripe
   let session;

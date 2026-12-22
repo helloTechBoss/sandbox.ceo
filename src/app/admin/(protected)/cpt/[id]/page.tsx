@@ -1,4 +1,5 @@
 import { redirect, notFound } from 'next/navigation';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { prisma } from '@/lib/prisma';
 import CptForm from '../CptForm';
 
@@ -20,6 +21,7 @@ async function updateCourse(id: string, formData: FormData) {
       order: parseInt(g('order') || '0', 10),
     },
   });
+  revalidatePublicContent();
   redirect('/admin/cpt');
 }
 

@@ -1,11 +1,10 @@
 export const dynamic = 'force-dynamic';
 import { notFound } from 'next/navigation';
-import { prisma } from '@/lib/prisma';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import Link from 'next/link';
 import { WaIcon } from '@/components/ServiceUI';
-import { getWhatsappNumber } from '@/lib/cached';
+import { getWhatsappNumber, getCptCourseById } from '@/lib/cached';
 import { hreflang } from '@/lib/seo';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -17,7 +16,7 @@ function t(locale: Locale, tc: string, en: string, sc: string) { return locale =
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
   const { locale, id } = await params;
-  const course = await prisma.cptCourse.findUnique({ where: { id } }).catch(() => null);
+  const course = await getCptCourseById(id);
   if (!course || !course.published) return {};
   const name = course.name as Record<string, string>;
   const description = course.description as Record<string, string>;
@@ -33,7 +32,7 @@ export default async function CptCoursePage({ params }: { params: Promise<{ loca
   const k = lk(locale);
 
   const [course, waNumber] = await Promise.all([
-    prisma.cptCourse.findUnique({ where: { id } }),
+    getCptCourseById(id),
     getWhatsappNumber(),
   ]);
 

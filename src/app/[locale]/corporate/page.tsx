@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
-import { getWhatsappNumber, getPageFaqsBySubTab } from '@/lib/cached';
+import { getWhatsappNumber, getPageFaqsBySubTab, getAllPackagesWithFeatures } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import SubTabNav from '@/components/SubTabNav';
@@ -9,7 +9,6 @@ import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd, FaqPageJsonLd } from '@/com
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import InquiryForm from '@/components/InquiryForm';
 import KeyFacts from '@/components/KeyFacts';
-import { prisma } from '@/lib/prisma';
 import { localisePrice, publicPackages } from '@/lib/content-filter';
 import { getSeoMeta } from '@/lib/getSeoMeta';
 
@@ -162,7 +161,7 @@ export default async function CorporatePage({
   const [waNum, dbFaqs, dbPackages] = await Promise.all([
     getWhatsappNumber().then((value) => ({ value })),
     getPageFaqsBySubTab('corporate'),
-    prisma.package.findMany({ include: { features: { where: { enabled: true }, orderBy: { order: 'asc' } } }, orderBy: { order: 'asc' } }).catch(() => []),
+    getAllPackagesWithFeatures(),
   ]);
   const pkgsByGroup: Record<string, any[]> = {};
   for (const pkg of publicPackages(dbPackages as any[]) as any[]) {

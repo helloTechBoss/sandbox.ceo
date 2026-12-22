@@ -1,11 +1,11 @@
-export const revalidate = 300;
+export const revalidate = 21600;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import KeyFacts from '@/components/KeyFacts';
 import InquiryForm from '@/components/InquiryForm';
 import HomeAnimations from '@/components/HomeAnimations';
-import { prisma } from '@/lib/prisma';
+import { getSeoMetaRow, getSettingValue, getPageSectionMap } from '@/lib/cached';
 import { getPublishedArticles } from '@/lib/articles';
 import { setRequestLocale } from 'next-intl/server';
 import { OrgJsonLd, WebSiteJsonLd } from '@/components/JsonLd';
@@ -22,7 +22,7 @@ const HOME_DEFAULTS = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const lk = locale === 'zh-Hant' ? 'tc' : locale === 'en' ? 'en' : 'sc';
-  const seo = await prisma.seoMeta.findFirst({ where: { page: { slug: 'home' } } }).catch(() => null);
+  const seo = await getSeoMetaRow('home');
   const title = (seo?.title as Record<string, string>)?.[lk] || HOME_DEFAULTS[lk].title;
   const description = (seo?.description as Record<string, string>)?.[lk] || HOME_DEFAULTS[lk].description;
   return {
@@ -36,17 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 async function getSetting(key: string): Promise<string> {
-  const s = await prisma.setting.findUnique({ where: { key } }).catch(() => null);
-  return s?.value ?? '';
+  return getSettingValue(key);
 }
 
 async function getSection(pageSlug: string, key: string, locale: Locale): Promise<string> {
   const lk = locale === 'zh-Hant' ? 'tc' : locale === 'en' ? 'en' : 'sc';
-  try {
-    const page = await prisma.page.findUnique({ where: { slug: pageSlug }, include: { sections: { where: { key } } } });
-    const t = page?.sections[0]?.translations as Record<string, string> | undefined;
-    return t?.[lk] ?? '';
-  } catch { return ''; }
+  const t = await getPageSectionMap(pageSlug, key);
+  return t?.[lk] ?? '';
 }
 
 async function getArticles() {

@@ -1,15 +1,14 @@
-export const revalidate = 300;
+export const revalidate = 21600;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import KeyFacts from '@/components/KeyFacts';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { correctTeamBio } from '@/lib/content-filter';
 import { OrgJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, openGraphMeta } from '@/lib/seo';
 import { getSeoMeta } from '@/lib/getSeoMeta';
-import { getWhatsappNumber } from '@/lib/cached';
+import { getWhatsappNumber, getActiveTeamMembers } from '@/lib/cached';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
 
@@ -45,7 +44,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const [waSetting, dbTeam] = await Promise.all([
     getWhatsappNumber().then((value) => ({ value })),
-    prisma.teamMember.findMany({ where: { active: true }, orderBy: { order: 'asc' } }).catch(() => []),
+    getActiveTeamMembers(),
   ]);
   const waNumber = waSetting?.value || '+85292318254';
   const waBase = `https://wa.me/${waNumber.replace(/\D/g, '')}`;

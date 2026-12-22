@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { prisma } from '@/lib/prisma';
 import CptForm from '../CptForm';
 
@@ -17,6 +18,7 @@ async function createCourse(formData: FormData) {
       order: parseInt(g('order') || '0', 10),
     },
   });
+  revalidatePublicContent();
   redirect('/admin/cpt');
 }
 

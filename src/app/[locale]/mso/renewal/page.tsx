@@ -1,4 +1,4 @@
-export const revalidate = 300;
+export const revalidate = 21600;
 import type { Metadata } from 'next';
 import { getWhatsappNumber } from '@/lib/cached';
 import SiteHeader from '@/components/SiteHeader';

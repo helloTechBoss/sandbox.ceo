@@ -1,9 +1,9 @@
-export const revalidate = 300;
+export const revalidate = 21600;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { getWhatsappNumber } from '@/lib/cached';
 import InquiryForm from '@/components/InquiryForm';
-import { prisma } from '@/lib/prisma';
 import { ArticleJsonLd, BreadcrumbJsonLd, OrgJsonLd } from '@/components/JsonLd';
 import { hreflang, localeUrl, ogLocale } from '@/lib/seo';
 import { getArticleBySlug, getPublishedArticles } from '@/lib/articles';
@@ -70,8 +70,7 @@ export default async function ArticlePage({
   const isSc = locale === 'zh-Hans';
   const lk = locale === 'zh-Hant' ? 'tc' : locale === 'en' ? 'en' : 'sc';
 
-  const waSetting = await prisma.setting.findUnique({ where: { key: 'whatsapp_number' } }).catch(() => null);
-  const waNumber = waSetting?.value || '+85292318254';
+  const waNumber = await getWhatsappNumber();
   const waBase = `https://wa.me/${waNumber.replace(/\D/g, '')}`;
   const waContact = `${waBase}?text=${encodeURIComponent(isEn ? 'Hi, I would like to ask about your compliance and licensing services' : isSc ? 'Hi，我想咨询合规及牌照服务' : 'Hi，我想查詢合規及牌照服務')}`;
 

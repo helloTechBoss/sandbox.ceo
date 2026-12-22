@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -22,6 +23,7 @@ export default function NewArticlePage() {
         publishedAt: data.get('publishedAt') ? new Date(data.get('publishedAt') as string) : null,
       },
     });
+    revalidatePublicContent();
     redirect('/admin/articles');
   }
 

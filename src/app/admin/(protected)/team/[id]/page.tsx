@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 import { prisma } from '@/lib/prisma';
+import { revalidatePublicContent } from '@/lib/revalidate';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -21,12 +22,14 @@ export default async function EditTeamMemberPage({ params }: { params: Promise<{
         active: data.get('active') === 'on',
       },
     });
+    revalidatePublicContent();
     redirect('/admin/team');
   }
 
   async function deleteMember() {
     'use server';
     await prisma.teamMember.delete({ where: { id } });
+    revalidatePublicContent();
     redirect('/admin/team');
   }
 

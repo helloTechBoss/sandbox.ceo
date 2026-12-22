@@ -1,6 +1,6 @@
 import { getPublishedArticles } from '@/lib/articles';
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 const BASE = 'https://www.sandbox.ceo';
 
