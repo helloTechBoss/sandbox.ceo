@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { title, description, keywords } = await getSeoMeta('mso-transfer', lk, {
     title: isEn ? 'Buy a Ready-Made MSO Licence in Hong Kong' : isSc ? '收购现成MSO牌照公司香港 | 转让顾问' : '收購現成MSO牌照公司香港 | 轉讓顧問',
     description: isEn
-      ? 'Buying a ready-made MSO company in Hong Kong? Due diligence, share purchase coordination and Customs approval of new directors and owners (Form 4).'
+      ? 'Looking for a ready-made Hong Kong MSO licence or buying an MSO company? Due diligence, Form 4 approval (HK$945/person gov. fee) & Form 6 filing.'
       : isSc
       ? '想收购香港现成MSO牌照公司？我们协助尽职调查、股份买卖安排，以及向香港海关申请加入新董事及最终拥有人（表格4）。'
       : '想收購香港現成MSO牌照公司？我們協助盡職調查、股份買賣安排，以及向香港海關申請加入新董事及最終擁有人（表格4）。',
@@ -90,7 +90,7 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
         {/* Hero */}
         <div style={{ background: '#0F2557', padding: '56px 0', position: 'relative', overflow: 'hidden' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', zIndex: 0 }} />
+          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', zIndex: 0 }} width={1600} height={985} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.94) 0%,rgba(9,26,62,.87) 55%,rgba(9,26,62,.5) 100%)', zIndex: 1 }} />
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
             <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 10 }}>

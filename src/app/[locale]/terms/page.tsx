@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { getWhatsappNumber } from '@/lib/cached';
-import { hreflang } from '@/lib/seo';
+import { hreflang, localeUrl } from '@/lib/seo';
+import { WebPageJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { tri, type Locale } from '@/components/ServiceUI';
 
 type Text = [tc: string, en: string, sc: string];
@@ -75,6 +76,17 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
+      <WebPageJsonLd
+        name={tx(['服務條款', 'Terms of Service', '服务条款'])}
+        description={tx(['使用 Sandbox Group 網站及服務的條款。', 'Terms for using the Sandbox Group website and services.', '使用 Sandbox Group 网站及服务的条款。'])}
+        url={localeUrl('/terms', locale)}
+        inLanguage={locale}
+        dateModified="2026-12-19"
+      />
+      <BreadcrumbJsonLd items={[
+        { name: tx(['主頁', 'Home', '主页']), item: localeUrl('/', locale) },
+        { name: tx(['服務條款', 'Terms of Service', '服务条款']), item: localeUrl('/terms', locale) },
+      ]} />
       <SiteHeader locale={locale} waNumber={waNumber} />
       <main>
         <section className="sg-hero">

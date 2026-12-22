@@ -2,6 +2,7 @@ export const revalidate = 300;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import KeyFacts from '@/components/KeyFacts';
 import InquiryForm from '@/components/InquiryForm';
 import { prisma } from '@/lib/prisma';
 import { correctTeamBio } from '@/lib/content-filter';
@@ -144,7 +145,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         {/* ── HERO ── */}
         <section style={{ background: '#091A3E', padding: '100px 0 80px', position: 'relative', overflow: 'hidden' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 65%', zIndex: 0 }} />
+          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 65%', zIndex: 0 }} width={1600} height={985} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg,rgba(9,26,62,.96) 0%,rgba(9,26,62,.88) 55%,rgba(9,26,62,.55) 100%)', zIndex: 1 }} />
           <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 70% 50%,rgba(201,168,76,.08) 0%,transparent 60%)', pointerEvents: 'none', zIndex: 2 }} />
           <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3, textAlign: 'center' }}>
@@ -297,6 +298,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
           </div>
         </section>
+
+        <KeyFacts topic="about" path="/about" locale={locale} />
 
         {/* ── CTA BANNER ── */}
         <section style={{ background: '#EF4444', padding: '60px 0' }}>

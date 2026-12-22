@@ -6,6 +6,7 @@ import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 import { hreflang } from '@/lib/seo';
 import { Icon } from '@/components/ServiceUI';
 import SiteFooter from '@/components/SiteFooter';
+import KeyFacts from '@/components/KeyFacts';
 import Link from 'next/link';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   return {
     title: t(locale, 'CPT 持續專業培訓課程 — Sandbox Compliance', 'CPT Training Courses — Sandbox Compliance', 'CPT 持续专业培训课程 — Sandbox Compliance'),
-    description: t(locale, 'CPT 持續專業培訓課程，涵蓋 AML/CFT、監管更新及合規實務。歡迎查詢。', 'CPT courses on AML/CFT, regulatory updates and compliance practice. Contact us to enrol.', 'CPT 持续专业培训课程，涵盖 AML/CFT、监管更新及合规实务。欢迎咨询。'),
+    description: t(locale, '瀏覽香港合規及持續專業培訓（CPT）課程，內容涵蓋 AML/CFT、制裁篩查、監管更新及內部合規實務；歡迎透過 WhatsApp 查詢企業或個人報讀安排。', 'Explore Hong Kong compliance and CPT training courses covering AML/CFT, sanctions screening, regulatory updates and practical workflows. Enquire via WhatsApp.', '浏览香港合规及持续专业培训（CPT）课程，内容涵盖 AML/CFT、制裁筛查、监管更新及内部合规实务；欢迎通过 WhatsApp 咨询企业或个人报读安排。'),
     alternates: hreflang('/compliance/cpt-marketplace', locale),
   };
 }
@@ -58,7 +59,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
       {/* Hero */}
       <section style={{ background: '#0F2557', padding: '52px 0 44px', position: 'relative', overflow: 'hidden' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', zIndex: 0 }} />
+        <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', zIndex: 0 }} width={1600} height={985} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg,rgba(9,26,62,.95) 0%,rgba(9,26,62,.88) 55%,rgba(9,26,62,.55) 100%)', zIndex: 1 }} />
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
           <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.65rem', fontWeight: 700, letterSpacing: '.2em', color: '#C9A84C', textTransform: 'uppercase', marginBottom: 14 }}>
@@ -138,6 +139,7 @@ export default async function CptMarketplacePage({ params }: { params: Promise<{
         </div>
       </div>
 
+      <KeyFacts topic="cpt" path="/compliance/cpt-marketplace" locale={locale} />
       <SiteFooter locale={locale} waNumber={waNumber} />
     </>
   );

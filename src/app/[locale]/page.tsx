@@ -2,6 +2,7 @@ export const revalidate = 300;
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import KeyFacts from '@/components/KeyFacts';
 import InquiryForm from '@/components/InquiryForm';
 import HomeAnimations from '@/components/HomeAnimations';
 import { prisma } from '@/lib/prisma';
@@ -82,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* ══ HERO ══ */}
         <section className="hero-section" style={{ position: 'relative', minHeight: 640, display: 'flex', alignItems: 'center', overflow: 'hidden', backgroundColor: '#0F2557' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', zIndex: 0 }} className="hero-img" />
+          <img src="https://images.unsplash.com/photo-1507941097613-9f2157b69235?w=1600&q=80" alt="" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', zIndex: 0 }} className="hero-img" width={1600} height={985} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.88) 0%,rgba(9,26,62,.75) 55%,rgba(9,26,62,.3) 100%)', zIndex: 1 }} />
           {/* Animated gradient blobs */}
           <div className="hero-glow" aria-hidden="true">
@@ -497,6 +498,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </div>
           </div>
         </section>
+
+        <KeyFacts topic="home" path="/" locale={locale} />
 
         {/* ══ INQUIRY FORM ══ */}
         <section style={{ padding: '80px 0', background: '#F8FAFC' }}>

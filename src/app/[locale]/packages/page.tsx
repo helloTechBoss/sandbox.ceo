@@ -6,6 +6,7 @@ import SiteHeader from '@/components/SiteHeader';
 import { OrgJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { hreflang } from '@/lib/seo';
 import SiteFooter from '@/components/SiteFooter';
+import KeyFacts from '@/components/KeyFacts';
 import PackagesShell, { PkgItem, CptItem } from './PackagesShell';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const { locale } = await params;
   return {
     title: t(locale, 'Sandbox Marketplace — 服務市場', 'Sandbox Marketplace', 'Sandbox Marketplace — 服务市场'),
-    description: t(locale, '比較香港公司成立、公司秘書、會計、稅務及簽證服務的收費，可網上付款或先查詢。', 'Compare fees for Hong Kong company formation, company secretary, accounting, tax and visa services. Pay online or enquire first.', '比较香港公司成立、公司秘书、会计、税务及签证服务的收费，可网上付款或先咨询。'),
+    description: t(locale, '比較香港公司成立、公司秘書、會計報稅、周年申報及工作簽證服務收費；標明項目支援網上登記付款或先經 WhatsApp 免費初步查詢。政府法定收費另計。', 'Compare fees for Hong Kong company formation, company secretary, accounting, tax and visa services. Pay online or enquire first.', '比较香港公司成立、公司秘书、会计报税、周年申报及工作签证服务收费；标明项目支持网上登记付款或先经 WhatsApp 免费初步咨询。政府法定收费另计。'),
     alternates: hreflang('/packages', locale),
   };
 }
@@ -84,7 +85,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
           src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
           alt="" aria-hidden="true"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 60%', zIndex: 0 }}
-        />
+        width={1600} height={1067} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg,rgba(9,26,62,.93) 0%,rgba(9,26,62,.8) 55%,rgba(9,26,62,.5) 100%)', zIndex: 1 }} />
 
         <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: 1200, margin: '0 auto', padding: '80px 24px' }}>
@@ -142,6 +143,7 @@ export default async function PackagesPage({ params }: { params: Promise<{ local
 
       <PackagesShell locale={locale} waNumber={waNumber} packageGroups={packageGroups} cptCourses={cptCourses} />
 
+      <KeyFacts topic="packages" path="/packages" locale={locale} />
       <SiteFooter locale={locale} waNumber={waNumber} />
     </>
   );

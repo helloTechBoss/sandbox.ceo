@@ -149,3 +149,24 @@ export function ArticleJsonLd({ title, description, slug, publishedAt, modifiedA
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
 }
+
+export function WebPageJsonLd({ name, description, url, inLanguage, dateModified }: {
+  name: string; description: string; url: string; inLanguage?: string; dateModified?: string;
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: url.startsWith('http') ? url : `${BASE}${url}`,
+    ...(inLanguage ? { inLanguage } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    publisher: {
+      '@type': 'Organization',
+      name: 'Sandbox Group',
+      legalName: 'Tech Boss Limited',
+      url: BASE,
+    },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}

@@ -1,5 +1,5 @@
 // Facts checked against the linked official pages. Update REVIEWED only after re-checking them.
-export const REVIEWED = '2026-12-20';
+export const REVIEWED = '2026-12-22';
 
 type Text = [tc: string, en: string, sc: string];
 type Cell = Text | string;
@@ -1136,5 +1136,657 @@ export const KEY_FACTS = {
     "https://www.elegislation.gov.hk/hk/cap615"
    ]
   ]
+ },
+ "home": {
+  "title": [
+   "香港牌照與企業服務概覽",
+   "Hong Kong licensing and corporate services at a glance",
+   "香港牌照与企业服务概览"
+  ],
+  "intro": [
+   "Sandbox Group（Tech Boss Limited，TCSP 牌照 TC011116）於九龍灣提供香港牌照申請、持續合規、企業服務及合規科技方案。以下列出主要法定要求及 2026 年現行政府收費。",
+   "Sandbox Group (Tech Boss Limited, TCSP licence TC011116) supports Hong Kong licensing, ongoing compliance, corporate services and RegTech from Kowloon Bay. Key statutory rules and 2026 government fees are summarised below.",
+   "Sandbox Group（Tech Boss Limited，TCSP 牌照 TC011116）于九龙湾提供香港牌照申请、持续合规、企业服务及合规科技方案。以下列出主要法定要求及 2026 年现行政府收费。"
+  ],
+  "head": [
+   [
+    "服務範疇",
+    "Service area",
+    "服务范畴"
+   ],
+   [
+    "主要監管機構",
+    "Primary regulator",
+    "主要监管机构"
+   ],
+   [
+    "法定要點／現行政府費用",
+    "Key statutory rule / current gov. fee",
+    "法定要点／现行政府费用"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "MSO 新牌照申請（表格 1）",
+     "New MSO licence (Form 1)",
+     "MSO 新牌照申请（表格 1）"
+    ],
+    [
+     "香港海關 (C&ED)",
+     "Hong Kong Customs (C&ED)",
+     "香港海关 (C&ED)"
+    ],
+    [
+     "HK$3,810 + 每名適當人選 HK$945 + 每個額外處所 HK$2,440（2026-05-15 起）",
+     "HK$3,810 + HK$945/fit-and-proper person + HK$2,440/extra premises (eff. 15 May 2026)",
+     "HK$3,810 + 每名适当人选 HK$945 + 每个额外处所 HK$2,440（2026-05-15 起）"
+    ]
+   ],
+   [
+    [
+     "收購現成 MSO 牌照（表格 4／6）",
+     "Ready-made MSO acquisition (Form 4 / 6)",
+     "收购现成 MSO 牌照（表格 4／6）"
+    ],
+    [
+     "香港海關 (C&ED)",
+     "Hong Kong Customs (C&ED)",
+     "香港海关 (C&ED)"
+    ],
+    [
+     "加入董事／最終擁有人須事先批准：每人 HK$945；變更後 1 個月內具報表格 6",
+     "Prior approval for new directors/owners: HK$945/person; notify changes via Form 6 within 1 month",
+     "加入董事／最终拥有人须事先批准：每人 HK$945；变更后 1 个月内具报表格 6"
+    ]
+   ],
+   [
+    [
+     "MSO 牌照續期（表格 2）",
+     "MSO licence renewal (Form 2)",
+     "MSO 牌照续期（表格 2）"
+    ],
+    [
+     "香港海關 (C&ED)",
+     "Hong Kong Customs (C&ED)",
+     "香港海关 (C&ED)"
+    ],
+    [
+     "2 年期牌照，屆滿前 ≥45 日申請；HK$910 + 每人 HK$945 + 每個額外處所 HK$410",
+     "2-year term, apply ≥45 days before expiry; HK$910 + HK$945/person + HK$410/extra premises",
+     "2 年期牌照，届满前 ≥45 日申请；HK$910 + 每人 HK$945 + 每个额外处所 HK$410"
+    ]
+   ],
+   [
+    [
+     "公司秘書及周年申報（NAR1）",
+     "Company secretary & annual return (NAR1)",
+     "公司秘书及周年申报（NAR1）"
+    ],
+    [
+     "公司註冊處 (CR)",
+     "Companies Registry (CR)",
+     "公司注册处 (CR)"
+    ],
+    [
+     "須持 TCSP 牌照（Tech Boss Limited：TC011116）；周年日後 42 日內遞交，準時 HK$105",
+     "TCSP licence required (Tech Boss Limited: TC011116); due within 42 days of anniversary, HK$105 on time",
+     "须持 TCSP 牌照（Tech Boss Limited：TC011116）；周年日后 42 日内递交，准时 HK$105"
+    ]
+   ],
+   [
+    [
+     "商業登記證（2026/27 年度）",
+     "Business Registration Certificate (2026/27)",
+     "商业登记证（2026/27 年度）"
+    ],
+    [
+     "稅務局 (IRD)",
+     "Inland Revenue Department (IRD)",
+     "税务局 (IRD)"
+    ],
+    [
+     "一年證 HK$2,350（登記費 HK$2,200 + 徵費 HK$150）；三年證 HK$6,170",
+     "1-year HK$2,350 (HK$2,200 fee + HK$150 levy); 3-year HK$6,170",
+     "一年证 HK$2,350（登记费 HK$2,200 + 征费 HK$150）；三年证 HK$6,170"
+    ]
+   ]
+  ],
+  "quote": {
+   "text": [
+    "根據《打擊洗錢及恐怖分子資金籌集條例》（第 615 章），在香港經營金錢服務或信託／公司服務業務，須分別取得香港海關或公司註冊處發出的牌照。",
+    "Under the Anti-Money Laundering and Counter-Terrorist Financing Ordinance (Cap. 615), operating a money service business or a trust or company service business in Hong Kong requires a licence from Hong Kong Customs or the Companies Registry respectively.",
+    "根据《打击洗钱及恐怖分子资金筹集条例》（第 615 章），在香港经营金钱服务或信托／公司服务业务，须分别取得香港海关或公司注册处发出的牌照。"
+   ],
+   "by": [
+    "電子版香港法例：《打擊洗錢及恐怖分子資金籌集條例》（第 615 章）",
+    "Hong Kong e-Legislation: AMLO (Cap. 615)",
+    "电子版香港法例：《打击洗钱及恐怖分子资金筹集条例》（第 615 章）"
+   ],
+   "url": "https://www.elegislation.gov.hk/hk/cap615"
+  },
+  "sources": [
+   [
+    [
+     "香港海關：MSO 發牌指引",
+     "Hong Kong Customs: MSO guidelines",
+     "香港海关：MSO 发牌指引"
+    ],
+    "https://eservices.customs.gov.hk/MSOS/common/guidelines"
+   ],
+   [
+    [
+     "公司註冊處：TCSP 持牌人登記冊",
+     "Companies Registry: TCSP register",
+     "公司注册处：TCSP 持牌人登记册"
+    ],
+    "https://www.tcsp.cr.gov.hk/tcspls/"
+   ],
+   [
+    [
+     "稅務局：商業登記費收費表（PDF）",
+     "IRD: Business Registration Fee Table (PDF)",
+     "税务局：商业登记费收费表（PDF）"
+    ],
+    "https://www.ird.gov.hk/{IRD}/pdf/brfee_table.pdf"
+   ],
+   [
+    [
+     "第 615 章《打擊洗錢條例》",
+     "AMLO (Cap. 615)",
+     "第 615 章《打击洗钱条例》"
+    ],
+    "https://www.elegislation.gov.hk/hk/cap615"
+   ]
+  ]
+ },
+ "about": {
+  "title": [
+   "公司資格與核實資料",
+   "Entity details and public verification",
+   "公司资格与核实资料"
+  ],
+  "intro": [
+   "選擇香港合規及企業服務顧問前，客戶可直接在政府公開登記冊核實牌照資格。以下列出 Sandbox Group 對應的註冊實體及公開查詢途徑。",
+   "Before engaging a Hong Kong compliance or corporate service provider, you can verify licence details directly on official public registers. Our entity details are listed below.",
+   "选择香港合规及企业服务顾问前，客户可直接在政府公开登记册核实牌照资格。以下列出 Sandbox Group 对应的注册实体及公开查询途径。"
+  ],
+  "head": [
+   [
+    "核實項目",
+    "Verification item",
+    "核实项目"
+   ],
+   [
+    "詳情",
+    "Details",
+    "详情"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "營運品牌",
+     "Trading brand",
+     "营运品牌"
+    ],
+    "Sandbox Group (Sandbox.CEO / Sandbox Corporate Services)"
+   ],
+   [
+    [
+     "法律實體",
+     "Legal entity",
+     "法律实体"
+    ],
+    "Tech Boss Limited"
+   ],
+   [
+    [
+     "TCSP 牌照編號",
+     "TCSP licence number",
+     "TCSP 牌照编号"
+    ],
+    [
+     "TC011116（可於公司註冊處 TCSP 登記冊查核）",
+     "TC011116 (verifiable on Companies Registry TCSP register)",
+     "TC011116（可于公司注册处 TCSP 登记册查核）"
+    ]
+   ],
+   [
+    [
+     "香港辦事處",
+     "Hong Kong office",
+     "香港办事处"
+    ],
+    [
+     "香港九龍灣臨興街21號美羅中心二期10樓1002B室",
+     "Room 1002B, 10/F, Metro Centre II, 21 Lam Hing Street, Kowloon Bay, Hong Kong",
+     "香港九龙湾临兴街21号美罗中心二期10楼1002B室"
+    ]
+   ],
+   [
+    [
+     "WhatsApp／電郵",
+     "WhatsApp / Email",
+     "WhatsApp／电邮"
+    ],
+    "+852 9231 8254 | hello@sandbox.ceo"
+   ],
+   [
+    [
+     "辦公時間",
+     "Office hours",
+     "办公时间"
+    ],
+    [
+     "星期一至五 09:00–18:00（香港時間）",
+     "Monday–Friday, 09:00–18:00 HKT",
+     "星期一至五 09:00–18:00（香港时间）"
+    ]
+   ]
+  ],
+  "quote": {
+   "text": [
+    "公眾可透過公司註冊處的信託或公司服務提供者持牌人登記冊，查閱持牌機構是否持有有效的 TCSP 牌照。",
+    "Members of the public can inspect the Register of Trust or Company Service Provider Licensees maintained by the Companies Registry to check whether a provider holds a valid TCSP licence.",
+    "公众可通过公司注册处的信托或公司服务提供者持牌人登记册，查阅持牌机构是否持有有效的 TCSP 牌照。"
+   ],
+   "by": [
+    "公司註冊處：TCSP 持牌人登記冊",
+    "Companies Registry: Register of TCSP Licensees",
+    "公司注册处：TCSP 持牌人登记册"
+   ],
+   "url": "https://www.tcsp.cr.gov.hk/tcspls/"
+  },
+  "sources": [
+   [
+    [
+     "TCSP 持牌人登記冊",
+     "TCSP Register of Licensees",
+     "TCSP 持牌人登记册"
+    ],
+    "https://www.tcsp.cr.gov.hk/tcspls/"
+   ],
+   [
+    [
+     "香港海關：MSO 牌照系統",
+     "Hong Kong Customs: MSO Licensing",
+     "香港海关：MSO 牌照系统"
+    ],
+    "https://eservices.customs.gov.hk/MSOS/common/guidelines"
+   ],
+   [
+    [
+     "證監會：中介機構發牌",
+     "SFC: Intermediaries Licensing",
+     "证监会：中介机构发牌"
+    ],
+    "https://www.sfc.hk/{SFC}/Regulatory-functions/Intermediaries/Licensing"
+   ]
+  ]
+ },
+ "contact": {
+  "title": [
+   "查詢前準備清單與官方參考",
+   "What to prepare before your enquiry",
+   "咨询前准备清单与官方参考"
+  ],
+  "intro": [
+   "查詢 MSO 牌照、SFC 發牌、AML 合規或企業服務時，提供以下基本資料可協助顧問團隊更準確評估適用牌照及所需文件。",
+   "Sharing the basics below helps our team assess the right licensing, compliance or corporate-service scope more accurately during your initial enquiry.",
+   "咨询 MSO 牌照、SFC 发牌、AML 合规或企业服务时，提供以下基本资料可协助顾问团队更准确评估适用牌照及所需文件。"
+  ],
+  "head": [
+   [
+    "查詢類型",
+    "Enquiry type",
+    "咨询类型"
+   ],
+   [
+    "建議準備資料",
+    "Helpful details to share",
+    "建议准备资料"
+   ],
+   [
+    "直接查詢渠道",
+    "Direct channel",
+    "直接咨询渠道"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "MSO 新牌照／續期／收購",
+     "MSO new licence / renewal / transfer",
+     "MSO 新牌照／续期／收购"
+    ],
+    [
+     "業務模式、是否已有實體處所、董事／最終擁有人人數、現有牌照屆滿日（如適用）",
+     "Business model, premises status, number of directors/ultimate owners, expiry date (if renewing)",
+     "业务模式、是否已有实体处所、董事／最终拥有人人数、现有牌照届满日（如适用）"
+    ],
+    [
+     "WhatsApp +852 9231 8254",
+     "WhatsApp +852 9231 8254",
+     "WhatsApp +852 9231 8254"
+    ]
+   ],
+   [
+    [
+     "SFC 發牌及持續合規",
+     "SFC licensing & ongoing compliance",
+     "SFC 发牌及持续合规"
+    ],
+    [
+     "擬申請受規管活動類別（Type 1–9）、團隊架構及目前發牌階段",
+     "Target regulated activities (Types 1–9), team structure and current application stage",
+     "拟申请受规管活动类别（Type 1–9）、团队架构及目前发牌阶段"
+    ],
+    [
+     "hello@sandbox.ceo",
+     "hello@sandbox.ceo",
+     "hello@sandbox.ceo"
+    ]
+   ],
+   [
+    [
+     "公司註冊／秘書／會計稅務",
+     "Incorporation / secretary / accounting & tax",
+     "公司注册／秘书／会计税务"
+    ],
+    [
+     "公司成立年份、年度交易大概數量、是否需要轉任公司秘書或報稅支援",
+     "Year of incorporation, rough transaction volume, whether switching company secretary or tax filing",
+     "公司成立年份、年度交易大概数量、是否需要转任公司秘书或报税支援"
+    ],
+    [
+     "/quotation/corporate",
+     "/quotation/corporate",
+     "/quotation/corporate"
+    ]
+   ]
+  ],
+  "quote": {
+   "text": [
+    "我們會於香港辦公時間（星期一至五 09:00–18:00）回覆查詢。所有牌照、註冊及簽證申請的最終審批結果與處理時間，均由相關政府部門或監管機構決定。",
+    "We reply during Hong Kong office hours (Monday–Friday, 09:00–18:00 HKT). Final approval outcomes and processing times for all licences, registrations and visas are determined solely by the relevant authority.",
+    "我们会于香港办公时间（星期一至五 09:00–18:00）回复咨询。所有牌照、注册及签证申请的最终审批结果与处理时间，均由相关政府部门或监管机构决定。"
+   ],
+   "by": [
+    "Sandbox Group 服務條款及官方資料來源",
+    "Sandbox Group Terms of Service & Official Sources",
+    "Sandbox Group 服务条款及官方资料来源"
+   ],
+   "url": "https://www.elegislation.gov.hk/hk/cap615"
+  },
+  "sources": [
+   [
+    [
+     "香港海關：MSO 表格",
+     "Hong Kong Customs: MSO forms",
+     "香港海关：MSO 表格"
+    ],
+    "https://eservices.customs.gov.hk/MSOS/common/forms"
+   ],
+   [
+    [
+     "公司註冊處：TCSP 登記冊",
+     "Companies Registry: TCSP register",
+     "公司注册处：TCSP 登记册"
+    ],
+    "https://www.tcsp.cr.gov.hk/tcspls/"
+   ],
+   [
+    [
+     "公司註冊處：周年申報表",
+     "Companies Registry: annual return",
+     "公司注册处：周年申报表"
+    ],
+    "https://www.cr.gov.hk/{CR}/compliance/annual-return/private-company.htm"
+   ]
+  ]
+ },
+ "packages": {
+  "title": [
+   "政府法定收費參考（另計項目）",
+   "Statutory government fees reference (payable separately)",
+   "政府法定收费参考（另计项目）"
+  ],
+  "intro": [
+   "除另有列明外，服務套餐費用不包括香港政府法定收費。以下列出 2026 年最常見的商業登記、周年申報及 MSO 官方規費供參考。",
+   "Unless stated otherwise, professional service packages exclude Hong Kong statutory government fees. Common 2026 official fees are listed below for reference.",
+   "除另有列明外，服务套餐费用不包括香港政府法定收费。以下列出 2026 年最常见的商业登记、周年申报及 MSO 官方规费供参考。"
+  ],
+  "head": [
+   [
+    "政府法定項目",
+    "Statutory item",
+    "政府法定项目"
+   ],
+   [
+    "官方收費",
+    "Official fee",
+    "官方收费"
+   ],
+   [
+    "生效日期／備註",
+    "Effective date / note",
+    "生效日期／备注"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "商業登記證（一年證）",
+     "Business Registration (1-year)",
+     "商业登记证（一年证）"
+    ],
+    "HK$2,350",
+    [
+     "登記費 HK$2,200 + 徵費 HK$150（2026-04-01 至 2027-03-31）",
+     "HK$2,200 fee + HK$150 levy (1 Apr 2026 – 31 Mar 2027)",
+     "登记费 HK$2,200 + 征费 HK$150（2026-04-01 至 2027-03-31）"
+    ]
+   ],
+   [
+    [
+     "商業登記證（三年證）",
+     "Business Registration (3-year)",
+     "商业登记证（三年证）"
+    ],
+    "HK$6,170",
+    [
+     "登記費 HK$5,720 + 徵費 HK$450（2026-04-01 至 2027-03-31）",
+     "HK$5,720 fee + HK$450 levy (1 Apr 2026 – 31 Mar 2027)",
+     "登记费 HK$5,720 + 征费 HK$450（2026-04-01 至 2027-03-31）"
+    ]
+   ],
+   [
+    [
+     "周年申報表（NAR1）",
+     "Annual return (NAR1)",
+     "周年申报表（NAR1）"
+    ],
+    "HK$105",
+    [
+     "成立周年日後 42 日內遞交；逾期 HK$870–HK$3,480",
+     "Within 42 days of anniversary; late filing HK$870–HK$3,480",
+     "成立周年日后 42 日内递交；逾期 HK$870–HK$3,480"
+    ]
+   ],
+   [
+    [
+     "MSO 新牌照申請（表格 1）",
+     "MSO new licence (Form 1)",
+     "MSO 新牌照申请（表格 1）"
+    ],
+    "HK$3,810+",
+    [
+     "2026-05-15 起生效；另加適當人選每人 HK$945 及額外處所 HK$2,440",
+     "Effective 15 May 2026; +HK$945/person & +HK$2,440/extra premises",
+     "2026-05-15 起生效；另加适当人选每人 HK$945 及额外处所 HK$2,440"
+    ]
+   ]
+  ],
+  "quote": {
+   "text": [
+    "商業登記證分一年有效期及三年有效期兩種，登記證的應繳金額一般以該證的開始生效日期釐訂。",
+    "There are two types of business registration certificate, namely 1-year certificate and 3-year certificate. The amount payable under a registration certificate is generally determined based on the commencement date of the certificate.",
+    "商业登记证分一年有效期及三年有效期两种，登记证的应缴金额一般以该证的开始生效日期厘订。"
+   ],
+   "by": [
+    "稅務局：《商業登記費及徵費收費表》",
+    "Inland Revenue Department: Business Registration Fee and Levy Table",
+    "税务局：《商业登记费及征费收费表》"
+   ],
+   "url": "https://www.ird.gov.hk/{IRD}/pdf/brfee_table.pdf"
+  },
+  "sources": [
+   [
+    [
+     "稅務局：商業登記費及徵費收費表（PDF）",
+     "IRD: Business Registration Fee Table (PDF)",
+     "税务局：商业登记费及征费收费表（PDF）"
+    ],
+    "https://www.ird.gov.hk/{IRD}/pdf/brfee_table.pdf"
+   ],
+   [
+    [
+     "公司註冊處：周年申報表",
+     "Companies Registry: annual return",
+     "公司注册处：周年申报表"
+    ],
+    "https://www.cr.gov.hk/{CR}/compliance/annual-return/private-company.htm"
+   ],
+   [
+    [
+     "香港海關：MSO 發牌指引",
+     "Hong Kong Customs: MSO guidelines",
+     "香港海关：MSO 发牌指引"
+    ],
+    "https://eservices.customs.gov.hk/MSOS/common/guidelines"
+   ]
+  ]
+ },
+ "cpt": {
+  "title": [
+   "持續培訓規劃與合規參考",
+   "Ongoing compliance training notes and official references",
+   "持续培训规划与合规参考"
+  ],
+  "intro": [
+   "我們的培訓課程涵蓋 AML/CFT、制裁篩查、監管更新及日常合規實務。如閣下機構受特定監管制度約束，報讀前請先與貴司合規部門確認該課程是否符合內部及相關指引要求。",
+   "Our training courses cover AML/CFT, sanctions screening, regulatory updates and compliance practice. If your firm operates under a specific regulatory regime, please confirm with your compliance team before enrolling whether a course fits your internal training plan.",
+   "我们的培训课程涵盖 AML/CFT、制裁筛查、监管更新及日常合规实务。如阁下机构受特定监管制度约束，报读前请先与贵司合规部门确认该课程是否符合内部及相关指引要求。"
+  ],
+  "head": [
+   [
+    "培訓範疇",
+    "Training topic",
+    "培训范畴"
+   ],
+   [
+    "適用對象",
+    "Typical audience",
+    "适用对象"
+   ],
+   [
+    "備註",
+    "Note",
+    "备注"
+   ]
+  ],
+  "rows": [
+   [
+    [
+     "AML/CFT 基礎及最新監管要求",
+     "AML/CFT fundamentals & updates",
+     "AML/CFT 基础及最新监管要求"
+    ],
+    [
+     "MSO、TCSP、金融機構職員",
+     "MSO, TCSP and financial-firm staff",
+     "MSO、TCSP、金融机构职员"
+    ],
+    [
+     "對應第 615 章《打擊洗錢條例》實務",
+     "Practical focus under Cap. 615 (AMLO)",
+     "对应第 615 章《打击洗钱条例》实务"
+    ]
+   ],
+   [
+    [
+     "制裁篩查及可疑交易報告流程",
+     "Sanctions screening & STR workflows",
+     "制裁筛查及可疑交易报告流程"
+    ],
+    [
+     "合規主任 (CO)、MLRO 及前線團隊",
+     "COs, MLROs and front-line staff",
+     "合规主任 (CO)、MLRO 及前线团队"
+    ],
+    [
+     "參考海關及金管局公開指引",
+     "Informed by public C&ED and HKMA guidance",
+     "参考海关及金管局公开指引"
+    ]
+   ],
+   [
+    [
+     "合規記錄保存與內部檢視準備",
+     "Record-keeping & inspection readiness",
+     "合规记录保存与内部检视准备"
+    ],
+    [
+     "持牌機構管理層及營運團隊",
+     "Management & operations teams",
+     "持牌机构管理层及营运团队"
+    ],
+    [
+     "課程列表不構成任何監管機構認可；網上報讀目前暫停，歡迎查詢",
+     "Listing does not represent regulator endorsement; online checkout is currently paused",
+     "课程列表不构成任何监管机构认可；网上报读目前暂停，欢迎咨询"
+    ]
+   ]
+  ],
+  "quote": {
+   "text": [
+    "持牌人應參閱相關監管機構公布的現行指引及規則，並保留培訓及合規紀錄以備查核。",
+    "Licensees should consult the current guidelines and rules published by their regulator and keep training and compliance records available for inspection.",
+    "持牌人应参阅相关监管机构公布的现行指引及规则，并保留培训及合规纪录以备查核。"
+   ],
+   "by": [
+    "香港證監會：守則及指引",
+    "Hong Kong SFC: Codes and Guidelines",
+    "香港证监会：守则及指引"
+   ],
+   "url": "https://www.sfc.hk/{SFC}/Rules-and-standards/Codes-and-guidelines/Guidelines"
+  },
+  "sources": [
+   [
+    [
+     "證監會：守則及指引",
+     "SFC: Codes and Guidelines",
+     "证监会：守则及指引"
+    ],
+    "https://www.sfc.hk/{SFC}/Rules-and-standards/Codes-and-guidelines/Guidelines"
+   ],
+   [
+    [
+     "香港海關：MSO 指引",
+     "Hong Kong Customs: MSO guidelines",
+     "香港海关：MSO 指引"
+    ],
+    "https://eservices.customs.gov.hk/MSOS/common/guidelines"
+   ],
+   [
+    [
+     "電子版香港法例：第 615 章",
+     "HK e-Legislation: Cap. 615",
+     "电子版香港法例：第 615 章"
+    ],
+    "https://www.elegislation.gov.hk/hk/cap615"
+   ]
+  ]
  }
-} satisfies Record<string, unknown> as unknown as Record<'mso' | 'newApp' | 'renewal' | 'transfer' | 'licensing' | 'compliance' | 'corporate' | 'tech', Facts>;
+} satisfies Record<string, unknown> as unknown as Record<'mso' | 'newApp' | 'renewal' | 'transfer' | 'licensing' | 'compliance' | 'corporate' | 'tech' | 'home' | 'about' | 'contact' | 'packages' | 'cpt', Facts>;

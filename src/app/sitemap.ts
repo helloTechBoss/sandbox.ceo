@@ -8,18 +8,18 @@ const locales = ['zh-Hant', 'en', 'zh-Hans'] as const;
 // lastModified = date the page's own content last changed. Update the date when
 // you change a page; null = content comes from the database, so no date is given.
 const pages: Record<string, string | null> = {
-  '': '2026-12-20',
-  '/about': '2026-12-20',
+  '': '2026-12-22',
+  '/about': '2026-12-22',
   '/mso': '2026-12-20',
   '/mso/new-application': '2026-12-20',
   '/mso/renewal': '2026-12-20',
-  '/mso/transfer': '2026-12-20',
+  '/mso/transfer': '2026-12-22',
   '/licensing': '2026-12-20',
   '/compliance': '2026-12-20',
   '/corporate': '2026-12-20',
   '/tech': '2026-12-20',
-  '/insights': '2026-12-04',
-  '/contact': '2026-12-20',
+  '/insights': '2026-12-22',
+  '/contact': '2026-12-22',
   '/quotation/corporate': '2026-12-20',
   '/packages': null,
   '/compliance/cpt-marketplace': null,
