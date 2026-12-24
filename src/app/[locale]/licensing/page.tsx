@@ -197,10 +197,10 @@ export default async function LicensingPage({
             </p>
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
               {isEn
-                ? 'Cross-border business expansion requires licences across multiple jurisdictions. Our team has extensive multi-jurisdiction experience to help you operate legally in target markets.'
+                ? 'Cross-border business expansion requires licences across multiple jurisdictions. From Hong Kong SFC licence application and virtual asset support to cross-border filings, our team helps you prepare compliant applications across target markets.'
                 : isSc
-                ? '跨境业务扩展需要在多个司法管辖区取得牌照。我们的团队拥有丰富的多司法管辖区经验，帮助您在目标市场合法运营。'
-                : '跨境業務擴展需要在多個司法管轄區取得牌照。我們的團隊擁有豐富的多司法管轄區經驗，幫助您在目標市場合法營運。'}
+                ? '跨境业务扩展需要在多个司法管辖区取得牌照。由香港证监会牌照申请、虚拟资产牌照到跨境申报，协助您在目标市场准备合规申请。'
+                : '跨境業務擴展需要在多個司法管轄區取得牌照。由香港證監會牌照申請、虛擬資產牌照到跨境申報，協助您在目標市場準備合規申請。'}
             </p>
           </div>
         </div>
@@ -219,10 +219,10 @@ export default async function LicensingPage({
             <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 40 }}>
               <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
                 {isEn
-                  ? 'Cross-border business expansion requires licences across multiple jurisdictions. Our team has extensive multi-jurisdiction experience to help you operate legally in target markets.'
+                  ? 'Cross-border business expansion requires licences across multiple jurisdictions. From Hong Kong SFC licence application and virtual asset support to cross-border filings, our team helps you prepare compliant applications across target markets.'
                   : isSc
-                  ? '跨境业务扩展需要在多个司法管辖区取得牌照。我们的团队拥有丰富的多司法管辖区经验，帮助您在目标市场合法运营。'
-                  : '跨境業務擴展需要在多個司法管轄區取得牌照。我們的團隊擁有豐富的多司法管轄區經驗，幫助您在目標市場合法營運。'}
+                  ? '跨境业务扩展需要在多个司法管辖区取得牌照。由香港证监会牌照申请、虚拟资产牌照到跨境申报，协助您在目标市场准备合规申请。'
+                  : '跨境業務擴展需要在多個司法管轄區取得牌照。由香港證監會牌照申請、虛擬資產牌照到跨境申報，協助您在目標市場準備合規申請。'}
               </p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 20, marginBottom: 40 }}>

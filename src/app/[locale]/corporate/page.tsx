@@ -232,10 +232,10 @@ export default async function CorporatePage({
             </p>
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
               {isEn
-                ? 'A solid corporate structure is the foundation for compliant operations and sustainable growth. We provide one-stop corporate services for startups, SMEs, and overseas companies, covering incorporation, secretarial, accounting, and talent recruitment.'
+                ? 'A solid corporate structure is the foundation for compliant operations and sustainable growth. We provide one-stop corporate services for startups, SMEs, and overseas companies, covering Hong Kong company formation, company secretary, TCSP licence application, money lender licence advisory, accounting, and talent recruitment.'
                 : isSc
-                ? '稳健的企业架构是合规运营和可持续增长的基础。我们为初创企业、中小企及海外公司提供一站式企业服务，涵盖公司设立、秘书、会计及人才招聘。'
-                : '穩健的企業架構是合規運營和可持續增長的基礎。我們為初創企業、中小企及海外公司提供一站式企業服務，涵蓋公司設立、秘書、會計及人才招聘。'}
+                ? '稳健的企业架构是合规运营和可持续增长的基础。我们为初创企业、中小企及海外公司提供一站式企业服务，涵盖香港公司注册、公司秘书、信托或公司服务提供者牌照申请、放债人牌照顾问、会计及人才招聘。'
+                : '穩健的企業架構是合規運營和可持續增長的基礎。我們為初創企業、中小企及海外公司提供一站式企業服務，涵蓋香港公司註冊、公司秘書、信託或公司服務提供者牌照申請、放債人牌照顧問、會計及人才招聘。'}
             </p>
           </div>
         </div>
@@ -247,10 +247,10 @@ export default async function CorporatePage({
             <div style={{ borderLeft: '3px solid #EF4444', paddingLeft: 16, marginBottom: 40 }}>
               <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.93rem', color: '#334155', lineHeight: 1.85 }}>
                 {isEn
-                  ? 'A solid corporate structure is the foundation for compliant operations and sustainable growth. We provide one-stop corporate services for startups, SMEs, and overseas companies, covering incorporation, secretarial, accounting, and talent recruitment.'
+                  ? 'A solid corporate structure is the foundation for compliant operations and sustainable growth. We provide one-stop corporate services for startups, SMEs, and overseas companies, covering Hong Kong company formation, company secretary, TCSP licence application, money lender licence advisory, accounting, and talent recruitment.'
                   : isSc
-                  ? '稳健的企业架构是合规运营和可持续增长的基础。我们为初创企业、中小企及海外公司提供一站式企业服务，涵盖公司设立、秘书、会计及人才招聘。'
-                  : '穩健的企業架構是合規運營和可持續增長的基礎。我們為初創企業、中小企及海外公司提供一站式企業服務，涵蓋公司設立、秘書、會計及人才招聘。'}
+                  ? '稳健的企业架构是合规运营和可持续增长的基础。我们为初创企业、中小企及海外公司提供一站式企业服务，涵盖香港公司注册、公司秘书、信托或公司服务提供者牌照申请、放债人牌照顾问、会计及人才招聘。'
+                  : '穩健的企業架構是合規運營和可持續增長的基礎。我們為初創企業、中小企及海外公司提供一站式企業服務，涵蓋香港公司註冊、公司秘書、信託或公司服務提供者牌照申請、放債人牌照顧問、會計及人才招聘。'}
               </p>
             </div>
             <div className="corp-overview-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 20 }}>

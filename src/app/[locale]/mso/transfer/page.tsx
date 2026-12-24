@@ -104,10 +104,10 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
             </p>
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: 'rgba(255,255,255,.6)', maxWidth: 560, lineHeight: 1.85 }}>
               {isEn
-                ? 'Acquiring a company that already holds an MSO licence can be an alternative to a new application. New directors and owners still need Hong Kong Customs approval, so careful due diligence comes first.'
+                ? 'If you want to buy a ready-made MSO company in Hong Kong (often searched as buy MSO company Hong Kong), acquiring a licensed company is an alternative to a new application. New directors and owners still need Hong Kong Customs approval, so careful due diligence comes first.'
                 : isSc
-                ? '收购已持有MSO牌照的公司，可作为申请新牌以外的另一选择。新董事及最终拥有人仍须获香港海关批准，因此须先做好尽职调查。'
-                : '收購已持有MSO牌照的公司，可作為申請新牌以外的另一選擇。新董事及最終擁有人仍須獲香港海關批准，因此須先做好盡職調查。'}
+                ? '收购香港持牌找换公司（现成MSO牌照公司），可作为申请新牌以外的另一选择。新董事及最终拥有人仍须获香港海关批准，因此须先做好尽职调查。'
+                : '收購香港持牌找換公司（現成MSO牌照公司），可作為申請新牌以外的另一選擇。新董事及最終擁有人仍須獲香港海關批准，因此須先做好盡職調查。'}
             </p>
           </div>
         </div>

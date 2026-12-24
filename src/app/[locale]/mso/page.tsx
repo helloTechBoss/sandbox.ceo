@@ -218,10 +218,10 @@ export default async function MsoPage({
             </h1>
             <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '1.05rem', color: 'rgba(255,255,255,.82)', lineHeight: 1.75, maxWidth: 680, marginBottom: 24 }}>
               {isEn
-                ? 'Hong Kong Customs requires all Money Service Operators to hold a valid MSO licence. We provide end-to-end MSO licensing support — new applications, renewals, transfers, and AML compliance systems.'
+                ? 'Hong Kong Customs requires all Money Service Operators to hold a valid MSO licence. Whether you need a money changer licence or remittance approval, we provide end-to-end MSO licence application support — new filings, renewals, transfers, and AML compliance systems.'
                 : isSc
-                ? '香港海关要求所有金钱服务经营者持有有效MSO牌照。我们提供全面MSO牌照支持——新牌申请、续期、转让及AML合规系统。'
-                : '香港海關要求所有金錢服務經營者持有有效 MSO 牌照。我們提供全面 MSO 牌照支援——新牌申請、續期、轉讓及 AML 合規系統。'}
+                ? '香港海关要求所有金钱服务经营者持有有效MSO牌照。无论申请找换店牌照或汇款业务，我们提供全面金钱服务经营者牌照申请支持——新牌申请、续期、转让及AML合规系统。'
+                : '香港海關要求所有金錢服務經營者持有有效 MSO 牌照。無論申請找換店牌照或匯款業務，我們提供全面金錢服務經營者牌照申請支援——新牌申請、續期、轉讓及 AML 合規系統。'}
             </p>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(201,168,76,.15)', border: '1px solid rgba(201,168,76,.4)', padding: '8px 18px' }}>
               <span style={{ fontFamily: "'Montserrat',sans-serif", fontSize: '.75rem', fontWeight: 700, color: '#E8D28A' }}>
