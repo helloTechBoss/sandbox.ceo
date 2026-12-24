@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { getPublishedDbArticles, getDbArticleBySlug } from '@/lib/cached';
+import { getPublishedDbArticles, getUnpublishedDbArticleSlugs } from '@/lib/cached';
 import codeArticles from '@/content/insights-articles.json';
 
 type Tri = Record<string, string>;
@@ -102,7 +102,12 @@ export async function getPublishedArticles(take?: number): Promise<SiteArticle[]
 }
 
 export async function getArticleBySlug(slug: string): Promise<SiteArticle | null> {
-  const db = await getDbArticleBySlug(slug);
-  if (db) return db.published ? fromDb(db) : null;
+  const [published, unpublishedSlugs] = await Promise.all([
+    getPublishedDbArticles(),
+    getUnpublishedDbArticleSlugs(),
+  ]);
+  const db = published.find(a => a.slug === slug);
+  if (db) return fromDb(db);
+  if (unpublishedSlugs.includes(slug)) return null;
   return CODE_ARTICLES.find(a => a.slug === slug) ?? null;
 }

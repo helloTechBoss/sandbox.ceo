@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getPublishedArticles } from '@/lib/articles';
 
-export const revalidate = 21600;
+export const revalidate = 604800;
 
 const BASE = 'https://www.sandbox.ceo';
 const locales = ['zh-Hant', 'en', 'zh-Hans'] as const;
