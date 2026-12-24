@@ -165,6 +165,66 @@ export default async function MsoNewApplicationPage({ params }: { params: Promis
                 ))}
               </div>
 
+              {/* Itemised Scope & Deliverables Checklist */}
+              <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#0F2557', marginBottom: 12 }}>
+                {isEn ? 'Itemised Engagement Scope Checklist' : isSc ? '服务范围与交付清单（书面报价逐项列明）' : '服務範圍與交付清單（書面報價逐項列明）'}
+              </h2>
+              <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem', color: '#475569', lineHeight: 1.7, marginBottom: 14 }}>
+                {isEn
+                  ? 'Before comparing MSO consultants, verify every deliverable and separate government fee in writing:'
+                  : isSc
+                  ? '比较香港 MSO 牌照顾问报价时，建议逐项核对以下交付范围与另计政府规费：'
+                  : '比較香港 MSO 牌照顧問報價時，建議逐項核對以下交付範圍與另計政府規費：'}
+              </p>
+              <div style={{ border: '1px solid #E2E8F0', marginBottom: 32, overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem' }}>
+                  <thead>
+                    <tr style={{ background: '#0F2557', color: '#fff', textAlign: 'left' }}>
+                      <th style={{ padding: '10px 14px', fontWeight: 700 }}>{isEn ? 'Deliverable / Item' : isSc ? '交付项目' : '交付項目'}</th>
+                      <th style={{ padding: '10px 14px', fontWeight: 700 }}>{isEn ? 'Scope Note' : isSc ? '说明' : '說明'}</th>
+                      <th style={{ padding: '10px 14px', fontWeight: 700, whiteSpace: 'nowrap' }}>{isEn ? 'Fee Treatment' : isSc ? '收费类别' : '收費類別'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(isEn ? [
+                      ['Business Plan & Transaction Flow', 'Tailored to actual remittance / money-changing model, corridors and counterparties', 'Professional fee (quoted)'],
+                      ['AML/CFT Policy Manual & Risk Assessment', 'Aligned with AMLO (Cap. 615) and C&ED Guidelines; tailored to business risk', 'Professional fee (quoted)'],
+                      ['Fit & Proper & Document Pre-Check', 'Review of director/owner declarations, fund-source evidence and premises suitability', 'Professional fee (quoted)'],
+                      ['MSOS Filing & Query Liaison', 'Application compilation, submission coordination and follow-up on Customs enquiries', 'Professional fee (quoted)'],
+                      ['Competence Assessment & Interview Prep', 'Study briefing and mock Q&A preparation for eligible senior management candidates', 'Confirmed in written quote'],
+                      ['Official C&ED Application Fees', 'HK$3,810 + HK$945 per fit-and-proper person + HK$2,440 per extra premises (eff. 15 May 2026)', 'Paid separately to HKSAR'],
+                    ] : isSc ? [
+                      ['商业计划书与交易流程', '按实际汇款／货币兑换模式、币种走廊及交易对手度身撰写', '顾问费（书面报价）'],
+                      ['AML/CFT 反洗钱政策与风险评估', '对照《打击洗钱条例》（第 615 章）及海关指引编制', '顾问费（书面报价）'],
+                      ['适当人选与文件预检', '核对董事／股东声明、资金来源证明及营业处所合规要求', '顾问费（书面报价）'],
+                      ['MSOS 递交与海关查询跟进', '整理申请包、协调递交并协助回复海关书面补件查询', '顾问费（书面报价）'],
+                      ['能力评核与面谈准备', '向符合资格之高级管理层提供备考指引及模拟问答', '按书面报价列明'],
+                      ['香港海关官方规费', 'HK$3,810 + 每名测试人士 HK$945 + 每个额外处所 HK$2,440（2026-05-15 起生效）', '另行缴付予政府'],
+                    ] : [
+                      ['商業計劃書與交易流程', '按實際匯款／貨幣兌換模式、幣種走廊及交易對手度身撰寫', '顧問費（書面報價）'],
+                      ['AML/CFT 反洗錢政策與風險評估', '對照《打擊洗錢條例》（第 615 章）及海關指引編製', '顧問費（書面報價）'],
+                      ['適當人選與文件預檢', '核對董事／股東聲明、資金來源證明及營業處所合規要求', '顧問費（書面報價）'],
+                      ['MSOS 遞交與海關查詢跟進', '整理申請包、協調遞交並協助回覆海關書面補件查詢', '顧問費（書面報價）'],
+                      ['能力評核與面談準備', '向符合資格之高級管理層提供備考指引及模擬問答', '按書面報價列明'],
+                      ['香港海關官方規費', 'HK$3,810 + 每名測試人士 HK$945 + 每個額外處所 HK$2,440（2026-05-15 起生效）', '另行繳付予政府'],
+                    ]).map(([item, note, fee], i, arr) => (
+                      <tr key={i} style={{ borderBottom: i < arr.length - 1 ? '1px solid #E2E8F0' : 'none', background: i % 2 ? '#F8FAFC' : '#fff' }}>
+                        <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0F2557' }}>{item}</td>
+                        <td style={{ padding: '10px 14px', color: '#334155', lineHeight: 1.6 }}>{note}</td>
+                        <td style={{ padding: '10px 14px', color: '#475569', whiteSpace: 'nowrap' }}>{fee}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style={{ fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.78rem', color: '#64748B', marginTop: -22, marginBottom: 32, lineHeight: 1.6 }}>
+                {isEn
+                  ? 'Note: Hong Kong Customs and Excise Department independently decides all licence approvals. No consultant can guarantee approval.'
+                  : isSc
+                  ? '注：所有牌照审批均由香港海关独立决定，任何顾问均不能保证获批。'
+                  : '註：所有牌照審批均由香港海關獨立決定，任何顧問均不能保證獲批。'}
+              </p>
+
               <KeyFacts inset topic="newApp" path="/mso/new-application" locale={locale} />
 
               {/* FAQ */}

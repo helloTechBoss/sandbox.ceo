@@ -8,10 +8,35 @@ import HomeAnimations from '@/components/HomeAnimations';
 import { getSeoMetaRow, getSettingValue, getPageSectionMap } from '@/lib/cached';
 import { getPublishedArticles } from '@/lib/articles';
 import { setRequestLocale } from 'next-intl/server';
-import { OrgJsonLd, WebSiteJsonLd } from '@/components/JsonLd';
+import { OrgJsonLd, WebSiteJsonLd, FaqPageJsonLd } from '@/components/JsonLd';
 import { hreflang, openGraphMeta } from '@/lib/seo';
 
 type Locale = 'zh-Hant' | 'en' | 'zh-Hans';
+
+
+const HOME_FAQS: Record<'tc' | 'en' | 'sc', { question: string; answer: string }[]> = {
+  tc: [
+    { question: 'Sandbox Group 提供哪些香港牌照及企業合規服務？', answer: '我們提供香港海關金錢服務經營者（MSO）牌照新申請、續期及現成持牌公司轉讓（Form 4）、信託或公司服務提供者（TCSP）牌照申請、證監會（SFC）牌照諮詢、放債人牌照、AML/CFT 反洗錢合規政策及系統、公司註冊及秘書服務。所有服務均以書面列明工作範圍後報價。' },
+    { question: '新申請 MSO 牌照與收購現成持牌 MSO 公司有何分別？', answer: '新申請須從零遞交商業計劃書、AML/CFT 政策、合適營業處所及通過能力評核；收購現成持牌 MSO 則須進行盡職審查，並就新董事、股東及最終擁有人向香港海關遞交 Form 4 獲批後方可接管營運。兩種方案均須由海關獨立審批。' },
+    { question: '香港 MSO 牌照新申請的政府規費是多少？', answer: '自 2026 年 5 月 15 日起，MSO 新牌照政府申請費為 HK$3,810，另每名須接受適當人選測試的人士 HK$945，每個額外營業處所 HK$2,440（資料來源：香港特區政府新聞公報，2026 年 3 月 13 日）。專業顧問費另按業務範圍書面報價，不包含於政府規費內。' },
+    { question: 'Sandbox Group 是否持有香港 TCSP 牌照？', answer: '是。網站列明之法律實體 Tech Boss Limited 持有香港公司註冊處發出之信託或公司服務提供者（TCSP）牌照（牌照編號 TC011116），可提供香港公司註冊、公司秘書及合規支援。簿記及財務支援按業務規模另行詢價。' },
+    { question: '如何索取書面報價及工作範圍清單？', answer: '您可透過 WhatsApp（+852 9231 8254）、電郵（hello@sandbox.ceo）或本頁查詢表聯絡我們位於九龍灣臨興街 21 號美羅中心二期 10 樓 1002B 室的團隊，我們會提供按服務項目分拆的書面報價。' },
+  ],
+  en: [
+    { question: 'What Hong Kong licensing and compliance services does Sandbox Group provide?', answer: 'We support Money Service Operator (MSO) new applications, renewals and ready-made MSO acquisitions (Form 4 approval), TCSP licence applications, SFC licensing advisory, money lender licence support, AML/CFT compliance policies and RegTech systems, Hong Kong company formation, and company secretarial services. Every engagement begins with an itemised written scope.' },
+    { question: 'What is the difference between a new MSO application and buying a ready-made MSO company?', answer: 'A new application builds the business plan, AML/CFT programme, premises setup and competence assessment from scratch. Buying a ready-made licensed MSO involves due diligence and Hong Kong Customs (C&ED) approval of new directors, shareholders and ultimate owners via Form 4 before takeover. Customs makes the final decision in both routes.' },
+    { question: 'What are the current Hong Kong government fees for a new MSO licence?', answer: 'Effective 15 May 2026, the government fee for a new MSO licence application is HK$3,810, plus HK$945 per fit-and-proper test person and HK$2,440 per additional business premises (source: HKSAR Government press release, 13 March 2026). Government fees are non-refundable and separate from our professional service fee.' },
+    { question: 'Does Sandbox Group hold a Hong Kong TCSP licence?', answer: 'Yes. The legal entity listed on this website, Tech Boss Limited, holds Hong Kong TCSP licence TC011116 issued by the Companies Registry for company formation, company secretarial and corporate compliance support. Bookkeeping support is quoted separately based on volume.' },
+    { question: 'How can I request an itemised written quote?', answer: 'Message our Hong Kong team on WhatsApp (+852 9231 8254), email hello@sandbox.ceo, or submit the enquiry form below. Our office is at Room 1002B, 10/F, Metro Centre II, 21 Lam Hing Street, Kowloon Bay, Hong Kong.' },
+  ],
+  sc: [
+    { question: 'Sandbox Group 提供哪些香港牌照及企业合规服务？', answer: '我们提供香港海关金钱服务经营者（MSO）牌照新申请、续期及现成持牌公司转让（Form 4）、信托或公司服务提供者（TCSP）牌照申请、证监会（SFC）牌照咨询、放债人牌照、AML/CFT 反洗钱合规政策及系统、公司注册及秘书服务。所有服务均以书面列明工作范围后报价。' },
+    { question: '新申请 MSO 牌照与收购现成持牌 MSO 公司有何区别？', answer: '新申请须从零递交商业计划书、AML/CFT 政策、合适营业处所及通过能力评核；收购现成持牌 MSO 则须进行尽职审查，并就新董事、股东及最终拥有人向香港海关递交 Form 4 获批后方可接管运营。两种方案均须由海关独立审批。' },
+    { question: '香港 MSO 牌照新申请的政府规费是多少？', answer: '自 2026 年 5 月 15 日起，MSO 新牌照政府申请费为 HK$3,810，另每名须接受适当人选测试的人士 HK$945，每个额外营业处所 HK$2,440（资料来源：香港特区政府新闻公报，2026 年 3 月 13 日）。专业顾问费另按业务范围书面报价，不包含于政府规费内。' },
+    { question: 'Sandbox Group 是否持有香港 TCSP 牌照？', answer: '是。网站列明之法律实体 Tech Boss Limited 持有香港公司注册处发出之信托或公司服务提供者（TCSP）牌照（牌照编号 TC011116），可提供香港公司注册、公司秘书及合规支持。记账服务按业务规模另行询价。' },
+    { question: '如何索取书面报价及工作范围清单？', answer: '您可通过 WhatsApp（+852 9231 8254）、电邮（hello@sandbox.ceo）或本页查询表联络我们位于九龙湾临兴街 21 号美罗中心二期 10 楼 1002B 室的团队，我们会提供按服务项目拆分的书面报价。' },
+  ],
+};
 
 const HOME_DEFAULTS = {
   tc: { title: 'Sandbox Group | 香港企業合規與牌照申請專家', description: 'Sandbox Group 為企業提供 MSO 牌照申請、SFC 牌照、AML 合規、公司秘書及合規科技方案。由前金融機構合規主管領導，助您高效取牌、持續合規。' },
@@ -71,6 +96,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     <>
       <OrgJsonLd />
       <WebSiteJsonLd />
+      <FaqPageJsonLd faqs={HOME_FAQS[lk]} />
       {/* Scroll progress bar */}
       <div id="sb-progress" aria-hidden="true" style={{ position:'fixed', top:0, left:0, height:3, width:0, background:'linear-gradient(90deg,#EF4444,#C9A84C)', zIndex:9999, transition:'width .1s linear', pointerEvents:'none' }} />
       <SiteHeader locale={locale} waNumber={waNumber} />
@@ -510,6 +536,30 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </div>
           </div>
         </section>
+        {/* ══ FAQ ══ */}
+        <section style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '72px 0' }}>
+          <div style={{ maxWidth: 920, margin: '0 auto', padding: '0 24px' }}>
+            <div style={{ textAlign: 'center', marginBottom: 8 }}>
+              <span style={sectionLabel}>FAQ</span>
+              <h2 style={sectionTitle}>{isEn ? 'Frequently Asked Questions' : isSc ? '常见问题' : '常見問題'}</h2>
+              <div style={{ ...goldBar, margin: '12px auto 32px' }} />
+            </div>
+            <div style={{ border: '1px solid #E2E8F0', background: '#fff' }}>
+              {HOME_FAQS[lk].map((faq, i, arr) => (
+                <details key={i} style={{ borderBottom: i < arr.length - 1 ? '1px solid #E2E8F0' : 'none' }}>
+                  <summary style={{ padding: '18px 22px', fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '.92rem', color: '#0F2557', cursor: 'pointer', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
+                    <span>{faq.question}</span>
+                    <span style={{ color: '#EF4444', fontWeight: 700, flexShrink: 0 }}>+</span>
+                  </summary>
+                  <div style={{ padding: '0 22px 18px', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.88rem', color: '#334155', lineHeight: 1.85 }}>
+                    {faq.answer}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
       </main>
       <SiteFooter locale={locale} waNumber={waNumber} />
 

@@ -633,6 +633,48 @@ export default async function CorporatePage({
           </div>
         )}
 
+        {activeTab === 'overview' && (
+          <section style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px 40px' }}>
+            <h2 style={{ fontFamily: "'Noto Sans TC',sans-serif", fontWeight: 700, fontSize: '1.15rem', color: '#0F2557', marginBottom: 12 }}>
+              {isEn ? 'TCSP & Corporate Services Scope Checklist' : isSc ? 'TCSP 牌照及企业服务交付清单' : 'TCSP 牌照及企業服務交付清單'}
+            </h2>
+            <div style={{ border: '1px solid #E2E8F0', overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: "'Noto Sans TC',sans-serif", fontSize: '.84rem' }}>
+                <thead>
+                  <tr style={{ background: '#0F2557', color: '#fff', textAlign: 'left' }}>
+                    <th style={{ padding: '10px 14px' }}>{isEn ? 'Service Item' : isSc ? '服务项目' : '服務項目'}</th>
+                    <th style={{ padding: '10px 14px' }}>{isEn ? 'Core Deliverables' : isSc ? '核心交付内容' : '核心交付內容'}</th>
+                    <th style={{ padding: '10px 14px', whiteSpace: 'nowrap' }}>{isEn ? 'Fee Basis' : isSc ? '报价方式' : '報價方式'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(isEn ? [
+                    ['TCSP Licence Application', 'AML/CFT manual, fit-and-proper filing pack, Companies Registry submission & query handling', 'Written quote (gov. fees separate)'],
+                    ['Hong Kong Company Formation', 'Name search, NNC1 incorporation pack, statutory records & registered office arrangement', 'Written quote (CR/IRD fees separate)'],
+                    ['Company Secretarial (TC011116)', 'Named company secretary, Significant Controllers Register (SCR), annual return (NAR1) reminders', 'Annual package / quote'],
+                    ['Bookkeeping & Tax Coordination', 'Monthly/annual bookkeeping organisation & coordination with licensed professionals (statutory assurance by independent CPA firms only)', 'Get a quote'],
+                  ] : isSc ? [
+                    ['TCSP 牌照申请', 'AML/CFT 反洗钱手册、适当人选表格包、公司注册处递交及查询跟进', '书面报价（政府规费另计）'],
+                    ['香港公司注册', '查名、NNC1 注册文件包、法定记录册及注册地址安排', '书面报价（注册处／税局费用另计）'],
+                    ['公司秘书（TC011116）', '委任具名公司秘书、重要控制人登记册（SCR）、周年申报表（NAR1）跟进', '年费套餐／书面报价'],
+                    ['记账与税务协调', '按月／按年记账整理及外部执业会计师协调（法定财务签核须由独立执业会计师处理）', '询价'],
+                  ] : [
+                    ['TCSP 牌照申請', 'AML/CFT 反洗錢手冊、適當人選表格包、公司註冊處遞交及查詢跟進', '書面報價（政府規費另計）'],
+                    ['香港公司註冊', '查名、NNC1 註冊文件包、法定紀錄冊及註冊地址安排', '書面報價（註冊處／稅局費用另計）'],
+                    ['公司秘書（TC011116）', '委任具名公司秘書、重要控制人登記冊（SCR）、週年申報表（NAR1）跟進', '年費套餐／書面報價'],
+                    ['簿記與稅務協調', '按月／按年簿記整理及外部執業會計師協調（法定財務簽核須由獨立執業會計師處理）', '詢價'],
+                  ]).map(([item, desc, fee], i, arr) => (
+                    <tr key={i} style={{ borderBottom: i < arr.length - 1 ? '1px solid #E2E8F0' : 'none', background: i % 2 ? '#F8FAFC' : '#fff' }}>
+                      <td style={{ padding: '10px 14px', fontWeight: 700, color: '#0F2557' }}>{item}</td>
+                      <td style={{ padding: '10px 14px', color: '#334155', lineHeight: 1.6 }}>{desc}</td>
+                      <td style={{ padding: '10px 14px', color: '#475569', whiteSpace: 'nowrap' }}>{fee}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         {activeTab === 'overview' && <KeyFacts topic="corporate" path="/corporate" locale={locale} />}
 
         <section className="corp-enquiry-section" style={{ background: '#F8FAFC', borderTop: '1px solid #E2E8F0', padding: '80px 0' }}>
