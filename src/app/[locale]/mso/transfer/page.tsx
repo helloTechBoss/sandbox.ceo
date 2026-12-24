@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const isSc = locale === 'zh-Hans';
   const lk = isEn ? 'en' : isSc ? 'sc' : 'tc';
   const { title, description, keywords } = await getSeoMeta('mso-transfer', lk, {
-    title: isEn ? 'Buy a Ready-Made MSO Licence in Hong Kong' : isSc ? '收购现成MSO牌照公司香港 | 转让顾问' : '收購現成MSO牌照公司香港 | 轉讓顧問',
+    title: isEn ? 'Buy Ready-Made Hong Kong MSO: Form 4 Guide' : isSc ? '购买现成香港MSO牌照｜尽调与表格4指南' : '購買現成香港MSO牌照｜盡調與表格4指南',
     description: isEn
-      ? 'Looking for a ready-made Hong Kong MSO licence or buying an MSO company? Due diligence, Form 4 approval (HK$945/person gov. fee) & Form 6 filing.'
+      ? 'Buy or sell a ready-made HK MSO company safely: compliance checks, Form 4 (HK$945/person), Form 6 filing & acquisition vs new licence quote.'
       : isSc
-      ? '想收购香港现成MSO牌照公司？我们协助尽职调查、股份买卖安排，以及向香港海关申请加入新董事及最终拥有人（表格4）。'
-      : '想收購香港現成MSO牌照公司？我們協助盡職調查、股份買賣安排，以及向香港海關申請加入新董事及最終擁有人（表格4）。',
+      ? '收购或出售香港现成MSO牌照公司：合规尽职调查、海关表格4（每人HK$945）及表格6具报，对比收购与新申请，WhatsApp 询价。'
+      : '收購或出售香港現成MSO牌照公司：合規盡職調查、海關表格4（每人HK$945）及表格6具報，對比收購與新申請，WhatsApp 詢價。',
     keywords: ['ready made MSO licence Hong Kong', 'buy MSO licence Hong Kong', 'MSO company for sale Hong Kong', 'MSO licence transfer', 'MSO acquisition', '收購MSO牌照', 'MSO牌照轉讓', '現成MSO公司', '收购MSO牌照', 'MSO牌照转让'],
   });
   return {
@@ -189,7 +189,8 @@ export default async function MsoTransferPage({ params }: { params: Promise<{ lo
                 <div style={{ padding: 16 }}>
                   {[
                     { href: '/mso', label: isEn ? 'MSO Overview' : 'MSO牌照概覽' },
-                    { href: '/mso/new-application', label: isEn ? 'MSO New Application' : isSc ? 'MSO新牌申请' : 'MSO新牌申請' },
+                    { href: '/mso/new-application', label: isEn ? 'New Licence vs Buying' : isSc ? '新牌申请 vs 收购对比' : '新牌申請 vs 收購對比' },
+                    { href: '/insights/hk-ready-made-mso-acquisition-due-diligence-checklist-2026', label: isEn ? 'Due Diligence Checklist' : isSc ? '现成MSO尽调清单' : '現成MSO盡調清單' },
                     { href: '/mso/renewal', label: isEn ? 'MSO Licence Renewal' : isSc ? 'MSO牌照续期' : 'MSO牌照續期' },
                     { href: '/compliance', label: isEn ? 'AML Compliance' : 'AML合規' },
                     { href: '/tech', label: isEn ? 'AML System Setup' : 'AML系統設置' },
