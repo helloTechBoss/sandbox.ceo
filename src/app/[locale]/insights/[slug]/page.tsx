@@ -26,6 +26,27 @@ function snippet(text: string, max = 155) {
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[,;:，、]$/, '')}…`;
 }
 
+// Concise <=60-char <title> overrides for long English article headlines (visible H1, og:title & JSON-LD stay unchanged).
+const EN_SEO_TITLES: Record<string, string> = {
+  'hk-fund-fihv-carried-interest-tax-ordinance-2026': 'HK Fund, Family Office & Carried Interest Tax Law (2026)',
+  'hk-beneficial-ownership-transparency-consultation-2026': 'HK Beneficial Ownership Consultation: Companies & Trusts',
+  'hong-kong-gold-processing-dpms-registration-2026': 'HK Customs Gold Processing: When Must DPMS Register?',
+  'central-african-republic-sanctions-november-2026-mso': 'HK CAR Sanctions Update: MSO Screening & Reporting',
+  'ensemble-tokenised-deposits-round-the-clock-settlement-2026': 'HKMA Ensemble: 24/7 Tokenised Deposits & Compliance',
+  'fatf-october-2026-grey-list-virtual-assets': 'FATF Oct 2026 Grey List & Virtual Asset Updates',
+  'hk-policy-address-2026-compliance-impact': 'HK Policy Address 2026: MSO, TCSP & VA Compliance',
+  'hk-virtual-asset-dealing-custody-licensing-bill-2026': 'HK Virtual Asset Dealing & Custody Licensing Bill (2026)',
+  'hk-stablecoin-licences-2026-what-it-means': 'HK First Stablecoin Licences: Payment & MSO Takeaways',
+  'mso-compliance-reminder-h2-2026': 'HK MSO Compliance H2 2026: Fees, Enforcement & Sanctions',
+  'hkma-art-ai-framework-compliance-2026': 'HKMA ART AI Framework: Compliance Team Guide (2026)',
+  'sfc-2026-compliance-update': 'SFC 2026 Compliance Focus for Licensed Corporations',
+  'cstb-mso-2026-inspection-trends': 'HK Customs (C&ED) MSO 2026 Inspection & Rule Trends',
+  'fatf-2025-26-recommendations-hong-kong': 'FATF 2025/26 Updates: Impact on HK Financial Firms',
+  'global-vasp-regulatory-comparison-2026': 'Global VASP Regulation 2026: HK, SG, EU & US',
+  'ia-insurance-aml-2026-update': 'HK Insurance Authority (IA) 2026 AML Update',
+  'dpms-moneylenders-compliance-2026': 'HK DPMS & Money Lender Compliance Guidelines (2026)',
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const lk = locale === 'zh-Hant' ? 'tc' : locale === 'en' ? 'en' : 'sc';
@@ -39,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
       ? article.publishedAt
       : article.updatedAt;
   return {
-    title: title.length > 44 ? { absolute: title } : title,
+    title: (locale === 'en' && EN_SEO_TITLES[slug]) ? { absolute: EN_SEO_TITLES[slug] } : (title.length > 44 ? { absolute: title } : title),
     description: snippet(description),
     alternates: hreflang(`/insights/${slug}`, locale),
     openGraph: {
